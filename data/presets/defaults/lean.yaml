@@ -1,0 +1,5 @@
+rules:
+  meeting_rounds: 3
+  message_budget: 3
+  talk_cap_per_target: 1
+  salience: [no_intent, intent_failed, saw_body, witnessed_kill, alarm, addressed, kill_opportunity, max_idle]

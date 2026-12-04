@@ -1,0 +1,68 @@
+/* Modern interface: the station map (SVG) and the character avatars. */
+
+/* ---------- avatars ---------- */
+.ui-modern .ip-avatar { flex: none; display: inline-block; vertical-align: middle; overflow: visible; }
+.ui-modern .ip-av-bg { fill: #0b1220; stroke: rgba(132, 166, 214, .25); stroke-width: 1.5; }
+.ui-modern .ip-av-ring { fill: none; stroke: var(--av); stroke-width: 2.5; filter: drop-shadow(0 0 4px var(--av)); }
+.ui-modern .ip-av-shade { fill: #000; opacity: .22; }
+.ui-modern .ip-av-shine { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; opacity: .35; }
+.ui-modern .ip-av-collar { fill: #000; opacity: .3; }
+.ui-modern .ip-av-visor { fill: #0a1626; stroke: rgba(160, 235, 255, .85); stroke-width: 1.2; }
+.ui-modern .ip-av-figure { transform-origin: 32px 40px; }
+.ui-modern .ip-av-q { fill: #cfd8e6; font: 700 13px var(--ip-font-display); text-anchor: middle; }
+.ui-modern .ip-av-strike { stroke: var(--ip-red); stroke-width: 4; stroke-linecap: round; }
+.ui-modern .ip-avatar.is-dead .ip-av-figure { filter: grayscale(1) brightness(.55); }
+.ui-modern .ip-avatar.is-unknown .ip-av-visor { stroke-dasharray: 3 2; }
+.ui-modern .ip-avatar.is-pulse .ip-av-figure { animation: ip-breathe 1.4s ease-in-out infinite; }
+
+/* ---------- map ---------- */
+.ui-modern .ip-map-svg { overflow: visible; user-select: none; }
+.ui-modern .ip-corridor-bed { stroke: rgba(132, 166, 214, .09); stroke-width: 16; stroke-linecap: round; }
+.ui-modern .ip-corridor-line { stroke: rgba(132, 166, 214, .38); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.ui-modern .ip-corridor.is-lit .ip-corridor-bed { stroke: rgba(86, 211, 230, .12); }
+.ui-modern .ip-corridor.is-lit .ip-corridor-line { stroke: rgba(86, 211, 230, .75); stroke-dasharray: 6 6; animation: ip-dash 1.2s linear infinite; }
+.ui-modern .ip-map-camera { color: var(--ip-cyan); }
+.ui-modern .ip-map-camera rect { fill: #07101d; stroke: rgba(86, 211, 230, .6); stroke-width: 1.5; }
+.ui-modern .ip-vent-line { fill: none; stroke: var(--ip-amber); stroke-width: 2; stroke-dasharray: 3 7; opacity: .7; stroke-linecap: round; }
+
+.ui-modern .ip-room { cursor: pointer; outline: none; }
+.ui-modern .ip-room-shell {
+  fill: rgba(16, 26, 44, .92); stroke: rgba(132, 166, 214, .3); stroke-width: 1.5;
+  transition: fill var(--ip-med), stroke var(--ip-med), filter var(--ip-med);
+}
+.ui-modern .ip-room-head { fill: rgba(132, 166, 214, .09); }
+.ui-modern .ip-room-icon { color: var(--ip-text-2); }
+.ui-modern .ip-room-name { fill: var(--ip-text); font: 600 16px var(--ip-font-display); letter-spacing: .03em; }
+.ui-modern .ip-room-glyphs { color: var(--ip-text-3); }
+.ui-modern .ip-room:hover .ip-room-shell, .ui-modern .ip-room:focus-visible .ip-room-shell { stroke: rgba(86, 211, 230, .7); fill: rgba(20, 34, 58, .96); }
+.ui-modern .ip-room.is-here .ip-room-shell { stroke: var(--ip-amber); stroke-width: 2.2; filter: drop-shadow(0 0 10px rgba(244, 182, 72, .45)); }
+.ui-modern .ip-room.is-here .ip-room-head { fill: rgba(244, 182, 72, .16); }
+.ui-modern .ip-room.is-here .ip-room-icon { color: var(--ip-amber); }
+.ui-modern .ip-room.is-selected .ip-room-shell { stroke: var(--ip-cyan); stroke-width: 2.4; filter: drop-shadow(0 0 12px rgba(86, 211, 230, .5)); }
+.ui-modern .ip-room.is-alarm .ip-room-shell { stroke: var(--ip-red); animation: ip-room-alarm 1.2s ease-in-out infinite; }
+.ui-modern .ip-room.is-alarm .ip-room-head { fill: rgba(255, 84, 104, .2); }
+@keyframes ip-room-alarm { 50% { fill: rgba(60, 14, 24, .95); } }
+.ui-modern .ip-room-alarm rect { fill: var(--ip-red); }
+.ui-modern .ip-room-alarm text { fill: #fff; font: 700 10px var(--ip-font-display); letter-spacing: .18em; text-anchor: middle; }
+.ui-modern .ip-room.is-dim { opacity: .35; }
+.ui-modern .ip-room.is-target .ip-room-shell { stroke: var(--ip-cyan); fill: rgba(16, 44, 58, .95); }
+.ui-modern .ip-room-target { fill: none; stroke: var(--ip-cyan); stroke-width: 2; stroke-dasharray: 8 6; animation: ip-dash 1s linear infinite; pointer-events: none; }
+.ui-modern .ip-room.is-target:hover .ip-room-shell { fill: rgba(30, 70, 86, .95); }
+.ui-modern .ip-room-more { fill: var(--ip-text-2); font: 600 12px var(--ip-font-display); text-anchor: end; }
+.ui-modern .ip-body-halo { fill: rgba(255, 77, 94, .14); stroke: var(--ip-red); stroke-width: 1.6; stroke-dasharray: 3 2; }
+.ui-modern .ip-token--body { cursor: default; }
+.ui-modern .ip-token--body .ip-token-av { opacity: .8; }
+.ui-modern .ip-token-name.ip-body-name { fill: var(--ip-red); }
+.ui-modern .ip-room-bodyflag rect { fill: rgba(255, 77, 94, .18); stroke: var(--ip-red); stroke-width: 1; }
+.ui-modern .ip-room-bodyflag text { fill: var(--ip-red); font: 700 10px var(--ip-font-display); letter-spacing: .14em; text-anchor: middle; }
+.ui-modern .ip-room.has-body .ip-room-shell { stroke: var(--ip-red); }
+.ui-modern .ip-room.has-body .ip-room-shell { stroke-dasharray: none; }
+
+.ui-modern .ip-token { transition: transform 900ms var(--ip-ease); cursor: pointer; outline: none; }
+.ui-modern .ip-token-halo { fill: none; stroke: var(--av); stroke-width: 2; opacity: 0; transition: opacity var(--ip-fast); }
+.ui-modern .ip-token:hover .ip-token-halo, .ui-modern .ip-token:focus-visible .ip-token-halo, .ui-modern .ip-token.is-selected .ip-token-halo { opacity: 1; filter: drop-shadow(0 0 5px var(--av)); }
+.ui-modern .ip-token.is-you .ip-token-halo { opacity: 1; stroke: var(--ip-amber); stroke-dasharray: 3 3; animation: ip-dash 2s linear infinite; }
+.ui-modern .ip-token-av { overflow: visible; }
+.ui-modern .ip-token-name { fill: var(--ip-text-2); font: 600 10.5px var(--ip-font-display); text-anchor: middle; letter-spacing: .02em; paint-order: stroke; stroke: #060b14; stroke-width: 3px; }
+.ui-modern .ip-token.is-you .ip-token-name { fill: var(--ip-amber); }
+.ui-modern .ip-token:hover .ip-token-name { fill: #fff; }

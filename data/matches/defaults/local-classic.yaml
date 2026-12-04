@@ -1,0 +1,16 @@
+# Eight AI seats on the local model server, classic mode, Meridian map.
+# Expected duration: lean preset, roughly 10-15+ min on the local server (untuned).
+# Run: uv run tip match run data/matches/local-classic.yaml --watch
+mode: classic
+map: maps/meridian.yaml
+seed: 1
+preset: lean
+seats:
+  - {color: Red, adapter: openai_compat, endpoint: local, personality: detective}
+  - {color: Blue, adapter: openai_compat, endpoint: local, personality: opportunist}
+  - {color: Green, adapter: openai_compat, endpoint: local, personality: social}
+  - {color: Yellow, adapter: openai_compat, endpoint: local, personality: quiet}
+  - {color: Orange, adapter: openai_compat, endpoint: local, personality: aggressive}
+  - {color: Purple, adapter: openai_compat, endpoint: local, personality: truth_seeker}
+  - {color: Cyan, adapter: openai_compat, endpoint: local, personality: manipulator}
+  - {color: White, adapter: openai_compat, endpoint: local, personality: loyalist}

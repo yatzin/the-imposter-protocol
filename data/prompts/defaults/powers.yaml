@@ -1,0 +1,56 @@
+# Secret powers: per power, `<power>_found` is told to the player the moment they find it, and
+# `<power>_how` is shown under "Your powers" while the power is unused. Plain second person; no
+# placeholders (except `nanobots_inside`). One pair of keys for every power in the game.
+# `nanobots_inside` is shown, once per injection, while nanobots someone put in you can still be set
+# off: `${holder}` (who, as you saw them), `${start}` and `${until}` (the first and last tick).
+tracking_bug_found: "While finishing your work you found a tracking bug in the maintenance kit."
+tracking_bug_how: "You have a tracking bug. Plant it on someone in your room and, for a short time, you privately learn which room they are in and what they are doing. They are not told. You can use it once."
+camera_hack_found: "While finishing your work you gained access to the ship's camera system."
+camera_hack_how: "You have a camera hack. Use it to see, for a short time, who is in every room, where any bodies are, and every kill as it happens. You can use it once."
+cloak_found: "While finishing your work you found a cloak that scrambles how you look on camera and in person."
+cloak_how: "You have a cloak. Use it and, for a short time, anyone who sees you sees only a cloaked figure instead of your name. What you do is still seen. You can use it once."
+nanobots_found: "While finishing your work you found a case of nanobots."
+nanobots_how: "You have nanobots. Inject someone in your room and send them a message, such as a demand. They are told about the nanobots and read your message. The nanobots do nothing for a few ticks. Then you get a short window in which you can set them off from anywhere, and that person collapses and dies where they stand. You do not have to. When the window closes, the nanobots are spent. You can use it once."
+last_words_found: "While finishing your work you found a recorder that can store one last message."
+last_words_how: "You have a last-words recorder. It stays with you for the whole match. Record a short message as your action; you can replace it with a new one after a few ticks, as often as you like. If you are killed, the moment you die the ship's system tells everyone that you are confirmed dead and plays your message to all. Nothing is played if you never recorded a message, or if you are voted out."
+shield_pulse_found: "While finishing your work you found a shield pulse emitter and clipped it on."
+shield_pulse_how: "You have a shield pulse. It works on its own: the first time someone tries to kill you, the attempt fails and you survive. You learn who tried, but nobody else sees anything. After that the shield is spent."
+overclock_found: "While finishing your work you found an overclock chip for your suit."
+overclock_how: "You have an overclock. Using it does not cost your action. After you use it, you take two actions this tick: pick one, then pick a second, and both happen this tick in that order. Every wait still applies, so you cannot kill twice. You can use it once."
+dossier_found: "While finishing your work you found a way into the crew records."
+dossier_how: "You have a dossier. Using it does not cost your action. Pick any player, wherever they are, and you privately learn their true role. Nobody else is told, so you can never prove it. You can use it once."
+omniscient_window_found: "While finishing your work you found a link into the ship's tracking system."
+omniscient_window_how: "You have an omniscient window. Using it does not cost your action. At the end of the tick you see which room every player is in. The price: everyone is told which room you are in, by your real name, even if you are cloaked or the lights are out. You can use it once."
+proof_of_presence_found: "While finishing your work you found a secure logger that the ship trusts."
+proof_of_presence_how: "You have a proof of presence. Using it does not cost your action. At the end of the tick the game makes a record of the tick, your room and who is with you. Only you get it. Later you can show it once to everyone in your room, and it is marked as verified by the game, so it cannot be faked. You can use it once."
+nanobots_inside: "Nanobots are inside you, put there by ${holder}. They are dangerous from tick ${start} through tick ${until}: in that time ${holder} can set them off and you will collapse and die."
+echo_recorder_found: "While finishing your work you found a tiny recorder with a long memory."
+echo_recorder_how: "You have an echo recorder. Using it does not cost your action. It is planted in the room you are in. For a short time you hear everything said in that room, whispers included, from wherever you are, just as someone standing there would hear it. Nobody is told. You can use it once."
+play_dead_found: "While finishing your work you found a way to slow your heart to almost nothing."
+play_dead_how: "You have play dead. Lie still in your room for a few ticks and look like a body. You cannot act or speak, and nobody can target you. Players who see the room find a body, but the life monitor still shows you alive. Anyone who examines you sees you are pretending, and you get up. If someone reports you, a meeting starts and everyone is told you were only playing dead, so you will have to explain. A meeting always gets you up, and you attend it. You can play dead as often as you like, for 1 to a few ticks each time."
+dead_switch_found: "While finishing your work you found a switch wired to your own pulse."
+dead_switch_how: "You have a dead switch. It works by itself, and you cannot trigger it. If you are killed, a small system fault starts at once. Everyone is told about an unusual system fault, but not that it is yours. It does nothing if you are voted out. You can use it once."
+double_vote_found: "While finishing your work you found a second ballot slip."
+double_vote_how: "You have a double vote. In a vote, add \"vote_power\": \"double_vote\" to your answer and your vote counts twice. Everyone is told that someone's vote counted twice, but not whose. You can use it once."
+emergency_veto_found: "While finishing your work you found a sealed emergency veto."
+emergency_veto_how: "You have an emergency veto. In a vote, add \"vote_power\": \"emergency_veto\" to your answer. If the vote would eject someone, the ejection is cancelled and everyone is told you vetoed it. If nobody would be ejected, you keep it. You can use it once."
+meeting_device_found: "While finishing your work you found a portable meeting device clipped to a supply crate."
+meeting_device_how: "You have a portable meeting device. Using it does not cost your action. Use it anywhere, at any time, and a meeting is called right away; everyone is told you called it with a portable device, and you speak first. It does not use up your emergency meetings, and you can use it again after it has rested for a few ticks. It cannot be used while a reactor or oxygen emergency is running."
+teleporter_found: "While finishing your work you found a portable teleporter in a locked case."
+skip_meeting_found: "While finishing your work you found a medical excuse slip with the captain's seal."
+skip_meeting_how: "You have a skip-meeting pass. On any of your turns in a meeting, use it to sit the meeting out: you still hear everything said, but you cannot speak or vote, nobody can address you, and you cannot be voted out (votes for you count as skip). Nobody is told: you are simply not heard from. You can use it once."
+anonymous_announcement_found: "While finishing your work you found a way into the ship's public address system."
+anonymous_announcement_how: "You have anonymous announcements. Send a message to everyone aboard, wherever they are, signed by nobody: nobody learns it was you. In free roam it does not cost your action; in a meeting you can send one with any of your turns. It has a few uses."
+distraction_found: "While finishing your work you found an override for the ship's alert system."
+distraction_how: "You have a distraction. Using it does not cost your action. Pick a room, and optionally say what is wrong there, and the ship plays an emergency alert to everyone calling all hands to that room. Nobody learns it was you. There is no real emergency: nothing happens in that room, and nobody has to go, you included. Use it to draw people away or together."
+teleporter_how: "You have a portable teleporter. Use it as your action to appear in any other room at once, even through locked doors. Everyone in the room you leave sees you vanish in a flash, and everyone in the room you arrive in sees you appear in a flash. Anyone following you loses you. You cannot use it while hiding. It only has a few charges, and when the last one is used it is spent."
+# Extra answer fields, shown in the answer format only to a holder: `<power>_vote_field` (the vote
+# answer, for a power used with your vote) and `show_proof_field` (a speech answer, only while you
+# hold a verified record you have not shown).
+double_vote_vote_field: '- "vote_power": optional. "double_vote" makes your vote count twice, once only. Leave it out to keep the power.'
+emergency_veto_vote_field: '- "vote_power": optional. "emergency_veto" cancels the ejection if this vote would eject someone, once only. Leave it out to keep the power.'
+# `<power>_meeting_field`: any meeting answer (speech, hand, reply, vote), for a power that works
+# on any meeting turn.
+skip_meeting_meeting_field: '- "skip_meeting": optional. true sits this meeting out: you cannot speak, vote or be voted out for the rest of it. Once only. Leave it out to keep the power.'
+anonymous_announcement_meeting_field: '- "announce": optional. A message to everyone, signed by nobody (nobody learns it was you). Uses one of your announcements. Leave it out to keep them.'
+show_proof_field: '- "show_proof": optional. true shows your verified presence record to everyone in the meeting, once. It cannot be faked.'

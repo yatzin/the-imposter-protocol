@@ -1,0 +1,104 @@
+/* Modern interface: the non-match screens (home, matches, settings) and the end-of-match and
+   lock cards. */
+
+/* ---------- home ---------- */
+.ui-modern .ip-hero {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: var(--ip-s8);
+  padding: 48px 44px; border-radius: var(--ip-r3); border: 1px solid var(--ip-line-strong);
+  background: radial-gradient(600px 300px at 85% 20%, rgba(244, 182, 72, .14), transparent 70%), radial-gradient(700px 400px at 0% 100%, rgba(86, 211, 230, .12), transparent 70%), linear-gradient(160deg, #111c30, #080e19);
+  margin-bottom: var(--ip-s8);
+}
+.ui-modern .ip-hero-grid { position: absolute; inset: 0; background: linear-gradient(rgba(132, 166, 214, .06) 1px, transparent 1px) 0 0 / 34px 34px, linear-gradient(90deg, rgba(132, 166, 214, .06) 1px, transparent 1px) 0 0 / 34px 34px; mask-image: linear-gradient(90deg, transparent, #000 60%); pointer-events: none; }
+.ui-modern .ip-hero-text, .ui-modern .ip-hero-stats { position: relative; }
+.ui-modern .ip-hero-kicker { color: var(--ip-amber); }
+.ui-modern .ip-hero-title { margin: 10px 0 12px; font: 600 clamp(38px, 5vw, 64px) var(--ip-font-display); line-height: .98; letter-spacing: -.01em; }
+.ui-modern .ip-hero-sub { margin: 0 0 26px; max-width: 54ch; color: var(--ip-text-2); font-size: var(--ip-fs-lg); line-height: 1.55; }
+.ui-modern .ip-hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.ui-modern .ip-hero-stats { display: grid; align-content: center; gap: 10px; }
+.ui-modern .ip-bigstat { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 18px; border: 1px solid var(--ip-line); border-radius: var(--ip-r2); background: rgba(5, 9, 17, .55); }
+.ui-modern .ip-bigstat-v { font: 600 34px var(--ip-font-display); font-variant-numeric: tabular-nums; }
+.ui-modern .ip-bigstat-v small { font-size: .5em; color: var(--ip-text-3); }
+.ui-modern .ip-block { margin-bottom: var(--ip-s8); }
+.ui-modern .ip-block-head { display: flex; justify-content: space-between; align-items: baseline; }
+.ui-modern .ip-block-title { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font: 600 var(--ip-fs-xl) var(--ip-font-display); letter-spacing: .02em; }
+.ui-modern .ip-live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ip-green); box-shadow: 0 0 10px var(--ip-green); animation: ip-pulse 1.4s infinite; display: inline-block; flex: none; }
+.ui-modern .ip-ops { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.ui-modern .ip-op {
+  position: relative; display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; border-radius: var(--ip-r2); text-decoration: none; color: var(--ip-text);
+  background: linear-gradient(180deg, var(--ip-panel-2), var(--ip-panel)); border: 1px solid rgba(68, 220, 155, .35); transition: all var(--ip-med) var(--ip-ease);
+}
+.ui-modern .ip-op:hover { transform: translateY(-3px); border-color: var(--ip-green); box-shadow: 0 14px 40px rgba(0, 0, 0, .4), 0 0 24px rgba(68, 220, 155, .12); }
+.ui-modern .ip-op-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ui-modern .ip-op .ip-run { padding: 0; }
+.ui-modern .ip-op-meta { font-size: var(--ip-fs-sm); color: var(--ip-text-3); }
+.ui-modern .ip-op-go { display: inline-flex; align-items: center; gap: 6px; color: var(--ip-green); font: 600 var(--ip-fs-sm) var(--ip-font-display); letter-spacing: .08em; text-transform: uppercase; }
+.ui-modern .ip-crew { display: inline-flex; align-items: center; }
+.ui-modern .ip-crew-member { margin-right: -6px; display: inline-flex; transition: transform var(--ip-fast); }
+.ui-modern .ip-crew-member:hover { transform: translateY(-3px); z-index: 1; }
+.ui-modern .ip-crew-member.is-human .ip-av-bg { stroke: var(--ip-amber); stroke-width: 3; }
+.ui-modern .ip-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ui-modern .ip-results li { display: grid; grid-template-columns: 170px auto 1fr auto; align-items: center; gap: 18px; padding: 10px 14px; border-radius: var(--ip-r2); background: rgba(132, 166, 214, .04); border: 1px solid var(--ip-line); }
+.ui-modern .ip-outcome { display: inline-flex; align-items: center; gap: 7px; font: 600 var(--ip-fs-sm) var(--ip-font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--ip-text-2); white-space: nowrap; }
+.ui-modern .ip-outcome.is-crew { color: var(--ip-cyan); }
+.ui-modern .ip-outcome.is-imp { color: var(--ip-red); }
+.ui-modern .ip-outcome.is-wild { color: var(--ip-violet); }
+.ui-modern .ip-outcome.is-live { color: var(--ip-green); }
+.ui-modern .ip-outcome.is-bad { color: var(--ip-amber); }
+
+/* ---------- matches ---------- */
+.ui-modern .ip-matchlist { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px; }
+.ui-modern .ip-matchrow { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto auto; align-items: center; gap: 18px; padding: 12px 14px; border-radius: var(--ip-r2); background: linear-gradient(90deg, rgba(132, 166, 214, .05), rgba(132, 166, 214, .02)); border: 1px solid var(--ip-line); transition: border-color var(--ip-fast), background var(--ip-fast); }
+.ui-modern .ip-matchrow:hover { border-color: var(--ip-line-strong); background: rgba(132, 166, 214, .07); }
+.ui-modern .ip-matchrow.is-live { border-color: rgba(68, 220, 155, .35); }
+.ui-modern .ip-matchrow.is-bad { grid-template-columns: 170px auto 1fr auto; opacity: .8; }
+.ui-modern .ip-matchrow-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ui-modern .ip-matchrow-when { font-weight: 600; }
+.ui-modern .ip-matchrow-main .ip-dim { font-size: var(--ip-fs-sm); }
+.ui-modern .ip-matchrow-actions { display: flex; align-items: center; gap: 6px; }
+@media (max-width: 860px) {
+  .ui-modern .ip-hero { grid-template-columns: 1fr; padding: 28px 22px; }
+  .ui-modern .ip-matchrow, .ui-modern .ip-results li { grid-template-columns: 1fr auto; }
+  .ui-modern .ip-matchrow .ip-crew, .ui-modern .ip-results li .ip-crew { display: none; }
+  .ui-modern .ip-page { padding: var(--ip-s5) var(--ip-s4); }
+}
+
+/* ---------- settings ---------- */
+.ui-modern .ip-uiopts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 14px; }
+.ui-modern .ip-uiopt { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: var(--ip-r2); border: 1px solid var(--ip-line-strong); background: rgba(132, 166, 214, .04); color: var(--ip-text); cursor: pointer; text-align: left; transition: all var(--ip-fast); }
+.ui-modern .ip-uiopt:hover { border-color: rgba(244, 182, 72, .5); }
+.ui-modern .ip-uiopt.is-on { border-color: var(--ip-amber); background: var(--ip-amber-soft); box-shadow: var(--ip-glow-amber); cursor: default; }
+.ui-modern .ip-uiopt-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--ip-r1); background: rgba(132, 166, 214, .1); color: var(--ip-amber); flex: none; }
+.ui-modern .ip-uiopt-main { display: flex; flex-direction: column; gap: 4px; }
+.ui-modern .ip-uiopt-title { display: flex; align-items: center; gap: 8px; font: 600 var(--ip-fs-lg) var(--ip-font-display); }
+.ui-modern .ip-uiopt-text { font-size: var(--ip-fs-sm); color: var(--ip-text-2); }
+
+/* ---------- end of match ---------- */
+.ui-modern .ip-end .ip-overlay-card { width: min(760px, 94vw); padding: 34px 34px 28px; text-align: center; overflow: auto; }
+.ui-modern .ip-end-burst { width: 84px; height: 84px; margin: 0 auto 10px; display: grid; place-items: center; border-radius: 50%; color: var(--end); background: radial-gradient(circle, color-mix(in srgb, var(--end) 30%, transparent), transparent 70%); border: 1px solid color-mix(in srgb, var(--end) 60%, transparent); animation: ip-pop var(--ip-slow) var(--ip-ease); }
+.ui-modern .ip-end--cyan { --end: var(--ip-cyan); }
+.ui-modern .ip-end--red { --end: var(--ip-red); }
+.ui-modern .ip-end--violet { --end: var(--ip-violet); }
+.ui-modern .ip-end--neutral { --end: var(--ip-text-2); }
+.ui-modern .ip-end-kicker { justify-content: center; }
+.ui-modern .ip-end-title { margin: 6px 0 6px; font: 600 46px var(--ip-font-display); color: var(--end); text-shadow: 0 0 40px color-mix(in srgb, var(--end) 45%, transparent); letter-spacing: .01em; }
+.ui-modern .ip-end-you { margin: 0 0 6px; font: 600 var(--ip-fs-lg) var(--ip-font-display); letter-spacing: .1em; text-transform: uppercase; }
+.ui-modern .ip-end-you.is-win { color: var(--ip-green); }
+.ui-modern .ip-end-you.is-loss { color: var(--ip-red); }
+.ui-modern .ip-end-reason { margin: 0 auto 20px; color: var(--ip-text-2); max-width: 52ch; }
+.ui-modern .ip-end-roster { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.ui-modern .ip-end-player { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 12px 6px; border-radius: var(--ip-r2); border: 1px solid var(--ip-line); background: rgba(132, 166, 214, .04); animation: ip-rise var(--ip-slow) var(--ip-ease) both; }
+.ui-modern .ip-end-player:nth-child(2) { animation-delay: 60ms; } .ui-modern .ip-end-player:nth-child(3) { animation-delay: 120ms; }
+.ui-modern .ip-end-player:nth-child(4) { animation-delay: 180ms; } .ui-modern .ip-end-player:nth-child(5) { animation-delay: 240ms; }
+.ui-modern .ip-end-player:nth-child(6) { animation-delay: 300ms; } .ui-modern .ip-end-player:nth-child(n+7) { animation-delay: 360ms; }
+.ui-modern .ip-end-player.is-impostor { border-color: rgba(255, 84, 104, .5); background: var(--ip-red-soft); }
+.ui-modern .ip-end-name { font-weight: 600; font-size: var(--ip-fs-sm); }
+.ui-modern .ip-end-role { font: 700 10px var(--ip-font-display); letter-spacing: .16em; text-transform: uppercase; color: var(--ip-text-3); }
+.ui-modern .ip-end-role.is-red { color: var(--ip-red); }
+.ui-modern .ip-end-role.is-cyan { color: var(--ip-cyan); }
+.ui-modern .ip-end-role.is-violet { color: var(--ip-violet); }
+.ui-modern .ip-end-actions { justify-content: center; margin-top: 20px; }
+
+/* ---------- lock ---------- */
+.ui-modern .ip-lock { max-width: 520px; text-align: center; }
+.ui-modern .ip-lock-icon { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 6px; border-radius: 50%; background: var(--ip-amber-soft); color: var(--ip-amber); border: 1px solid rgba(244, 182, 72, .4); }
+.ui-modern .ip-lock p { color: var(--ip-text-2); margin: 0 0 18px; }

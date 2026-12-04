@@ -1,0 +1,274 @@
+/* Modern interface: the HUD side panels — identity, objectives, roster, comms, event log, room
+   intelligence and the station directory. */
+
+/* ---------- sections ---------- */
+.ui-modern .ip-section { display: flex; flex-direction: column; gap: 8px; }
+.ui-modern .ip-section-head { display: flex; align-items: center; justify-content: space-between; }
+.ui-modern .ip-section-head h3 { margin: 0; }
+.ui-modern .ip-disclose {
+  display: flex; width: 100%; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--ip-r1);
+  border: 1px solid var(--ip-line); background: rgba(132, 166, 214, .04); color: var(--ip-text-2); cursor: pointer;
+  font: 600 var(--ip-fs-sm) var(--ip-font-display); letter-spacing: .04em; text-align: left;
+}
+.ui-modern .ip-disclose .ip-dim { font-weight: 400; font-family: var(--ip-font-ui); font-size: var(--ip-fs-xs); flex: 1 1 auto; }
+.ui-modern .ip-disclose:hover { color: var(--ip-text); border-color: var(--ip-line-strong); }
+.ui-modern .ip-notes-text { margin-top: 8px; font-size: var(--ip-fs-sm) !important; }
+
+/* ---------- identity ---------- */
+.ui-modern .ip-identity { display: flex; flex-direction: column; gap: 14px; }
+.ui-modern .ip-idcard {
+  position: relative; display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: var(--ip-r2); overflow: hidden;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--av) 22%, #0c1424), #0c1424 70%);
+  border: 1px solid color-mix(in srgb, var(--av) 45%, transparent);
+}
+.ui-modern .ip-idcard::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px); pointer-events: none; }
+.ui-modern .ip-idcard-portrait .ip-avatar .ip-av-figure { animation: ip-breathe 4s ease-in-out infinite; }
+.ui-modern .ip-idcard-main { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ui-modern .ip-idcard-name { font: 600 var(--ip-fs-2xl) var(--ip-font-display); line-height: 1; letter-spacing: .01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-modern .ip-idcard-sub { display: flex; align-items: center; gap: 6px; font-size: var(--ip-fs-xs); color: var(--ip-text-2); text-transform: uppercase; letter-spacing: .12em; }
+.ui-modern .ip-idcard-role { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.ui-modern .ip-idcard--red { box-shadow: inset 3px 0 0 var(--ip-red); }
+.ui-modern .ip-idcard--cyan { box-shadow: inset 3px 0 0 var(--ip-cyan); }
+.ui-modern .ip-idcard--violet { box-shadow: inset 3px 0 0 var(--ip-violet); }
+.ui-modern .ip-swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; box-shadow: 0 0 0 1px rgba(255, 255, 255, .25); }
+.ui-modern .ip-goal { margin: 0; font-size: var(--ip-fs-sm); color: var(--ip-text-2); line-height: 1.5; }
+.ui-modern .ip-facts { margin: 0; display: grid; gap: 1px; border: 1px solid var(--ip-line); border-radius: var(--ip-r1); overflow: hidden; }
+.ui-modern .ip-facts > div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; background: rgba(132, 166, 214, .035); }
+.ui-modern .ip-facts dt { display: flex; align-items: center; gap: 6px; color: var(--ip-text-3); font: 600 var(--ip-fs-xs) var(--ip-font-display); letter-spacing: .12em; text-transform: uppercase; }
+.ui-modern .ip-facts dd { margin: 0; text-align: right; font-size: var(--ip-fs-sm); min-width: 0; }
+.ui-modern .ip-partners { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.ui-modern .ip-who { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; white-space: nowrap; }
+.ui-modern .ip-tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ui-modern .ip-task { display: flex; gap: 10px; padding: 8px 10px; border-radius: var(--ip-r1); background: rgba(132, 166, 214, .04); border: 1px solid var(--ip-line); transition: all var(--ip-med) var(--ip-ease); }
+.ui-modern .ip-task-check { width: 18px; height: 18px; flex: none; border-radius: 3px; border: 1.5px solid var(--ip-line-strong); display: grid; place-items: center; margin-top: 1px; }
+.ui-modern .ip-task.is-done { opacity: .62; }
+.ui-modern .ip-task.is-done .ip-task-check { background: var(--ip-green); border-color: var(--ip-green); color: #04140c; animation: ip-pop var(--ip-med) var(--ip-ease); }
+.ui-modern .ip-task.is-done .ip-task-name { text-decoration: line-through; text-decoration-color: rgba(255, 255, 255, .35); }
+.ui-modern .ip-task-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ui-modern .ip-task-name { font-weight: 600; font-size: var(--ip-fs-sm); }
+.ui-modern .ip-task-meta { display: flex; justify-content: space-between; gap: 6px; font-size: var(--ip-fs-xs); color: var(--ip-text-3); }
+.ui-modern .ip-task-kind { text-transform: uppercase; letter-spacing: .1em; font-family: var(--ip-font-display); }
+.ui-modern .ip-task-tag { margin-left: 6px; padding: 0 5px; border-radius: 2px; background: var(--ip-violet-soft); color: var(--ip-violet); font: 700 9px var(--ip-font-display); letter-spacing: .12em; text-transform: uppercase; vertical-align: middle; }
+.ui-modern .ip-powers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ui-modern .ip-powers li { padding: 8px 10px; border-radius: var(--ip-r1); background: linear-gradient(90deg, rgba(244, 182, 72, .1), transparent); border: 1px solid rgba(244, 182, 72, .25); display: flex; flex-direction: column; gap: 3px; }
+.ui-modern .ip-power-name { display: flex; align-items: center; gap: 6px; color: var(--ip-amber); font: 600 var(--ip-fs-sm) var(--ip-font-display); letter-spacing: .04em; }
+.ui-modern .ip-power-how { font-size: var(--ip-fs-xs); color: var(--ip-text-2); }
+.ui-modern .ip-trail-list { list-style: none; margin: 8px 0 0; padding: 0 2px 0 0; max-height: 260px; overflow-y: auto; display: grid; gap: 6px; }
+.ui-modern .ip-trail-stay { border-left: 2px solid var(--ip-line-strong); padding: 4px 0 4px 10px; font-size: var(--ip-fs-xs); color: var(--ip-text-2); }
+.ui-modern .ip-trail-stay.is-now { border-left-color: var(--ip-amber); }
+.ui-modern .ip-trail-stay.is-meeting { border-left-color: var(--ip-violet, #a78bff); }
+.ui-modern .ip-trail-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.ui-modern .ip-trail-head .ip-linkish { font-size: var(--ip-fs-sm); font-weight: 600; }
+.ui-modern .ip-trail-when { font-family: var(--ip-font-mono); font-size: 11px; color: var(--ip-text-3, var(--ip-text-2)); white-space: nowrap; }
+.ui-modern .ip-trail-people { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin-top: 3px; }
+.ui-modern .ip-trail-note { display: flex; gap: 5px; align-items: center; margin-top: 3px; }
+.ui-modern .ip-trail-note--danger, .ui-modern .ip-trail-note--body { color: var(--ip-red); }
+.ui-modern .ip-trail-note--task { color: var(--ip-green, #4ade80); }
+.ui-modern .ip-character-body { padding: 10px 2px 0; font-size: var(--ip-fs-sm); color: var(--ip-text-2); }
+.ui-modern .ip-backstory, .ui-modern .ip-secret { white-space: pre-line; margin: 0 0 10px; }
+.ui-modern .ip-secret { color: #ffb3bc; }
+
+/* ---------- roster ---------- */
+.ui-modern .ip-roster { display: flex; flex-direction: column; gap: 8px; }
+.ui-modern .ip-hud-right .ip-roster { padding: 12px; overflow: auto; }
+.ui-modern .ip-roster-head { display: flex; justify-content: space-between; align-items: center; }
+.ui-modern .ip-roster-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.ui-modern .ip-roster-row {
+  width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto auto; align-items: center; gap: 10px;
+  padding: 6px 8px; border-radius: var(--ip-r1); border: 1px solid transparent; background: transparent; color: var(--ip-text); cursor: pointer; text-align: left;
+  transition: background var(--ip-fast), border-color var(--ip-fast);
+}
+.ui-modern .ip-roster-row:hover { background: rgba(132, 166, 214, .07); }
+.ui-modern .ip-roster-row.is-selected { border-color: var(--av); background: color-mix(in srgb, var(--av) 12%, transparent); }
+.ui-modern .ip-roster-row.is-you { box-shadow: inset 2px 0 0 var(--ip-amber); }
+.ui-modern .ip-roster-row.is-out { opacity: .5; }
+.ui-modern .ip-roster-name { font-weight: 600; font-size: var(--ip-fs-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-modern .ip-roster-where { font-size: var(--ip-fs-xs); color: var(--ip-text-2); white-space: nowrap; }
+.ui-modern .ip-you-tag { font: 700 9px var(--ip-font-display); color: var(--ip-amber); letter-spacing: .14em; text-transform: uppercase; }
+.ui-modern .ip-role-dot { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; }
+.ui-modern .ip-role-dot--red { background: var(--ip-red-soft); color: var(--ip-red); }
+.ui-modern .ip-role-dot--cyan { background: var(--ip-cyan-soft); color: var(--ip-cyan); }
+.ui-modern .ip-role-dot--violet { background: var(--ip-violet-soft); color: var(--ip-violet); }
+.ui-modern .ip-viewpick { display: flex; flex-direction: column; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--ip-line); }
+.ui-modern .ip-viewpick .ip-hint { margin: 0; }
+
+/* ---------- event log ---------- */
+.ui-modern .ip-log { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.ui-modern .ip-log > .ip-chips { padding: 10px 12px; border-bottom: 1px solid var(--ip-line); flex: none; }
+.ui-modern .ip-log-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 8px 0; }
+.ui-modern .ip-log-empty { padding: 18px 16px; color: var(--ip-text-3); font-size: var(--ip-fs-sm); list-style: none; }
+.ui-modern .ip-ev { --ev: var(--ip-text-3); display: grid; grid-template-columns: 36px 22px minmax(0, 1fr); gap: 6px; padding: 5px 12px 5px 6px; position: relative; animation: ip-fade-up var(--ip-med) var(--ip-ease); }
+.ui-modern .ip-ev-tick { font: 600 10.5px var(--ip-font-mono); color: var(--ip-text-3); text-align: right; padding-top: 3px; }
+.ui-modern .ip-ev-icon { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: var(--ev); background: color-mix(in srgb, var(--ev) 14%, transparent); }
+.ui-modern .ip-ev-body { min-width: 0; font-size: var(--ip-fs-sm); color: var(--ip-text-2); padding-top: 2px; }
+.ui-modern .ip-ev-title { color: var(--ip-text); font-weight: 600; }
+.ui-modern .ip-ev-text { color: var(--ip-text-2); }
+.ui-modern .ip-ev-speaker { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--ip-text); font-size: var(--ip-fs-sm); }
+.ui-modern .ip-ev-quote { margin: 4px 0 2px; padding: 8px 10px; border-left: 2px solid var(--ip-violet); background: rgba(167, 139, 255, .07); color: var(--ip-text); border-radius: 0 var(--ip-r1) var(--ip-r1) 0; font-size: var(--ip-fs-md); }
+.ui-modern .ip-ev-votes { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3px; }
+.ui-modern .ip-ev-votes li { display: flex; align-items: center; gap: 6px; }
+.ui-modern .ip-ev--movement { --ev: #7fa3d8; }
+.ui-modern .ip-ev--danger { --ev: var(--ip-red); }
+.ui-modern .ip-ev--meeting, .ui-modern .ip-ev--vote { --ev: var(--ip-violet); }
+.ui-modern .ip-ev--task { --ev: var(--ip-green); }
+.ui-modern .ip-ev--sabotage { --ev: #ff7d4a; }
+.ui-modern .ip-ev--intel { --ev: var(--ip-cyan); }
+.ui-modern .ip-ev--chat { --ev: #c9d4e6; }
+.ui-modern .ip-ev--power { --ev: var(--ip-amber); }
+.ui-modern .ip-ev.is-major { margin: 6px 8px; padding: 8px 10px 8px 4px; border-radius: var(--ip-r1); background: color-mix(in srgb, var(--ev) 10%, transparent); border: 1px solid color-mix(in srgb, var(--ev) 40%, transparent); }
+.ui-modern .ip-ev.is-major .ip-ev-body { color: var(--ip-text); }
+.ui-modern .ip-ev--danger.is-major { animation: ip-fade-up var(--ip-med) var(--ip-ease), ip-danger-flash 1.4s ease-out; }
+@keyframes ip-danger-flash { 0% { box-shadow: 0 0 0 0 rgba(255, 84, 104, .6); } 100% { box-shadow: 0 0 0 12px rgba(255, 84, 104, 0); } }
+
+/* ---------- comms ---------- */
+.ui-modern .ip-comms { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.ui-modern .ip-comms-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--ip-line); flex-wrap: wrap; }
+.ui-modern .ip-comms-room { display: flex; align-items: center; gap: 6px; font: 600 var(--ip-fs-sm) var(--ip-font-display); letter-spacing: .04em; color: var(--ip-text); }
+.ui-modern .ip-comms-room .ip-icon { color: var(--ip-cyan); }
+.ui-modern .ip-comms-room .ip-dim { font-family: var(--ip-font-ui); font-weight: 400; letter-spacing: 0; }
+.ui-modern .ip-msgs { flex: 1 1 auto; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.ui-modern .ip-msg { display: flex; gap: 8px; align-items: flex-end; animation: ip-fade-up var(--ip-med) var(--ip-ease); max-width: 92%; }
+.ui-modern .ip-msg-bubble { min-width: 0; padding: 7px 10px 8px; border-radius: 10px 10px 10px 2px; background: rgba(132, 166, 214, .08); border: 1px solid var(--ip-line); }
+.ui-modern .ip-msg.is-mine { align-self: flex-end; }
+.ui-modern .ip-msg.is-mine .ip-msg-bubble { border-radius: 10px 10px 2px 10px; background: rgba(244, 182, 72, .12); border-color: rgba(244, 182, 72, .3); }
+.ui-modern .ip-msg.is-private .ip-msg-bubble { background: rgba(167, 139, 255, .1); border-color: rgba(167, 139, 255, .4); border-style: dashed; }
+.ui-modern .ip-roster-where.is-dead { color: var(--ip-red); font-weight: 600; }
+.ui-modern .ip-roster-where.is-ejected { color: var(--ip-violet); font-weight: 600; }
+.ui-modern .ip-person { display: flex; flex-direction: column; gap: 10px; min-height: 0; height: 100%; padding: 10px 12px; }
+.ui-modern .ip-person-back { align-self: flex-start; display: inline-flex; gap: 4px; align-items: center; font-size: var(--ip-fs-sm); }
+.ui-modern .ip-person-head { display: flex; gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--ip-line); border-left: 3px solid var(--av); border-radius: 6px; background: rgba(10, 20, 36, .6); }
+.ui-modern .ip-person-name { font-family: var(--ip-font-display); font-size: var(--ip-fs-lg); font-weight: 600; }
+.ui-modern .ip-person-status { display: flex; gap: 6px; margin: 4px 0; flex-wrap: wrap; }
+.ui-modern .ip-person-where { font-size: var(--ip-fs-xs); color: var(--ip-text-2); }
+.ui-modern .ip-person-history { list-style: none; margin: 0; padding: 0 4px 0 0; overflow-y: auto; flex: 1 1 auto; min-height: 0; display: grid; align-content: start; gap: 4px; }
+.ui-modern .ip-person-item { display: grid; grid-template-columns: 16px 1fr; gap: 8px; padding: 6px 8px; border-radius: 5px; background: rgba(10, 20, 36, .45); font-size: var(--ip-fs-sm); }
+.ui-modern .ip-person-item > svg { margin-top: 3px; color: var(--ip-text-3); }
+.ui-modern .ip-person-item--talk > svg { color: var(--ip-cyan); }
+.ui-modern .ip-person-item--danger { background: rgba(255, 84, 104, .08); }
+.ui-modern .ip-person-item--danger > svg { color: var(--ip-red); }
+.ui-modern .ip-person-item--vote > svg { color: var(--ip-violet); }
+.ui-modern .ip-person-text { color: var(--ip-text); overflow-wrap: anywhere; }
+.ui-modern .ip-person-when { font-size: 11px; color: var(--ip-text-3); margin-top: 2px; }
+.ui-modern .ip-msg--anon .ip-msg-bubble { background: rgba(255, 84, 104, .08); border: 1px dashed rgba(255, 84, 104, .5); }
+.ui-modern .ip-msg--alert .ip-msg-bubble { border-style: solid; background: rgba(255, 84, 104, .14); }
+.ui-modern .ip-msg--anon .ip-msg-from { color: var(--ip-red); letter-spacing: .04em; }
+.ui-modern .ip-anon-badge { width: 26px; height: 26px; flex: 0 0 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 84, 104, .16); color: var(--ip-red); }
+.ui-modern .ip-meeting-powers { display: grid; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--ip-line); }
+.ui-modern .ip-skipmeeting { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: var(--ip-fs-sm); color: var(--ip-text-2); }
+.ui-modern .ip-ghost-note { display: flex; gap: 8px; align-items: center; padding: 6px 12px; max-width: 560px; border: 1px solid rgba(85, 214, 255, .35); border-radius: 6px; background: rgba(6, 14, 26, .88); color: var(--ip-text-2); font-size: 12.5px; pointer-events: none; }
+.ui-modern .ip-msg.is-intro .ip-msg-bubble { background: rgba(255, 184, 77, .07); border-color: rgba(255, 184, 77, .35); }
+.ui-modern .ip-msg.is-meeting .ip-msg-bubble, .ui-modern .ip-msg.is-final .ip-msg-bubble { background: rgba(167, 139, 255, .08); border-color: rgba(167, 139, 255, .35); }
+.ui-modern .ip-msg.is-tome:not(.is-mine) .ip-msg-bubble { border-color: var(--av); box-shadow: inset 2px 0 0 var(--av); }
+.ui-modern .ip-msg-meta { display: flex; align-items: baseline; gap: 6px; font-size: var(--ip-fs-xs); margin-bottom: 2px; }
+.ui-modern .ip-msg-from { font-weight: 700; color: color-mix(in srgb, var(--av) 70%, #fff); }
+.ui-modern .ip-msg.is-mine .ip-msg-from { color: var(--ip-amber); }
+.ui-modern .ip-msg-to { display: inline-flex; align-items: center; gap: 3px; color: var(--ip-text-3); }
+.ui-modern .ip-msg-tick { margin-left: auto; color: var(--ip-text-3); font-family: var(--ip-font-mono); font-size: 10px; }
+.ui-modern .ip-msg-text { font-size: var(--ip-fs-sm); color: var(--ip-text); overflow-wrap: anywhere; }
+.ui-modern .ip-msg--whisper { align-items: center; color: var(--ip-text-3); font-size: var(--ip-fs-xs); font-style: italic; gap: 6px; max-width: 100%; }
+.ui-modern .ip-quick { margin: 0 12px 8px; padding: 10px 12px; border-radius: var(--ip-r2); border: 1px solid rgba(244, 182, 72, .55); background: var(--ip-amber-soft); display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; animation: ip-rise var(--ip-med) var(--ip-ease); }
+.ui-modern .ip-quick > .ip-icon { color: var(--ip-amber); }
+.ui-modern .ip-quick-text { font-size: var(--ip-fs-sm); }
+.ui-modern .ip-quick-actions { grid-column: 2; display: flex; gap: 6px; }
+.ui-modern .ip-quick p { grid-column: 2; margin: 0; font-size: var(--ip-fs-xs); }
+.ui-modern .ip-held { margin: 0 12px 8px; padding: 6px 6px 6px 10px; display: flex; align-items: center; gap: 8px; font-size: var(--ip-fs-xs); border-radius: var(--ip-r1); background: rgba(132, 166, 214, .08); border: 1px dashed var(--ip-line-strong); color: var(--ip-text-2); }
+.ui-modern .ip-held > span { flex: 1 1 auto; }
+.ui-modern .ip-compose { flex: none; padding: 10px 12px 12px; border-top: 1px solid var(--ip-line); background: rgba(3, 7, 14, .35); }
+.ui-modern .ip-compose-to { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; align-items: center; }
+.ui-modern .ip-to { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 9px 0 5px; border-radius: 13px; border: 1px solid var(--ip-line); background: transparent; color: var(--ip-text-2); cursor: pointer; font-size: var(--ip-fs-xs); font-weight: 600; }
+.ui-modern .ip-to:first-child { padding-left: 9px; }
+.ui-modern .ip-to:hover:not(:disabled) { color: var(--ip-text); border-color: var(--ip-line-strong); }
+.ui-modern .ip-to.is-on { color: #fff; border-color: var(--av, var(--ip-cyan)); background: color-mix(in srgb, var(--av, var(--ip-cyan)) 18%, transparent); }
+.ui-modern .ip-private { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-size: var(--ip-fs-xs); color: var(--ip-violet); cursor: pointer; }
+.ui-modern .ip-private.is-off { opacity: .4; cursor: not-allowed; }
+.ui-modern .ip-private input { accent-color: var(--ip-violet); }
+.ui-modern .ip-compose-row { display: flex; gap: 6px; }
+.ui-modern .ip-compose-row input { flex: 1 1 auto; min-width: 0; height: 36px; }
+.ui-modern .ip-compose-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: var(--ip-fs-xs); }
+.ui-modern .ip-free { display: inline-flex; align-items: center; gap: 8px; }
+.ui-modern .ip-pips { display: inline-flex; gap: 3px; }
+.ui-modern .ip-pip { width: 10px; height: 4px; border-radius: 1px; background: rgba(132, 166, 214, .2); }
+.ui-modern .ip-pip.is-on { background: var(--ip-cyan); box-shadow: 0 0 6px rgba(86, 211, 230, .6); }
+.ui-modern .ip-counter { color: var(--ip-text-3); font-family: var(--ip-font-mono); }
+.ui-modern .ip-counter.is-over { color: var(--ip-red); }
+.ui-modern .ip-compose .ip-hint { margin-top: 4px; font-size: var(--ip-fs-xs); }
+
+/* ---------- room intelligence ---------- */
+.ui-modern .ip-roompanel { display: flex; flex-direction: column; gap: 14px; }
+.ui-modern .ip-roomhero { display: flex; gap: 14px; align-items: center; }
+.ui-modern .ip-roomhero-icon { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: var(--ip-r2); color: var(--ip-cyan); background: radial-gradient(circle at 30% 30%, rgba(86, 211, 230, .25), rgba(86, 211, 230, .05)); border: 1px solid rgba(86, 211, 230, .35); }
+.ui-modern .ip-roomhero-name { font: 600 var(--ip-fs-2xl) var(--ip-font-display); line-height: 1.1; }
+.ui-modern .ip-roomhero-sub { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.ui-modern .ip-roomsummary { margin: 0; color: var(--ip-text-2); font-size: var(--ip-fs-sm); }
+.ui-modern .ip-capstrip { display: flex; flex-wrap: wrap; gap: 5px; }
+.ui-modern .ip-cap { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: var(--ip-r1); background: rgba(132, 166, 214, .08); border: 1px solid var(--ip-line); font-size: var(--ip-fs-xs); color: var(--ip-text-2); }
+.ui-modern .ip-cap .ip-icon { color: var(--ip-cyan); }
+.ui-modern .ip-roomcta { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; padding: 10px; border-radius: var(--ip-r2); background: var(--ip-amber-soft); border: 1px solid rgba(244, 182, 72, .35); }
+.ui-modern .ip-roomcta .ip-dim { font-size: var(--ip-fs-xs); }
+.ui-modern .ip-route { display: flex; align-items: center; gap: 6px; margin: 0; font-size: var(--ip-fs-xs); color: var(--ip-text-2); }
+.ui-modern .ip-intel { border-radius: var(--ip-r2); border: 1px solid var(--ip-line); padding: 12px; background: rgba(132, 166, 214, .03); display: flex; flex-direction: column; gap: 10px; }
+.ui-modern .ip-intel--live { border-color: rgba(68, 220, 155, .3); background: linear-gradient(180deg, rgba(68, 220, 155, .06), transparent); }
+.ui-modern .ip-intel-title { margin: 0; display: flex; align-items: center; gap: 7px; font: 600 var(--ip-fs-xs) var(--ip-font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--ip-text-2); }
+.ui-modern .ip-layer { margin-left: auto; padding: 1px 6px; border-radius: 2px; font-size: 9px; letter-spacing: .16em; }
+.ui-modern .ip-layer--live { background: var(--ip-green-soft); color: var(--ip-green); }
+.ui-modern .ip-layer--live::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ip-green); margin-right: 5px; vertical-align: 1px; animation: ip-pulse 1.4s infinite; }
+.ui-modern .ip-layer--perm { background: rgba(132, 166, 214, .12); color: var(--ip-text-3); }
+.ui-modern .ip-fact { display: flex; gap: 10px; }
+.ui-modern .ip-fact-icon { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: var(--ip-r1); background: rgba(86, 211, 230, .09); color: var(--ip-cyan); }
+.ui-modern .ip-fact.is-red .ip-fact-icon { background: var(--ip-red-soft); color: var(--ip-red); }
+.ui-modern .ip-fact.is-red .ip-fact-title { color: #ff9ba6; }
+.ui-modern .ip-fact-title { font-weight: 600; font-size: var(--ip-fs-sm); }
+.ui-modern .ip-fact-text { font-size: var(--ip-fs-xs); color: var(--ip-text-2); margin-top: 2px; line-height: 1.5; }
+.ui-modern .ip-list-inline { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; margin-left: 4px; }
+.ui-modern .ip-occupants { display: flex; flex-direction: column; gap: 6px; }
+.ui-modern .ip-who-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.ui-modern .ip-who-chip { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px 0 3px; border-radius: 14px; background: color-mix(in srgb, var(--av, #889) 14%, transparent); border: 1px solid color-mix(in srgb, var(--av, #889) 45%, transparent); font-size: var(--ip-fs-xs); font-weight: 600; }
+.ui-modern .ip-who-chip.is-dead { --av: var(--ip-red); opacity: .8; }
+.ui-modern .ip-recent { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: var(--ip-fs-xs); color: var(--ip-text-2); }
+.ui-modern .ip-recent li { display: grid; grid-template-columns: 34px 1fr; gap: 6px; }
+.ui-modern .ip-roomtasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ui-modern .ip-roomtasks li { padding: 8px 10px; border-radius: var(--ip-r1); background: rgba(132, 166, 214, .04); border: 1px solid var(--ip-line); display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.ui-modern .ip-roomtasks li.is-now { border-color: rgba(244, 182, 72, .55); background: var(--ip-amber-soft); }
+.ui-modern .ip-roomtask-name { font-weight: 600; font-size: var(--ip-fs-sm); }
+.ui-modern .ip-roomtask-meta { font-size: var(--ip-fs-xs); color: var(--ip-text-3); }
+.ui-modern .ip-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.ui-modern .ip-linkchip { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px; border-radius: var(--ip-r1); border: 1px solid var(--ip-line-strong); background: rgba(86, 211, 230, .05); color: var(--ip-text); cursor: pointer; font-size: var(--ip-fs-sm); }
+.ui-modern .ip-linkchip:hover { border-color: var(--ip-cyan); color: var(--ip-cyan); }
+.ui-modern .ip-linkchip > span { color: var(--ip-cyan); display: inline-flex; }
+
+/* ---------- station directory ---------- */
+.ui-modern .ip-directory .ip-overlay-card { width: min(1500px, 96vw); height: min(880px, 92vh); display: flex; flex-direction: column; overflow: hidden; }
+.ui-modern .ip-dir-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 12px 20px; border-bottom: 1px solid var(--ip-line); flex: none; }
+.ui-modern .ip-dir-title { margin: 0; display: flex; align-items: center; gap: 10px; font: 600 var(--ip-fs-xl) var(--ip-font-display); }
+.ui-modern .ip-dir-title .ip-icon { color: var(--ip-cyan); }
+.ui-modern .ip-dir-title .ip-dim { font: 400 var(--ip-fs-sm) var(--ip-font-ui); }
+.ui-modern .ip-dir-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 300px minmax(0, 1fr) 400px; }
+.ui-modern .ip-dir-index { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-right: 1px solid var(--ip-line); min-height: 0; }
+.ui-modern .ip-search { display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--ip-line-strong); border-radius: var(--ip-r1); background: rgba(3, 7, 14, .6); color: var(--ip-text-3); }
+.ui-modern .ip-search input { border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 9px 0 !important; }
+.ui-modern .ip-dir-filters .ip-chip { height: 26px; font-size: var(--ip-fs-xs); }
+.ui-modern .ip-dir-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; }
+.ui-modern .ip-dir-group { display: flex; flex-direction: column; gap: 4px; }
+.ui-modern .ip-dir-room { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: var(--ip-r1); border: 1px solid transparent; background: transparent; color: var(--ip-text); cursor: pointer; text-align: left; transition: background var(--ip-fast); }
+.ui-modern .ip-dir-room:hover { background: rgba(132, 166, 214, .07); }
+.ui-modern .ip-dir-room.is-on { border-color: var(--ip-cyan); background: var(--ip-cyan-soft); }
+.ui-modern .ip-dir-room.is-here .ip-dir-room-icon { color: var(--ip-amber); border-color: rgba(244, 182, 72, .5); }
+.ui-modern .ip-dir-room-icon { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: var(--ip-r1); border: 1px solid var(--ip-line); color: var(--ip-cyan); }
+.ui-modern .ip-dir-room-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ui-modern .ip-dir-room-name { font-weight: 600; font-size: var(--ip-fs-sm); }
+.ui-modern .ip-dir-room-caps { display: flex; gap: 5px; color: var(--ip-text-3); }
+.ui-modern .ip-dir-map { position: relative; display: flex; flex-direction: column; min-height: 0; padding: 14px; background: linear-gradient(rgba(132, 166, 214, .04) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgba(132, 166, 214, .04) 1px, transparent 1px) 0 0 / 40px 40px, #060b14; }
+.ui-modern .ip-dir-map > svg { flex: 1 1 auto; min-height: 0; width: 100%; }
+.ui-modern .ip-dir-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin: 8px 0 0; font-size: var(--ip-fs-xs); color: var(--ip-text-3); }
+.ui-modern .ip-dir-legend > span { margin-left: 6px; }
+.ui-modern .ip-dir-detail { padding: 16px; overflow-y: auto; border-left: 1px solid var(--ip-line); min-height: 0; }
+@media (max-width: 1280px) {
+  .ui-modern .ip-dir-body { grid-template-columns: 260px minmax(0, 1fr); }
+  .ui-modern .ip-dir-detail { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--ip-line); max-height: 40vh; }
+  .ui-modern .ip-directory .ip-overlay-card { height: 94vh; }
+}
+@media (max-width: 760px) {
+  .ui-modern .ip-dir-body { display: flex; flex-direction: column; overflow-y: auto; }
+  .ui-modern .ip-dir-map { min-height: 320px; }
+  .ui-modern .ip-dir-detail { max-height: none; }
+}

@@ -1,0 +1,64 @@
+/* Modern interface: classic screens reused inside the modern shell (New game wizard, Library,
+   replay, Settings sections, help, dialogs, toasts). The classic stylesheet still lays them out;
+   its colors already follow the modern tokens (tokens.css). This file only brings the shapes,
+   type and controls in line with the modern look. Scoped to .v2-compat and the classic dialogs. */
+
+.ui-modern .v2-compat { font-size: var(--ip-fs-md); }
+.ui-modern .v2-compat h1, .ui-modern .v2-compat h2, .ui-modern .v2-compat h3 { font-family: var(--ip-font-display); font-weight: 600; letter-spacing: .02em; }
+.ui-modern .v2-compat .card {
+  background: linear-gradient(180deg, var(--ip-panel-2), var(--ip-panel)); border: 1px solid var(--ip-line);
+  border-radius: var(--ip-r2); box-shadow: var(--ip-shadow);
+}
+.ui-modern .v2-compat .note, .ui-modern .v2-compat .field-help { color: var(--ip-text-3); }
+
+/* buttons */
+.ui-modern .v2-compat .btn, .ui-modern dialog .btn {
+  font-family: var(--ip-font-display); font-weight: 600; letter-spacing: .04em; border-radius: var(--ip-r1);
+  background: var(--ip-raised); color: var(--ip-text); border: 1px solid var(--ip-line-strong);
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+  transition: background var(--ip-fast), border-color var(--ip-fast);
+}
+.ui-modern .v2-compat .btn:hover:not(:disabled), .ui-modern dialog .btn:hover:not(:disabled) { background: var(--ip-raised-2); border-color: rgba(132, 166, 214, .45); }
+.ui-modern .v2-compat .btn-primary, .ui-modern dialog .btn-primary { background: var(--ip-amber); color: #1a1204; border-color: var(--ip-amber); }
+.ui-modern .v2-compat .btn-primary:hover:not(:disabled), .ui-modern dialog .btn-primary:hover:not(:disabled) { background: var(--ip-amber-2); border-color: var(--ip-amber-2); }
+.ui-modern .v2-compat .btn-danger { color: #ff8a97; border-color: rgba(255, 84, 104, .45); background: rgba(255, 84, 104, .08); }
+.ui-modern .v2-compat .btn-danger-solid, .ui-modern dialog .btn-danger-solid { background: var(--ip-red); border-color: var(--ip-red); color: #fff; }
+.ui-modern .v2-compat .btn-link { clip-path: none; background: none; border-color: transparent; color: var(--ip-cyan); }
+.ui-modern .v2-compat .btn.is-on { background: var(--ip-cyan-soft); color: var(--ip-cyan); border-color: rgba(86, 211, 230, .5); }
+
+/* fields */
+.ui-modern .v2-compat input[type="text"], .ui-modern .v2-compat input[type="number"], .ui-modern .v2-compat input[type="password"],
+.ui-modern .v2-compat select, .ui-modern .v2-compat textarea, .ui-modern dialog input[type="text"] {
+  background: rgba(3, 7, 14, .6); border: 1px solid var(--ip-line-strong); border-radius: var(--ip-r1); color: var(--ip-text);
+}
+.ui-modern .v2-compat input:focus, .ui-modern .v2-compat select:focus, .ui-modern .v2-compat textarea:focus { border-color: var(--ip-cyan); box-shadow: 0 0 0 3px rgba(86, 211, 230, .15); outline: none; }
+.ui-modern .v2-compat input[type="checkbox"], .ui-modern .v2-compat input[type="radio"], .ui-modern .v2-compat input[type="range"] { accent-color: var(--ip-amber); }
+
+/* tables, badges, messages */
+.ui-modern .v2-compat table.list th { font: 600 var(--ip-fs-xs) var(--ip-font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--ip-text-3); }
+.ui-modern .v2-compat table.list td, .ui-modern .v2-compat table.list th { border-color: var(--ip-line); }
+.ui-modern .v2-compat .badge { font-family: var(--ip-font-display); letter-spacing: .08em; text-transform: uppercase; font-size: var(--ip-fs-xs); border-radius: 99px; }
+.ui-modern .v2-compat .message { border-radius: var(--ip-r1); }
+.ui-modern .v2-compat .choice-card { border-radius: var(--ip-r2); background: rgba(132, 166, 214, .04); border-color: var(--ip-line-strong); }
+.ui-modern .v2-compat .choice-card[aria-checked="true"] { border-color: var(--ip-amber); box-shadow: var(--ip-glow-amber); background: var(--ip-amber-soft); }
+.ui-modern .v2-compat .tab[aria-selected="true"] { color: var(--ip-amber); border-color: var(--ip-amber); }
+.ui-modern .v2-compat .code-block { background: #04080f; border-color: var(--ip-line); }
+
+/* the replay reuses the classic live layout; give its map the station look */
+.ui-modern .v2-compat .ship-map { background: radial-gradient(70% 60% at 50% 45%, rgba(86, 211, 230, .05), transparent 70%), #060b14; border-radius: var(--ip-r2); }
+
+/* the inspector inside the Watch HUD */
+.ui-modern .ip-inspector { overflow-y: auto; padding: 4px; }
+.ui-modern .ip-inspector .inspector.card { border: 0; box-shadow: none; background: transparent; }
+
+/* help panel in the drawer */
+.ui-modern .ip-drawer .help-panel { position: static; width: auto; border: 0; padding: 0; background: none; box-shadow: none; }
+
+/* classic dialogs and toasts */
+.ui-modern dialog.confirm, .ui-modern dialog {
+  background: linear-gradient(180deg, #101a2c, #0b121f); color: var(--ip-text); border: 1px solid var(--ip-line-strong);
+  border-radius: var(--ip-r2); box-shadow: 0 40px 100px rgba(0, 0, 0, .6);
+}
+.ui-modern dialog::backdrop { background: rgba(3, 6, 12, .72); backdrop-filter: blur(4px); }
+.ui-modern dialog h2 { font-family: var(--ip-font-display); }
+.ui-modern .v2-compat .toast { background: #101a2c; color: var(--ip-text); border: 1px solid var(--ip-line-strong); border-radius: var(--ip-r1); box-shadow: var(--ip-shadow); }

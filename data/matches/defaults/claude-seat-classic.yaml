@@ -1,0 +1,17 @@
+# Seven random bots, plus Orange played by an agent you run yourself (for example Claude Code
+# in a separate terminal) through `tip seat wait` / `tip seat act`. Needs the match server.
+# See docs/playing-as-a-cli-agent.md. run_mode step: you advance the match with `tip match step`.
+mode: classic
+map: maps/meridian.yaml
+seed: random  # new roles every match; a fixed number replays the same deal
+preset: lean
+run_mode: step
+seats:
+  - {color: Red, adapter: random}
+  - {color: Blue, adapter: random}
+  - {color: Green, adapter: random}
+  - {color: Yellow, adapter: random}
+  - {color: Orange, adapter: cli}
+  - {color: Purple, adapter: random}
+  - {color: Cyan, adapter: random}
+  - {color: White, adapter: random}

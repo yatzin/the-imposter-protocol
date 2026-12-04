@@ -1,0 +1,785 @@
+# Editing notes (never sent): the word lists behind the "character keywords" game setting. Each
+# player is dealt one word from each of the first six lists, and with a chance (the "Curveball
+# chance" setting) one word from `curveballs`. `labels` are the headings the player sees. Add or
+# remove words freely: one word or short phrase per line, no duplicates, none empty. Keep them
+# free of slurs and of stereotypes about real groups of people.
+labels:
+  temperament: "How you act"
+  wants: "What you want"
+  fears: "What you fear"
+  quirks: "A habit of yours"
+  hobbies: "How you spend free time"
+  origins: "Where you come from"
+  curveballs: "Something unusual about you"
+
+temperament:
+  - stubborn
+  - gentle
+  - sarcastic
+  - anxious
+  - cheerful
+  - brooding
+  - bold
+  - shy
+  - impulsive
+  - patient
+  - proud
+  - humble
+  - suspicious
+  - trusting
+  - restless
+  - calm
+  - hot-tempered
+  - dreamy
+  - blunt
+  - polite
+  - vain
+  - loyal
+  - cunning
+  - clumsy
+  - generous
+  - miserly
+  - dramatic
+  - deadpan
+  - nosy
+  - secretive
+  - talkative
+  - silent
+  - jealous
+  - forgiving
+  - vengeful
+  - lazy
+  - driven
+  - nervous
+  - fearless
+  - cautious
+  - reckless
+  - gloomy
+  - playful
+  - serious
+  - sentimental
+  - cold
+  - warm
+  - fussy
+  - easygoing
+  - bossy
+  - meek
+  - cynical
+  - naive
+  - idealistic
+  - practical
+  - moody
+  - witty
+  - earnest
+  - smug
+  - jittery
+  - gruff
+  - charming
+  - awkward
+  - defiant
+  - obedient
+  - grumpy
+  - bubbly
+  - aloof
+  - clingy
+  - thrifty
+  - boastful
+  - modest
+  - pessimistic
+  - hopeful
+  - theatrical
+  - stoic
+  - flirtatious
+  - prickly
+  - absent-minded
+  - methodical
+  - scatterbrained
+  - competitive
+  - sleepy
+  - squeamish
+  - scrappy
+  - superstitious
+  - skeptical
+  - protective
+  - mischievous
+  - solemn
+  - rowdy
+  - tender-hearted
+  - hard-nosed
+  - gossipy
+  - detached
+  - overconfident
+  - insecure
+  - wistful
+  - snappish
+  - tactful
+  - reserved
+  - exuberant
+  - weary
+  - petty
+  - magnanimous
+  - fidgety
+  - pedantic
+  - rebellious
+  - dutiful
+  - fickle
+  - steadfast
+  - cranky
+  - eager
+  - guarded
+  - self-important
+  - soft-spoken
+  - tireless
+  - long-winded
+  - impatient
+  - sheepish
+  - bluffing
+
+wants:
+  - a fresh start
+  - to be famous
+  - a quiet life
+  - revenge
+  - to be forgiven
+  - to find someone lost
+  - enough money to retire
+  - to prove a rival wrong
+  - a place to belong
+  - to see the old home again
+  - to pay off a debt
+  - to be taken seriously
+  - to earn a promotion
+  - to be left alone
+  - to make a family proud
+  - to find a missing sibling
+  - to learn the truth about the past
+  - a patron who believes in you
+  - to buy back a family farm
+  - to win a long argument
+  - to be loved
+  - to be needed
+  - to see a new sky
+  - to outlive an old enemy
+  - to finish an unfinished work
+  - a home with a garden
+  - to be trusted at last
+  - to clear a family name
+  - to collect rare things
+  - to teach someone younger
+  - a chance to start over
+  - to make peace with a parent
+  - to see every ocean
+  - to be remembered
+  - to find a lost treasure
+  - to outsmart everyone
+  - to keep a promise
+  - to bring a friend home
+  - to hear good news
+  - to get a long sleep
+  - to be the best at one thing
+  - to travel without a plan
+  - to build something lasting
+  - to hide from the past
+  - to find out who betrayed you
+  - to be admired
+  - to belong to a crew
+  - to save a failing business
+  - a good story to tell
+  - to hold a steady job
+  - to see a loved one's face again
+  - to make a fortune quickly
+  - to break a family curse
+  - to cross a famous finish line
+  - to learn a new craft
+  - to be left a legacy
+  - to avoid a certain person
+  - to repay a kindness
+  - to win a bet
+  - to be somebody else for a while
+  - to see snow
+  - to feel safe
+  - to take a long holiday
+  - to be the hero once
+  - to find a better life for your children
+  - to be believed
+  - a cure for something
+  - to taste every cuisine
+  - to settle an old score
+  - to put down roots
+  - to disappear for good
+  - to be asked for advice
+  - to write your own book
+  - to see a friend again
+  - to be thanked
+  - to find your birth family
+  - to outrun bad luck
+  - to buy a small boat
+  - to open your own shop
+  - to be left in peace to paint
+  - to understand a riddle
+  - to learn to relax
+  - to master an instrument
+  - to be chosen first
+  - to inherit nothing and be glad
+  - to finally say sorry
+  - to make a rival jealous
+  - to meet an idol
+  - to find a quiet corner of the galaxy
+  - to bring back something stolen
+  - to get a fair hearing
+  - to give a child a better start
+  - to stay one step ahead
+  - to finish what a parent began
+  - to find a real friend
+  - to stop running
+  - to hear the sea again
+  - to be the one who is right
+  - to finish a degree
+  - to find a lost letter's author
+  - to see a child grow up
+  - to win a medal
+
+fears:
+  - the dark
+  - being forgotten
+  - open water
+  - being alone
+  - failing a loved one
+  - being watched
+  - small spaces
+  - heights
+  - being laughed at
+  - old debts coming due
+  - illness
+  - growing old
+  - a certain smell
+  - thunderstorms
+  - crowds
+  - silence
+  - a familiar face from the past
+  - fire
+  - being found out
+  - losing control
+  - spiders
+  - being trapped
+  - making a bad choice
+  - being poor again
+  - loud noises
+  - the sight of blood
+  - being trusted too much
+  - being a burden
+  - a sudden change
+  - deep space
+  - mirrors
+  - dogs
+  - disappointing a parent
+  - empty rooms
+  - being left behind
+  - falling asleep
+  - rumors
+  - bad news in the mail
+  - being touched by strangers
+  - flying
+  - drowning
+  - settling down
+  - being ordinary
+  - being in charge
+  - being blamed
+  - the smell of smoke
+  - needles
+  - being second best
+  - being poisoned
+  - cold hands
+  - cramped corridors
+  - unfinished business
+  - sudden laughter
+  - a locked door
+  - a broken promise
+  - a stranger who knows your name
+  - going back home
+  - speaking in public
+  - the color red
+  - birds
+  - being cheated
+  - an empty plate
+  - the dentist
+  - storms at sea
+  - being the last one
+  - owing a favor
+  - clowns
+  - tight shoes
+  - being unprepared
+  - losing your memory
+  - rats
+  - tunnels
+  - the smell of rain
+  - hospitals
+  - a stranger's stare
+  - being misunderstood
+  - being a coward
+  - missing the last ship
+  - a ticking clock
+  - an unopened letter
+  - strong wind
+  - bad dreams
+  - failing a test
+  - being outshone
+  - sinking feeling
+  - eating alone
+  - knives
+  - empty promises
+  - heavy rain
+  - lifts
+  - a wasted life
+  - sleepwalking
+  - being recognized
+  - getting lost
+  - ghosts
+  - slow decay
+  - broken glass
+  - a good luck charm breaking
+  - being rich
+  - being pitied
+
+quirks:
+  - hums while thinking
+  - never sits with their back to a door
+  - collects buttons
+  - talks to plants
+  - taps three times before speaking
+  - writes everything in a notebook
+  - never says goodbye
+  - counts steps
+  - tells the same story twice
+  - always carries a lucky coin
+  - speaks in proverbs
+  - interrupts with questions
+  - cracks knuckles
+  - mutters in a made-up language
+  - never finishes sentences
+  - hoards sweets
+  - overdresses for every occasion
+  - names every tool they own
+  - whistles off-key
+  - draws on napkins
+  - pats pockets constantly
+  - always knows the time
+  - bites a pencil
+  - sings under their breath
+  - laughs at the wrong moments
+  - folds paper into shapes
+  - keeps a spare of everything
+  - corrects other people's grammar
+  - never uses contractions
+  - refuses to be photographed
+  - speaks very slowly
+  - speaks very fast
+  - always stands near a window
+  - polishes things that are already clean
+  - sniffs food before eating
+  - wears one glove
+  - quotes old plays
+  - arrives early to everything
+  - leaves before the end
+  - can't resist a bargain
+  - stirs drinks in circles
+  - hates being called by a nickname
+  - gives everyone a nickname
+  - carries a pocket knife for no reason
+  - rubs the back of the neck
+  - winks too often
+  - never looks at the floor
+  - touches wood for luck
+  - keeps a tiny jar of sand
+  - tells odd facts nobody asked for
+  - loves to haggle
+  - rolls sleeves up and down
+  - blushes easily
+  - keeps score of every favor
+  - wears a very old watch
+  - sleeps with one eye open
+  - whispers when excited
+  - gets lost on straight paths
+  - uses very formal greetings
+  - keeps a lock of someone's hair
+  - collects stories from strangers
+  - fiddles with a ring
+  - sleeps in odd places
+  - hides snacks in sleeves
+  - always carries an umbrella
+  - draws maps from memory
+  - recites poems when nervous
+  - is oddly good at card tricks
+  - mixes up common sayings
+  - will not step on cracks
+  - carries a very small book
+  - laughs through the nose
+  - makes tiny sculptures from wire
+  - sings lullabies to machines
+  - eats the same meal daily
+  - never wastes a scrap
+  - keeps a bell in a pocket
+  - hangs up on goodbyes
+  - mimics other people's accents
+  - squints at everything
+  - is always cold
+  - is always hot
+  - keeps matches in a tin
+  - ties and unties a knot
+  - pauses a long time before answering
+  - wears mismatched socks
+  - cannot lie to a child
+  - nods before anyone speaks
+  - shares food with strangers
+  - loves a certain song and plays it often
+  - always asks about the weather
+  - gestures too wildly
+  - rubs a scar when thinking
+  - speaks of themselves in the third person
+  - draws a small star on everything they own
+  - writes letters never sent
+  - keeps three clocks on different times
+  - cannot pass a mirror
+  - hums the same four notes
+  - packs far too much
+  - saves string
+  - is a very loud sneezer
+  - always asks for a second opinion
+  - eats with the wrong hand on purpose
+  - sketches faces from memory
+  - pours the first sip on the ground
+  - keeps a tally of small insults
+  - leaves tiny gifts for strangers
+  - snaps fingers to think
+  - speaks softly to doors
+  - stacks coins by size
+  - hums hymns off-key
+  - rereads the same page
+  - adjusts a collar that is fine
+  - chews on a toothpick
+  - waves at cameras
+  - salutes at random
+  - tucks in a shirt every minute
+  - taps on tables in rhythm
+  - carries a folded photograph
+  - names the weather
+  - clears throat before lies
+
+hobbies:
+  - fishing
+  - gardening
+  - chess
+  - painting
+  - cooking
+  - woodcarving
+  - stargazing
+  - sailing
+  - knitting
+  - birdwatching
+  - poetry
+  - card games
+  - amateur radio
+  - baking
+  - swimming
+  - hiking
+  - pottery
+  - juggling
+  - storytelling
+  - collecting stamps
+  - bell ringing
+  - dancing
+  - wrestling
+  - woodworking
+  - brewing
+  - singing in a choir
+  - playing the fiddle
+  - repairing clocks
+  - tinkering with engines
+  - map making
+  - beekeeping
+  - rock climbing
+  - building model ships
+  - weaving
+  - tea ceremonies
+  - fencing
+  - foraging
+  - archery
+  - bookbinding
+  - calligraphy
+  - kite flying
+  - jigsaw puzzles
+  - crossword puzzles
+  - magic tricks
+  - gossip
+  - amateur theater
+  - pressing flowers
+  - drumming
+  - archery contests
+  - tracking animals
+  - scrapbooking
+  - restoring old furniture
+  - sewing
+  - skiing
+  - skating
+  - marathon running
+  - cycling
+  - martial arts
+  - pigeon racing
+  - cave exploring
+  - trading rumors
+  - quilting
+  - mushroom hunting
+  - ham radio contests
+  - stone skipping
+  - blacksmithing
+  - whittling
+  - glassblowing
+  - tide watching
+  - candle making
+  - rowing
+  - dice games
+  - recipe collecting
+  - gambling on small things
+  - telling fortunes
+  - leatherwork
+  - sketching strangers
+  - telescopes
+  - soap making
+  - diving
+  - cloud spotting
+  - learning languages
+  - harmonica
+  - making maps of imaginary lands
+  - collecting seashells
+  - training animals
+  - carpentry
+  - writing letters
+  - arguing about history
+  - pickling
+  - lace making
+  - horse riding
+  - mountain walking
+  - folk dancing
+  - repairing radios
+  - breadmaking
+  - stone stacking
+  - origami
+  - spinning wool
+  - rug making
+  - tending a tiny orchard
+  - puppetry
+  - bonsai
+
+origins:
+  - Lisbon
+  - Reykjavik
+  - Nairobi
+  - the Faroe Islands
+  - Kyoto
+  - Oaxaca
+  - Mumbai
+  - Tromso
+  - Santiago
+  - Marrakesh
+  - Tasmania
+  - Samarkand
+  - Bergen
+  - the Azores
+  - Hanoi
+  - Cartagena
+  - Tbilisi
+  - Dakar
+  - Vladivostok
+  - Perth
+  - Cusco
+  - Zanzibar
+  - Ulaanbaatar
+  - Glasgow
+  - Kingston
+  - Lagos
+  - Seville
+  - Gdansk
+  - Cebu
+  - Palermo
+  - Montevideo
+  - Quebec
+  - Addis Ababa
+  - Kathmandu
+  - Valparaiso
+  - Istanbul
+  - Havana
+  - Manila
+  - Tallinn
+  - Auckland
+  - Chiang Mai
+  - Lyon
+  - Cairo
+  - Anchorage
+  - Bogota
+  - Tangier
+  - Rotterdam
+  - Hokkaido
+  - Sicily
+  - Patagonia
+  - the Outer Hebrides
+  - Bali
+  - the Andes
+  - the Sahara
+  - the Siberian taiga
+  - the Scottish Highlands
+  - the Balkans
+  - the Baltic coast
+  - the Mekong Delta
+  - the Pacific islands
+  - the Caribbean
+  - the Amazon basin
+  - the Nile valley
+  - the Swiss Alps
+  - the Australian outback
+  - the Tibetan plateau
+  - the Greek islands
+  - the Atlas mountains
+  - the Gulf coast
+  - the Punjab
+  - the Anatolian plains
+  - the Louisiana bayou
+  - the Canadian prairies
+  - Olympus Station
+  - Port Meridian on Mars
+  - a mining colony on Ceres
+  - a floating city above Venus
+  - Europa Base
+  - an orbital habitat settled by Korean and Brazilian families
+  - a lunar settlement built by Nigerian and Icelandic miners
+  - a terraforming outpost run by Tamil and Dutch engineers
+  - a generation ship founded by Maori and Basque crews
+  - Titan's harbor town
+  - a hydroponic farming dome
+  - a deep-sea habitat settled by Okinawan and Chilean divers
+  - a space elevator town
+  - a frontier moon settled by Georgian and Navajo families
+  - a refugee barge of Syrian and Ethiopian families
+  - an asteroid belt camp of Filipino and Norwegian prospectors
+  - a research ice station
+  - a desert dome city
+  - a drifting trade fleet of Gujarati and Swahili merchant clans
+  - a ringed-planet resort
+  - a remote lighthouse
+  - a crowded port city
+  - a tiny fishing village
+  - a mountain monastery
+  - a river barge town
+  - a border market town
+  - a railway junction
+  - a cliffside village
+  - an old walled city
+  - a salt flat settlement
+  - a volcanic island
+  - a rainforest village
+  - a reindeer-herding camp
+  - a vineyard valley
+  - a canal town
+  - a snowbound valley
+  - a coral atoll where Polynesian and Portuguese naming traditions mix
+
+curveballs:
+  - psychopathic
+  - paranoid
+  - crybaby
+  - compulsive liar
+  - narcissist
+  - pathological optimist
+  - kleptomaniac
+  - conspiracy theorist
+  - swears they once saved a stranger from a shipwreck
+  - convinced they are being followed
+  - sure they are secretly royalty
+  - believes they are cursed
+  - terrible gambler
+  - sleepwalker
+  - hypochondriac
+  - thinks every stranger is an old friend
+  - speaks to an imaginary friend
+  - cannot keep a secret
+  - cannot stop apologizing
+  - addicted to attention
+  - obsessed with cleanliness
+  - hoarder
+  - overly dramatic about everything
+  - allergic to the truth
+  - pretends to be much richer than they are
+  - pretends to be much older than they are
+  - claims to have seen a ghost
+  - never admits being wrong
+  - believes in omens
+  - fake accent
+  - sore loser
+  - hopeless romantic
+  - total pushover
+  - tries to befriend everyone
+  - extremely competitive about nothing
+  - collects grudges
+  - constantly tells lies about the past
+  - sure the world is ending soon
+  - afraid of their own shadow
+  - certain they are the smartest person present
+  - claims to be an expert in everything
+  - addicted to gossip
+  - always plotting an elaborate scheme
+  - delusions of grandeur
+  - laughs when frightened
+  - cries when happy
+  - obsessed with a mysterious stranger
+  - haunted by a dream
+  - sure someone is poisoning their food
+  - bursts into song at tense moments
+  - gets bored in seconds
+  - believes numbers carry secret meaning
+  - speaks only in questions when stressed
+  - tells everyone their dreams
+  - thinks they were a pirate in another life
+  - constantly changing their story
+  - crushed by shyness yet craves the spotlight
+  - mistaken for someone famous
+  - obsessed with the end of the world
+  - terrible at lying but keeps trying
+  - treats a small object like a living pet
+  - extremely lucky and knows it
+  - deeply, ridiculously jealous
+  - charming sociopath
+  - cannot stand to be the last one to leave a room
+  - cannot tell dreams from memories
+  - tells every story as if it happened to them
+  - hears music nobody else hears
+  - pathologically late
+  - swears the ship is haunted
+  - thinks they are the main character of a story
+  - tries to fix everyone's problems uninvited
+  - refuses to sit with their back to a door
+  - renames everyone they meet
+  - quietly keeps score of every favor owed
+  - wildly overconfident and often wrong
+  - cannot resist pressing a red button
+  - talks to plants and expects answers
+  - tells the truth at the worst possible moment
+  - convinced they are the last honest person aboard
+  - faints at the sight of anything unexpected
+  - collects secrets like other people collect stamps
+  - sure their twin is out there somewhere
+  - laughs at funerals
+  - keeps a tally of every lie they have told
+  - claims to remember a past life as a king
+  - cannot stand silence and fills it with noise
+  - believes every coincidence is a message
+  - sulks for hours after losing a game
+  - acts like a stern officer nobody promoted
+  - cries at advertisements
+  - treats every disagreement as a duel
+  - believes they can read minds and often claims to
+  - refuses to say their real name twice the same way
+  - mutters prophecies under their breath
+  - terrified of being the one who survives
+  - secretly enjoys other people's misfortune
+  - steals small things and returns them later
+  - counts every step and starts over when they lose count
+  - has a different excuse for everything

@@ -1,0 +1,2 @@
+adapter: cli_subprocess
+session: true

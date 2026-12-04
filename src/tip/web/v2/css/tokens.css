@@ -1,0 +1,117 @@
+/* Impostor Protocol — Modern interface: design tokens.
+   Identity: a covert station-operations console. Deep void surfaces, phosphor amber for the
+   player's own signal and primary actions, scanner cyan for information and selection, alert red
+   for threats. Seat colors stay reserved for players.
+   The classic stylesheet stays loaded (some classic screens are reused inside the modern shell),
+   so its custom properties are re-pointed here to the modern palette. */
+
+html.ui-modern {
+  color-scheme: dark;
+
+  /* type */
+  --ip-font-display: "Bahnschrift", "DIN Alternate", "Barlow Semi Condensed", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --ip-font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ip-font-mono: "Cascadia Mono", "Cascadia Code", ui-monospace, Consolas, "Liberation Mono", monospace;
+  --ip-fs-xs: 11px;
+  --ip-fs-sm: 12.5px;
+  --ip-fs-md: 14px;
+  --ip-fs-lg: 16px;
+  --ip-fs-xl: 20px;
+  --ip-fs-2xl: 26px;
+  --ip-fs-3xl: 38px;
+  --ip-track-label: .12em;
+
+  /* space (4px base) */
+  --ip-s1: 4px; --ip-s2: 8px; --ip-s3: 12px; --ip-s4: 16px; --ip-s5: 20px; --ip-s6: 24px;
+  --ip-s8: 32px; --ip-s10: 40px;
+
+  /* surfaces */
+  --ip-void: #05080e;
+  --ip-bg: #080d16;
+  --ip-panel: #0c1320;
+  --ip-panel-2: #101928;
+  --ip-raised: #152034;
+  --ip-raised-2: #1b2840;
+  --ip-line: rgba(132, 166, 214, .14);
+  --ip-line-strong: rgba(132, 166, 214, .26);
+  --ip-glass: rgba(10, 16, 28, .78);
+
+  /* text */
+  --ip-text: #e4ebf5;
+  --ip-text-2: #a9b6ca;
+  --ip-text-3: #6f7e96;
+
+  /* signals */
+  --ip-amber: #f4b648;
+  --ip-amber-2: #ffcf73;
+  --ip-amber-soft: rgba(244, 182, 72, .14);
+  --ip-cyan: #56d3e6;
+  --ip-cyan-soft: rgba(86, 211, 230, .13);
+  --ip-red: #ff5468;
+  --ip-red-soft: rgba(255, 84, 104, .14);
+  --ip-green: #44dc9b;
+  --ip-green-soft: rgba(68, 220, 155, .13);
+  --ip-violet: #a78bff;
+  --ip-violet-soft: rgba(167, 139, 255, .15);
+
+  /* shape */
+  --ip-r1: 3px; --ip-r2: 6px; --ip-r3: 10px;
+  --ip-cut: 10px; /* chamfer size of panel corners */
+  --ip-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 12px 32px rgba(0, 0, 0, .45);
+  --ip-glow-amber: 0 0 0 1px rgba(244, 182, 72, .55), 0 0 18px rgba(244, 182, 72, .25);
+  --ip-glow-cyan: 0 0 0 1px rgba(86, 211, 230, .55), 0 0 18px rgba(86, 211, 230, .22);
+
+  /* motion */
+  --ip-ease: cubic-bezier(.2, .8, .2, 1);
+  --ip-fast: 120ms;
+  --ip-med: 240ms;
+  --ip-slow: 600ms;
+
+  /* seat colors tuned for a dark station (black and white keep a visible edge) */
+  --seat-red: #ef4a4a;
+  --seat-blue: #4b7bff;
+  --seat-green: #2fc46b;
+  --seat-pink: #f06fbd;
+  --seat-orange: #ff8a34;
+  --seat-yellow: #f3cd2c;
+  --seat-black: #4b5262;
+  --seat-white: #eef1f6;
+  --seat-purple: #9a6bff;
+  --seat-cyan: #2fd0e2;
+
+  /* the classic variables, pointed at the modern palette (classic screens reused in this shell) */
+  --font-ui: var(--ip-font-ui);
+  --font-mono: var(--ip-font-mono);
+  --bg: var(--ip-bg);
+  --surface: var(--ip-panel);
+  --surface-2: var(--ip-raised);
+  --border: var(--ip-line-strong);
+  --text: var(--ip-text);
+  --text-muted: var(--ip-text-2);
+  --accent: var(--ip-amber);
+  --accent-hover: var(--ip-amber-2);
+  --accent-text: #1a1204;
+  --accent-soft: var(--ip-amber-soft);
+  --danger: var(--ip-red);
+  --danger-soft: var(--ip-red-soft);
+  --success: var(--ip-green);
+  --success-soft: var(--ip-green-soft);
+  --warning: var(--ip-amber);
+  --warning-soft: var(--ip-amber-soft);
+  --focus: var(--ip-cyan);
+  --shadow: var(--ip-shadow);
+  --radius: var(--ip-r2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ui-modern {
+    --ip-fast: 0ms;
+    --ip-med: 0ms;
+    --ip-slow: 0ms;
+  }
+  html.ui-modern *, html.ui-modern *::before, html.ui-modern *::after {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+  }
+}

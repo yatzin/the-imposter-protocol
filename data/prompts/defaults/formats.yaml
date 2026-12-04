@@ -1,0 +1,66 @@
+# Small text pieces used inside other prompt texts.
+# The rules sentence about impostor tasks (rules_classic.md ${impostor_tasks}); one is used.
+impostor_tasks_real_true: "Impostor tasks are quicker to fake than to do, and a fake may be noticed by players in the room. An impostor may also do a task for real: it takes the full time and helps the crew's task bar."
+impostor_tasks_real_false: "Impostor tasks are fake: they are quicker than real ones, they look real but count for nothing, and players in the room may notice that the work is fake."
+# The rules line shown only when secret powers are on (rules_classic.md ${power_hint}).
+power_hint: "Finishing real task work can sometimes bring unexpected benefits."
+# task: one unfinished task under "Right now". Placeholders: ${task} (task id), ${step} (the next
+#   step, from 1), ${steps} (number of steps), ${room} (room of the next station, from the public
+#   map), ${station} (that station's id). If a placeholder has no value, the task id alone is shown.
+task: "${task} (step ${step} of ${steps}, ${room})"
+# The rules sentence about ejections (rules_classic.md ${reveal_role_on_eject}); one is used.
+reveal_role_on_eject_true: "When a player is ejected, their role is announced to everyone."
+reveal_role_on_eject_false: "When a player is ejected, their role stays secret."
+# player: one entry of the player list under "Right now", for a player with a public name.
+#   Placeholders: ${name} (public name), ${color} (color). A player without a name shows its color.
+player: "${name} (${color})"
+# player_self: your own entry in that list (same placeholders).
+player_self: "you"
+# player_out: the entry of a player you know is out of the game. Placeholders: ${player} (their
+#   entry as above) and ${status} (status_dead or status_ejected below).
+player_out: "${player}: ${status}"
+status_dead: "dead"
+status_ejected: "voted out"
+# round / round_last: the discussion round line of "## Meeting" ("Discussion round: ..."); the
+#   last round uses round_last. Placeholders: ${round} (counted from 1) and ${rounds} (how many
+#   discussion rounds there are).
+round: "${round} of ${rounds}"
+round_last: "${round} of ${rounds} (the last round: voting is next)"
+# round_voting: shown instead once the discussion is over and the vote has begun.
+round_voting: "Voting"
+# stall_rule: the rules line about stalls (dropped when the stall limit is off). Placeholder:
+#   ${stall_ticks} (the stall limit).
+stall_rule: "If nobody does anything for ${stall_ticks} ticks in a row, the ship's computer calls a meeting; if that happens again with nothing done in between, the match ends without a winner."
+# introduction: one line of "## Introductions" in the system text. Placeholders: ${player} (the
+#   speaking player as the player list shows them) and ${text} (what they said).
+introduction: "- ${player}: “${text}”"
+# introductions_lead: the sentence above those lines (shown only when someone introduced themselves).
+introductions_lead: "Every player introduced themselves to everyone:"
+# After the match (the final words step only).
+# result_<winner>: who won (crew, impostors, or timeout: nobody). Placeholder: ${reason} (why,
+#   from result_reason_<code> below; an unknown code shows with "_" replaced by spaces).
+result_crew: "The crew won: ${reason}."
+result_impostors: "The impostors won: ${reason}."
+result_timeout: "Nobody won: ${reason}."
+result_reason_impostors_eliminated: "every impostor was caught"
+result_reason_tasks_complete: "the crew finished all their tasks"
+result_reason_parity: "the impostors became as many as everyone else"
+result_reason_max_ticks: "the match ran out of time"
+result_reason_stalled: "nobody did anything for too long, so the ship's computer ended the match"
+result_reason_reactor_meltdown: "the reactor melted down"
+result_reason_oxygen_meltdown: "the oxygen ran out"
+# final_role: one line of the role list. Placeholders: ${player} (as the player list shows them)
+#   and ${role}.
+final_role: "- ${player}: ${role}"
+# final_dead / final_alive: the line about how the player speaks now.
+final_dead: "You were out of the game before it ended. A neural link lets you send one last message to the crew, and only one."
+final_alive: "You are still standing at the end of the game."
+# final_stance_<role>_<won|lost> (else final_stance_<role>): how this player speaks in the final
+#   words, by their real role and whether their side won. Shown only in the final words step.
+final_stance_impostor_won: "You were an impostor, and your side won. The mask comes off now: everyone knows. Do not pretend you were crew, and do not keep any cover story. Speak as yourself: own what you did, by name, to the people you killed, framed or helped vote out, alive or dead. Tell them why you did it, in your character's voice: pride, relief, guilt, an apology, a justification. Your secret reason is no longer secret: tell it if it explains you."
+final_stance_impostor_lost: "You were an impostor, and you were caught: the crew won. The mask comes off now: everyone knows. Do not pretend you were crew, and do not keep any cover story. Admit it, in your character's voice. Speak to the people you killed, framed or helped vote out, by name, alive or dead: what you feel about it now, and why you did it. Regret, defiance, an apology or a bitter joke: whatever fits who you are. Your secret reason is no longer secret: tell it if it explains you."
+final_stance_crew_won: "You were crew, and the crew won. Speak as yourself: what you think now that you know who the impostors were. Speak to people by name: the ones you suspected wrongly, the ones you voted out by mistake, the ones who fooled you, the ones who died."
+final_stance_crew_lost: "You were crew, and the impostors won. Speak as yourself: what you think now that you know who the impostors were. Speak to people by name: the ones who fooled you, the ones you wrongly voted out, the ones who died."
+final_stance_wildcard: "You were the wildcard, playing for your own goal. The mask comes off now: say what you were really after, whether you got it, and what you think of the others, by name."
+# final_secret: added for a player who has a secret (impostor team). Placeholder: ${secret}.
+final_secret: "Your secret reason, which you may now reveal: ${secret}"

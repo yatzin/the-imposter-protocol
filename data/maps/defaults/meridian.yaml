@@ -1,0 +1,113 @@
+name: Meridian
+spawn_room: Mess Hall
+corridors:
+  - [Bridge, Comms Array]
+  - [Bridge, Observation Deck]
+  - [Bridge, Mess Hall]
+  - [Comms Array, Research Lab]
+  - [Observation Deck, Crew Quarters]
+  - [Mess Hall, Hydroponics]
+  - [Mess Hall, Cargo Bay]
+  - [Mess Hall, Infirmary]
+  - [Research Lab, Infirmary]
+  - [Research Lab, Core Chamber]
+  - [Hydroponics, Life Support]
+  - [Crew Quarters, Cargo Bay]
+  - [Cargo Bay, Engine Room]
+  - [Engine Room, Core Chamber]
+  - [Engine Room, Life Support]
+cameras:
+  - [Bridge, Mess Hall]
+  - [Mess Hall, Cargo Bay]
+  - [Cargo Bay, Engine Room]
+  - [Research Lab, Core Chamber]
+layout:
+  Bridge: {x: 46, y: 12}
+  Comms Array: {x: 88, y: 12}
+  Observation Deck: {x: 14, y: 12}
+  Mess Hall: {x: 46, y: 40}
+  Research Lab: {x: 88, y: 38}
+  Infirmary: {x: 68, y: 40}
+  Hydroponics: {x: 60, y: 62}
+  Crew Quarters: {x: 14, y: 40}
+  Cargo Bay: {x: 30, y: 68}
+  Engine Room: {x: 56, y: 92}
+  Core Chamber: {x: 92, y: 66}
+  Life Support: {x: 72, y: 70}
+tasks:
+  chart_course:     {id: chart_course,     name: Chart Course,     kind: short,     ticks: 1}
+  telemetry:        {id: telemetry,        name: Telemetry Relay,  kind: multistep, ticks: 2, steps: [comms_download, bridge_upload]}
+  align_dish:       {id: align_dish,       name: Align Dish,       kind: long,      ticks: 5}
+  calibrate_scope:  {id: calibrate_scope,  name: Calibrate Scope,  kind: visual,    ticks: 2}
+  restock_rations:  {id: restock_rations,  name: Restock Rations,  kind: short,     ticks: 1}
+  clean_filters:    {id: clean_filters,    name: Clean Filters,    kind: short,     ticks: 2}
+  analyze_samples:  {id: analyze_samples,  name: Analyze Samples,  kind: long,      ticks: 5}
+  centrifuge:       {id: centrifuge,       name: Centrifuge,       kind: shared,    ticks: 2}
+  body_scan:        {id: body_scan,        name: Body Scan,        kind: visual,    ticks: 2}
+  sort_meds:        {id: sort_meds,        name: Sort Meds,        kind: short,     ticks: 1}
+  water_plants:     {id: water_plants,     name: Water Plants,     kind: short,     ticks: 1}
+  harvest:          {id: harvest,          name: Harvest,          kind: long,      ticks: 4}
+  make_bunks:       {id: make_bunks,       name: Make Bunks,       kind: short,     ticks: 1}
+  inventory:        {id: inventory,        name: Inventory,        kind: long,      ticks: 6}
+  move_crates:      {id: move_crates,      name: Move Crates,      kind: shared,    ticks: 2}
+  tune_engine:      {id: tune_engine,      name: Tune Engine,      kind: short,     ticks: 2}
+  check_coolant:    {id: check_coolant,    name: Check Coolant,    kind: short,     ticks: 1}
+  stabilize_core:   {id: stabilize_core,   name: Stabilize Core,   kind: long,      ticks: 5}
+  replace_scrubber: {id: replace_scrubber, name: Replace Scrubber, kind: short,     ticks: 1}
+  pressure_check:   {id: pressure_check,   name: Pressure Check,   kind: short,     ticks: 2}
+rooms:
+  Bridge:
+    - {id: bridge_map, kind: ship_map_table}
+    - {id: bridge_chart, kind: task, params: {task: chart_course}}
+    - {id: bridge_upload, kind: task, params: {task: telemetry}}
+    - {id: bridge_hide, kind: hiding_spot}
+  Comms Array:
+    - {id: comms_download, kind: task, params: {task: telemetry}}
+    - {id: comms_dish, kind: task, params: {task: align_dish}}
+    - {id: comms_fix, kind: sabotage_fix, params: {sabotage: comms}}
+    - {id: comms_vent, kind: vent, params: {group: A}}
+  Observation Deck:
+    - {id: obsdeck_cameras, kind: camera_monitor}
+    - {id: obsdeck_scope, kind: task, params: {task: calibrate_scope}}
+    - {id: obsdeck_hide, kind: hiding_spot}
+  Mess Hall:
+    - {id: messhall_button, kind: emergency_button}
+    - {id: messhall_rations, kind: task, params: {task: restock_rations}}
+    - {id: messhall_filters, kind: task, params: {task: clean_filters}}
+  Research Lab:
+    - {id: lab_analyze, kind: task, params: {task: analyze_samples}}
+    - {id: lab_centrifuge, kind: task, params: {task: centrifuge}}
+    - {id: lab_vent, kind: vent, params: {group: B}}
+    - {id: lab_hide, kind: hiding_spot}
+  Infirmary:
+    - {id: infirmary_monitor, kind: life_monitor}
+    - {id: infirmary_scan, kind: task, params: {task: body_scan}}
+    - {id: infirmary_meds, kind: task, params: {task: sort_meds}}
+  Hydroponics:
+    - {id: hydro_water, kind: task, params: {task: water_plants}}
+    - {id: hydro_harvest, kind: task, params: {task: harvest}}
+    - {id: hydro_vent, kind: vent, params: {group: A}}
+    - {id: hydro_fix, kind: sabotage_fix, params: {sabotage: oxygen}}
+  Crew Quarters:
+    - {id: quarters_log, kind: access_log}
+    - {id: quarters_bunks, kind: task, params: {task: make_bunks}}
+    - {id: quarters_hide, kind: hiding_spot}
+    - {id: quarters_vent, kind: vent, params: {group: C}}
+  Cargo Bay:
+    - {id: cargo_inventory, kind: task, params: {task: inventory}}
+    - {id: cargo_crates, kind: task, params: {task: move_crates}}
+    - {id: cargo_hide, kind: hiding_spot}
+    - {id: cargo_fix, kind: sabotage_fix, params: {sabotage: lights}}
+  Engine Room:
+    - {id: engine_tune, kind: task, params: {task: tune_engine}}
+    - {id: engine_coolant, kind: task, params: {task: check_coolant}}
+    - {id: engine_vent, kind: vent, params: {group: C}}
+    - {id: engine_fix, kind: sabotage_fix, params: {sabotage: reactor}}
+  Core Chamber:
+    - {id: core_fix, kind: sabotage_fix, params: {sabotage: reactor}}
+    - {id: core_stabilize, kind: task, params: {task: stabilize_core}}
+    - {id: core_vent, kind: vent, params: {group: B}}
+  Life Support:
+    - {id: lifesupport_fix, kind: sabotage_fix, params: {sabotage: oxygen}}
+    - {id: lifesupport_scrubber, kind: task, params: {task: replace_scrubber}}
+    - {id: lifesupport_pressure, kind: task, params: {task: pressure_check}}

@@ -1,0 +1,20 @@
+# Seven seats on the local model server, plus Orange played by Claude Code.
+# Each Claude decision launches a fresh `claude -p` with no tools, so it is slower and costs
+# usage on your Claude account. The Claude seat runs in an empty temp folder with project-only
+# settings and slash commands off, so no user hooks/plugins/slash commands apply. Claude Code may
+# still load your user-level CLAUDE.md: not verified yet, a live check is pending.
+# Expected duration: longer than local-classic (untuned).
+# Run: uv run tip match run data/matches/claude-vs-local.yaml --watch
+mode: classic
+map: maps/meridian.yaml
+seed: random  # new roles every match; a fixed number replays the same deal
+preset: lean
+seats:
+  - {color: Red, adapter: openai_compat, endpoint: local, personality: detective}
+  - {color: Blue, adapter: openai_compat, endpoint: local, personality: opportunist}
+  - {color: Green, adapter: openai_compat, endpoint: local, personality: social}
+  - {color: Yellow, adapter: openai_compat, endpoint: local, personality: quiet}
+  - {color: Orange, adapter: cli_subprocess, endpoint: claude, personality: detective}
+  - {color: Purple, adapter: openai_compat, endpoint: local, personality: truth_seeker}
+  - {color: Cyan, adapter: openai_compat, endpoint: local, personality: manipulator}
+  - {color: White, adapter: openai_compat, endpoint: local, personality: loyalist}

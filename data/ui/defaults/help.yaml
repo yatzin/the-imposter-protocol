@@ -1,0 +1,45 @@
+home:
+  title: Home
+  intro: Start a new match, pick up one that is running, or look back at a finished one.
+first_run:
+  title: Welcome
+  intro: Before your first match, check that a model server is set up if you want AI players. You can also start right away with simple bots.
+wizard_start:
+  title: Start a match
+  intro: Choose how long the game should be and which ship to play on. You can change everything later in this wizard.
+wizard_players:
+  title: Players
+  intro: Decide who sits in each seat. A seat can be you, an AI player, or a bot, and you can hand a seat to an AI or bot at any time.
+wizard_rules:
+  title: Rules
+  intro: Adjust the game rules, such as how many tasks each crewmate has or how long meetings last. The defaults work well for most matches. Under Pace and other you can also turn on or tune secret powers, which players may find by finishing real task work (they are not told about them in advance), how long the timed ones last, how long a player must wait before replacing their recorded last words, how long the portable meeting device rests between uses, how many times the portable teleporter works, and how quick and how noticeable fake task work is.
+wizard_options:
+  title: Options
+  intro: Choose how players remember the match, how the match runs, and the random seed that makes a match repeatable.
+wizard_review:
+  title: Review
+  intro: Check the setup one last time. Nothing starts until you press the start button.
+live:
+  title: Live match
+  intro: Watch the match as it happens. You can pause, step forward one move at a time, or stop it.
+play:
+  title: Your seat
+  intro: This is your seat. There is no time limit on your turns, so take as long as you like. Early turns ask you to invent a character (a name, a backstory and, if you are an impostor, a secret) and to introduce yourself to everyone. When the match is over you get one more turn to say your last words. The name form may show Ideas for your character, which you can use or ignore. The introduction box starts with your backstory; edit it or clear it. Your Notes to self stay in their box between turns and are recorded only when you change them. The chat box shows everything you heard in your room. Pick who to talk to, tick Private to whisper to one person, and press Say. You get a few free messages that come back over time, so you can talk without using your turn. If you find something unusual during a task, it shows under Your powers. A card marked free does not use your turn, so you are asked again to pick your action; some things are used together with your vote or your speech, and the vote and speech screens then show an extra box.
+matches:
+  title: Match history
+  intro: Every match you have played is listed here. Open one to replay it.
+review:
+  title: Match review
+  intro: Replay a finished match and see what each player did and said. Turn on Show secrets to also see every player's role, character keywords, backstory and secret motive, and all the private conversations. A match you just finished opens this way already.
+library:
+  title: Library
+  intro: Edit the personalities, instruction texts, maps and model servers that matches use. You can always reset an item to its original.
+settings:
+  title: Settings
+  intro: Save the keys your model servers need and check that each server can be reached.
+preset_rich:
+  title: Rich
+  intro: Longer meetings with more chances to talk, and players who wake up for more kinds of events. Estimate - a match takes about 30–60 minutes.
+preset_lean:
+  title: Lean
+  intro: Shorter meetings with fewer messages per player, and players who wake up for fewer kinds of events. Estimate - a match takes about 10–15 minutes.

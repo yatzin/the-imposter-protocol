@@ -1,0 +1,13 @@
+# Eight random bots on Meridian, classic mode. Map path is relative to data/.
+mode: classic
+map: maps/meridian.yaml
+seed: 1
+seats:
+  - {color: Red, adapter: random}
+  - {color: Blue, adapter: random}
+  - {color: Green, adapter: random}
+  - {color: Yellow, adapter: random}
+  - {color: Orange, adapter: random}
+  - {color: Purple, adapter: random}
+  - {color: Cyan, adapter: random}
+  - {color: White, adapter: random}

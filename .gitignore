@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+/matches/
+.superpowers/
+node_modules/
+
+# Your own settings: edits saved by the app (model servers, setups, prompts, ...) stay on this
+# computer. The shipped defaults are in data/<kind>/defaults/.
+data/*/custom/*
+!data/*/custom/.gitkeep
+.env
+.env.*
+.claude/settings.local.json
+*.stackdump

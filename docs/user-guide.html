@@ -1,0 +1,939 @@
+<title>Impostor Protocol Operator's Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: operator's manual — sticky left index on wide screens, one reading column; console-styled terminal blocks. */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --ink: #18222e;
+  --muted: #566476;
+  --line: #d8dfe7;
+  --accent: #0e6f7e;
+  --accent-soft: #e2f1f3;
+  --amber: #9a5b00;
+  --amber-soft: #fbf0dc;
+  --term-bg: #13202b;
+  --term-ink: #dbe7ee;
+  --term-dim: #8aa0b1;
+  --term-hi: #7fd3dd;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161d; --surface: #16202a; --ink: #e3eaf1; --muted: #9aabbc; --line: #26343f;
+    --accent: #5cc3cf; --accent-soft: #15323a; --amber: #e9b45c; --amber-soft: #33270f;
+    --term-bg: #0a1117; --term-ink: #dbe7ee; --term-dim: #7f95a6; --term-hi: #7fd3dd;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161d; --surface: #16202a; --ink: #e3eaf1; --muted: #9aabbc; --line: #26343f;
+  --accent: #5cc3cf; --accent-soft: #15323a; --amber: #e9b45c; --amber-soft: #33270f;
+  --term-bg: #0a1117; --term-ink: #dbe7ee; --term-dim: #7f95a6; --term-hi: #7fd3dd;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+}
+.wrap {
+  max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+header.top {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+header.top .wrap { padding-block: 40px 32px; display: grid; gap: 14px; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent);
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(30px, 4.6vw, 44px); font-weight: 700; letter-spacing: -.01em; }
+.lede { max-width: 68ch; color: var(--muted); font-size: 18px; margin: 0; }
+.modes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.mode {
+  display: grid; gap: 2px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); min-width: 0; flex: 1 1 220px;
+}
+.mode b { font-family: var(--font-display); font-weight: 600; }
+.mode span { font-size: 14px; color: var(--muted); }
+
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 48px; padding-block: 36px 80px; }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); align-self: start; font-size: 14px; }
+nav.toc p { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+nav.toc li { counter-increment: toc; }
+nav.toc a {
+  display: block; padding: 5px 10px; border-radius: 6px; color: var(--ink); text-decoration: none;
+  border-left: 2px solid transparent;
+}
+nav.toc a::before { content: counter(toc, decimal-leading-zero) "  "; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--accent-soft); border-left-color: var(--accent); outline: none; }
+nav.toc ol + p { margin-top: 18px; }
+.screens { list-style: none; padding: 0; display: grid; gap: 10px; max-width: none; }
+.screens > li { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; background: var(--surface); }
+.screens b { font-family: var(--font-display); font-weight: 600; }
+
+main { min-width: 0; display: grid; gap: 64px; }
+section { display: grid; gap: 16px; min-width: 0; scroll-margin-top: 20px; }
+section > h2 { font-size: 28px; font-weight: 600; display: flex; gap: 12px; align-items: baseline; }
+section > h2 .num { font-family: var(--font-mono); font-size: 14px; color: var(--accent); font-weight: 600; }
+h3 { font-size: 19px; font-weight: 600; margin-top: 10px; }
+p, ul, ol { margin: 0; max-width: 72ch; }
+ul, ol { padding-left: 22px; display: grid; gap: 6px; }
+a { color: var(--accent); }
+code {
+  font-family: var(--font-mono); font-size: .86em; background: var(--accent-soft);
+  padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere;
+}
+
+/* terminal blocks */
+.term { border-radius: 10px; overflow: hidden; background: var(--term-bg); border: 1px solid var(--line); min-width: 0; }
+.term-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 7px 12px; background: color-mix(in srgb, var(--term-bg) 82%, #ffffff 18%);
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--term-dim); letter-spacing: .04em;
+}
+.copy {
+  font: inherit; color: var(--term-ink); background: transparent; border: 1px solid var(--term-dim);
+  border-radius: 5px; padding: 2px 9px; cursor: pointer;
+}
+.copy:hover, .copy:focus-visible { border-color: var(--term-hi); color: var(--term-hi); outline: none; }
+.term pre {
+  margin: 0; padding: 14px 16px; overflow-x: auto; color: var(--term-ink);
+  font-family: var(--font-mono); font-size: 13.5px; line-height: 1.6;
+}
+.term pre .c { color: var(--term-dim); }
+.term pre .p { color: var(--term-hi); user-select: none; }
+.term pre .o { color: #c6d3dc; }
+.term.out pre { color: #b9c9d4; }
+
+/* callouts */
+.note, .warn {
+  border-radius: 8px; padding: 12px 16px; display: grid; gap: 4px; max-width: 76ch;
+  border: 1px solid var(--line);
+}
+.note { background: var(--accent-soft); }
+.warn { background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 35%, var(--line)); }
+.note b, .warn b { font-family: var(--font-display); font-weight: 600; }
+.warn b { color: var(--amber); }
+
+/* steps */
+.steps { list-style: none; padding: 0; display: grid; gap: 22px; counter-reset: step; max-width: none; }
+.steps > li { counter-increment: step; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; }
+.steps > li::before {
+  content: counter(step); font-family: var(--font-display); font-weight: 700; font-size: 15px;
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: var(--surface);
+}
+.steps > li > div { display: grid; gap: 10px; min-width: 0; }
+.steps h4 { margin: 4px 0 0; font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+
+.part {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent); border-top: 1px solid var(--line); padding-top: 14px; margin-top: 8px;
+}
+
+/* tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: .02em; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { white-space: nowrap; }
+
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--surface); display: grid; gap: 6px; align-content: start; min-width: 0; }
+.card h4 { margin: 0; font-family: var(--font-display); font-size: 16px; font-weight: 600; }
+.card p { font-size: 14.5px; color: var(--muted); }
+.tag { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+footer .wrap { padding-block: 24px; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  nav.toc { position: static; border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: var(--surface); }
+  nav.toc ol { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">The Impostor Protocol · Operator's guide · Plans 1–4</div>
+    <h1>Running matches on the ship</h1>
+    <p class="lede">How to start the game, set up a match, watch it live, play a seat yourself, and replay what happened afterwards. The app in your browser does all of this with buttons. The command line is still there for advanced use; those commands run from the project folder, <code>C:\Git\TheImposterProtocol</code>.</p>
+    <div class="modes">
+      <div class="mode"><b>The app</b><span>Double-click <code>Start Impostor Protocol.bat</code>. Everything happens in your browser.</span></div>
+      <div class="mode"><b>Quick run</b><span><code>tip match run</code>: one command, runs to the end, no server needed.</span></div>
+      <div class="mode"><b>Server + step-through</b><span><code>tip server start</code>: create, pause, step and stop matches.</span></div>
+      <div class="mode"><b>Play a seat</b><span><code>tip seat wait / act</code>: you or Claude Code play one color.</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Contents">
+    <p>Using the app</p>
+    <ol>
+      <li><a href="#app">Using the app</a></li>
+      <li><a href="#app-walkthrough">App walkthrough</a></li>
+      <li><a href="#app-new">Set up a game</a></li>
+      <li><a href="#app-live">Watch a live match</a></li>
+      <li><a href="#app-play">Play a seat</a></li>
+      <li><a href="#app-review">Replays and history</a></li>
+      <li><a href="#app-library">Library, Settings and keys</a></li>
+    </ol>
+    <p>Command line (advanced)</p>
+    <ol style="counter-reset: toc 7">
+      <li><a href="#before">Before you start</a></li>
+      <li><a href="#walkthrough">Command-line walkthrough</a></li>
+      <li><a href="#game">Configure a game</a></li>
+      <li><a href="#agents">Configure each agent</a></li>
+      <li><a href="#server">Start the server</a></li>
+      <li><a href="#control">Run and control a match</a></li>
+      <li><a href="#seat">Play a seat (command line)</a></li>
+      <li><a href="#review">Match files and logs</a></li>
+      <li><a href="#prompts">Edit prompts and personalities</a></li>
+      <li><a href="#trouble">Troubleshooting</a></li>
+      <li><a href="#reference">Command reference</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- app 1 -->
+    <section id="app">
+      <h2><span class="num">01</span>Using the app</h2>
+      <p>The app runs the game on this computer and shows it in your web browser. You set up matches, watch them, play a seat, replay finished games and edit every setting with buttons and forms. You do not need a terminal or a text editor.</p>
+
+      <h3>Start it</h3>
+      <ol class="steps">
+        <li><div>
+          <h4>Double-click <code>Start Impostor Protocol.bat</code></h4>
+          <p>It is in the project folder. A console window opens and says <code>Starting Impostor Protocol. Your browser will open in a moment...</code></p>
+        </div></li>
+        <li><div>
+          <h4>The first time only: allow the helper program</h4>
+          <p>The game needs a free helper program called <b>uv</b>, which sets up Python and everything else. If it is missing, the window explains this and asks <code>Install uv now? (Y/N)</code>.</p>
+          <ul>
+            <li>Press <b>Y</b> to install it with the official installer. You need an internet connection.</li>
+            <li>Press <b>N</b> to stop. The window shows where to get uv (<code>https://docs.astral.sh/uv/</code>). Install it yourself, then double-click the file again.</li>
+          </ul>
+        </div></li>
+        <li><div>
+          <h4>Your browser opens the game</h4>
+          <p>The window then shows one line, for example:</p>
+          <div class="term out"><div class="term-bar"><span>Console window</span></div>
+<pre>Impostor Protocol is running at http://127.0.0.1:8765. Close this window to stop it.</pre></div>
+          <p>The browser signs you in by itself with a one-time link. The link works once and only for 2 minutes. You never see or type a password.</p>
+        </div></li>
+        <li><div>
+          <h4>To stop the game, close the console window</h4>
+          <p>Running matches stop with it. Finished matches stay saved in the <code>matches</code> folder inside the project folder.</p>
+        </div></li>
+      </ol>
+      <div class="note"><b>Opening it again</b><span>Double-click the file again at any time. If the game is already running, it does not start a second copy; it just opens a new signed-in browser tab. If you closed the console window, an open tab says <b>Session ended — start again from the launcher</b>. Double-click the file to carry on.</span></div>
+      <div class="note"><b>This computer only</b><span>The game only answers this computer, at <code>127.0.0.1</code> or <code>localhost</code>. Other machines on your network cannot connect.</span></div>
+
+      <h3>The first-run guide</h3>
+      <p>On a fresh install, Home shows a three-step welcome guide:</p>
+      <ol>
+        <li><b>What this is</b>: a short description of the game. <b>Skip the guide</b> takes you straight to Home.</li>
+        <li><b>Connect a model server</b>: AI players get their answers from a model server. Pick one of your saved servers and press <b>Test connection</b>. If the server needs a key, a box asks for it; the key is kept on this computer and never shown again. If you have no server yet, press <b>Bots only for now</b>.</li>
+        <li><b>Quick test game</b>: <b>Start the test game</b> runs eight built-in bots, with no AI, and opens the live screen. It needs no model server and finishes in seconds.</li>
+      </ol>
+      <p>The guide stops appearing once you finish or skip it, save an API key, or a model server passes its test in this browser. <b>Show the welcome guide</b> on Home brings it back.</p>
+
+      <h3>The screens</h3>
+      <p>The left sidebar has five entries. Every screen has a <b>?</b> button at the top right that opens a short explanation of that screen.</p>
+      <ul class="screens">
+        <li><b>Home</b>: the match in progress (if any), recent matches with a <b>Replay</b> button, and <b>New game</b>.</li>
+        <li><b>New game</b>: a five-step wizard that sets up and starts a match. See <a href="#app-new">Set up a game</a>.</li>
+        <li><b>Matches</b>: every match, with filters, replay and delete. See <a href="#app-review">Replays and history</a>.</li>
+        <li><b>Library</b>: setups, personalities, prompt texts, presets, maps, model servers and help texts, each with a form and a text view. See <a href="#app-library">Library, Settings and keys</a>.</li>
+        <li><b>Settings</b>: API keys and where the app keeps its files.</li>
+      </ul>
+    </section>
+
+    <!-- app 2 -->
+    <section id="app-walkthrough">
+      <h2><span class="num">02</span>App walkthrough</h2>
+      <p>About ten minutes, and no model server needed: every seat is a built-in bot except the one you play. It covers the launcher, the first-run guide, a quick game, its replay, a game you step through, and a game where you play a seat. The quotes below come from a real run of this build; match ids, player names, winners and lengths will differ for you.</p>
+
+      <div class="part">Part A · first run and a quick bots game</div>
+      <ol class="steps">
+        <li><div>
+          <h4>Start the app</h4>
+          <p>Double-click <code>Start Impostor Protocol.bat</code>. The browser opens on Home with the welcome guide.</p>
+        </div></li>
+        <li><div>
+          <h4>Go through the guide</h4>
+          <p>Press <b>Next</b>. On <b>Connect a model server</b>, the list shows the two servers that ship with the game, <code>claude</code> and <code>local</code>. Press <b>Test connection</b> if you like; the result appears under the button, for example <code>The server at http://localhost:8080/v1 is reachable</code>. Then press <b>Bots only for now</b> (or <b>Next</b> after a passing test).</p>
+        </div></li>
+        <li><div>
+          <h4>Start the test game</h4>
+          <p>Press <b>Start the test game</b>. The live screen opens and the game ends within seconds. A green box says:</p>
+          <div class="term out"><div class="term-bar"><span>On screen</span></div>
+<pre>The match is over.
+Impostors won: reactor meltdown.
+Open the replay</pre></div>
+        </div></li>
+        <li><div>
+          <h4>Replay it</h4>
+          <p>Press <b>Open the replay</b>. The replay starts at the beginning (<code>Event 0 of 297</code> in our run). <b>Show secrets</b> is off. Press <b>Play</b>, try the speeds from 0.5× to 4×, and use <b>Next key moment</b> to jump ahead. At the last event an end card shows the winner, every player's role, and who played each seat. Turn <b>Show secrets</b> on and click a player for their details.</p>
+        </div></li>
+      </ol>
+
+      <div class="part">Part B · a game you step through</div>
+      <ol class="steps">
+        <li><div>
+          <h4>Set it up in the wizard</h4>
+          <p>Press <b>New game</b>. Choose <b>Blank</b> (eight bots on the Meridian ship with the lean rules) and press <b>Next</b> through Players and Rules. On <b>Options</b>, under "How the match runs", choose <b>Step: waits for you to move it forward</b>. Press <b>Next</b>. The Review step says:</p>
+          <div class="term out"><div class="term-bar"><span>On screen</span></div>
+<pre>8 players: 6 crew, 2 impostors. 8 bots. Preset lean — rough estimate 10–15 minutes.
+The setup looks fine. Model servers are contacted when you start.</pre></div>
+        </div></li>
+        <li><div>
+          <h4>Create and step</h4>
+          <p>Press <b>Create and start</b>. The live screen says <code>Step mode: the match waits until you press Step.</code> Nothing moves until you press <b>Step 1</b> or <b>Step 5</b>. Click a player on the map to open their details.</p>
+        </div></li>
+        <li><div>
+          <h4>Let it run</h4>
+          <p>Turn on the <b>Autopilot</b> switch. The note changes to <code>Autopilot: the match runs on its own.</code> and the game plays to the end (ours ended at tick 29 with <code>Impostors won: oxygen meltdown.</code>).</p>
+        </div></li>
+      </ol>
+
+      <div class="part">Part C · you play a seat, then hand it over</div>
+      <ol class="steps">
+        <li><div>
+          <h4>Take a seat</h4>
+          <p>Press <b>New game</b>, choose <b>Blank</b>, press <b>Next</b>. On <b>Players</b>, set Orange's "Who plays" to <b>You</b>. Press <b>Next</b> to Review, which now says <code>7 bots, 1 played by you (Orange)</code>, then <b>Create and start</b>. Your seat's screen opens.</p>
+        </div></li>
+        <li><div>
+          <h4>Turn 1: choose your name</h4>
+          <p>The panel <b>Choose your name</b> lists the naming rules. Type a name and press <b>Use this name</b>. A name that breaks a rule comes back with the reason, for example <code>Your last answer could not be used: the name may not contain another player's color 'Red'. Please change it and try again.</code></p>
+          <p>When the match deals character keywords, they show above the name box as <b>Ideas for your character</b>. They are only ideas: use them or ignore them. Where you come from could shape your name.</p>
+        </div></li>
+        <li><div>
+          <h4>Turn 2: make a move</h4>
+          <p>The panel <b>Your move</b> shows one card per possible action. On the <b>Move</b> card, pick a room under "To" and press <b>Do this</b>. Then <code>Waiting for the other players…</code> shows until your next turn.</p>
+        </div></li>
+        <li><div>
+          <h4>Play auto from here</h4>
+          <p>Press <b>Play auto from here</b>. Under "Who takes over", choose <b>Built-in bot (random moves, no AI)</b> and press <b>Hand over my seat</b>. The screen says <code>The built-in bot is playing your seat (Orange) now.</code> and keeps showing only what your player knows until the game ends.</p>
+        </div></li>
+        <li><div>
+          <h4>Replay with secrets</h4>
+          <p>When it ends, press <b>Open the replay</b>. Drag the timeline to the end, turn on <b>Show secrets</b> and click your player. The end card lists your seat as played by <code>you, then built-in bot</code>.</p>
+        </div></li>
+      </ol>
+    </section>
+
+    <!-- app 3 -->
+    <section id="app-new">
+      <h2><span class="num">03</span>Set up a game</h2>
+      <p><b>New game</b> opens a wizard with five steps. <b>Back</b> and <b>Next</b> move between them, and you can click any step you have already visited.</p>
+      <ol class="steps">
+        <li><div>
+          <h4>Start from</h4>
+          <p>Pick <b>Blank</b> (eight bots on Meridian with the lean rules) or one of your saved setups. Each card has a one-line description. The four that ship with the game are described in <a href="#game">Configure a game</a>.</p>
+        </div></li>
+        <li><div>
+          <h4>Players</h4>
+          <p>One card per seat. "Who plays" offers <b>Bot (built-in, no AI)</b>, <b>You</b>, and one entry per saved model server, for example <b>local (AI)</b>. Only one seat can be <b>You</b>. An AI seat also gets a <b>Personality</b>, with its description below, and <b>More settings</b> for fine-tuning.</p>
+        </div></li>
+        <li><div>
+          <h4>Rules</h4>
+          <p>Choose a length: <b>Lean</b> (estimate: about 10–15 minutes) or <b>Rich</b> (estimate: about 30–60 minutes). These times are rough estimates, not promises. Below, the rules are grouped (Meetings, Tasks, Sabotage and kills, Voting, Naming, Secret powers, Pace and other; the secret power rules have their own group, and the fake task rules are under Pace and other, see <a href="#app-play">Play a seat</a>). Each rule shows the preset's value until you change it.</p>
+        </div></li>
+        <li><div>
+          <h4>Options</h4>
+          <p><b>Seed</b>: <b>Random</b> deals new roles every game; a <b>Fixed number</b> replays the same deal, which is useful to compare two AI models or personalities on the same game. <b>How the match runs</b>: <b>Autopilot</b> runs by itself, <b>Step</b> waits for you; you can switch during the match. <b>Memory</b> controls how players remember the match.</p>
+        </div></li>
+        <li><div>
+          <h4>Review</h4>
+          <p>A plain summary of the setup, any problems to fix ("Fix these before starting"), and notes that do not block the start ("Worth knowing"). <b>Save as setup</b> keeps your choices under a name so you can start from them next time. <b>Create and start</b> starts the match and opens the live screen, or your seat's screen if you play one.</p>
+        </div></li>
+      </ol>
+      <div class="note"><b>AI seats need a running model server</b><span>The wizard does not contact model servers. That happens when the match starts. Test a server first in Library → Model servers.</span></div>
+    </section>
+
+    <!-- app 4 -->
+    <section id="app-live">
+      <h2><span class="num">04</span>Watch a live match</h2>
+      <ul>
+        <li><b>The header</b> shows the tick (game turn), the phase, how many players are still in, and the task bar. During a meeting or a sabotage, a line says so; for a meeting it shows the round (for example "Round 2 of 3"), warns when it is the last round, and says "Voting" once the talking is over.</li>
+        <li><b>The map</b> shows the ship's rooms with each player as a colored dot and name. Dashed lines are vents, small boxes on corridors are cameras, and a red room is where a sabotage can be fixed.</li>
+        <li><b>Click a player</b> on the map or in the list below it to see their role, status, number of decisions, latest plan, reasoning, beliefs and last decision, with the exact prompt and response for AI players.</li>
+        <li><b>The transcript</b> on the right lists what happened: names chosen, meetings, speeches, votes and ship announcements.</li>
+        <li><b>View</b> switches between <b>World (everything)</b> and <b>What <i>a player</i> knows</b>, which shows the match from one seat's point of view.</li>
+      </ul>
+      <h3>Controls</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><b>Start</b></td><td>Starts a match that is ready but not started yet.</td></tr>
+          <tr><td><b>Pause</b> / <b>Resume</b></td><td>Holds the match and lets it go on.</td></tr>
+          <tr><td><b>Step 1</b>, <b>Step <i>N</i></b></td><td>Lets the match run one more step (or the number in the box), then hold. A step is one checkpoint: one naming decision, one introduction, one free-roam tick, one meeting turn, or one final-words message.</td></tr>
+          <tr><td><b>Autopilot</b> switch</td><td>On: the match runs by itself. Off: step mode, it waits for Step.</td></tr>
+          <tr><td><b>Stop</b></td><td>Asks first, then ends the match for good. You can still replay what happened.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The screen checks the server for news about once a second. When the match ends, a green box shows the result and <b>Open the replay</b>, which opens the full view with every secret shown.</p>
+    </section>
+
+    <!-- app 5 -->
+    <section id="app-play">
+      <h2><span class="num">05</span>Play a seat</h2>
+      <p>Set a seat to <b>You</b> in the wizard. After <b>Create and start</b>, your seat's screen opens. It shows your name and color, your role, your tasks, your own view of the map, and what your player has seen and heard.</p>
+      <ul>
+        <li><b>No time limit.</b> The whole game waits for your answer, however long you take.</li>
+        <li><b>The decision panel</b> appears when it is your turn: <b>Choose your name</b>, <b>Your move</b> (one card per possible action, each with <b>Do this</b>; talking is in the chat box, not a card), <b>Your turn to speak</b> or a reply (what you say, optionally to one player, and whether to raise your hand to speak again), and <b>Cast your vote</b> (a player or skip).</li>
+        <li><b>Your character.</b> When the match has characters on, the naming turn also asks for a <b>backstory</b>: who you are, why you are aboard and what you want. Only you see it; tell others what you like. If you are an impostor you also write a <b>secret</b>: why your character works against the crew. Only you see it. Backstories and secrets are flavor: they change nothing in the rules.</li>
+        <li><b>Introductions.</b> After everyone has a name, each player introduces themselves once, in seat order, in a turn called <b>Introduce yourself</b>. The box starts with your backstory, cut to the speech length at the end of a sentence; edit it freely or clear it. Press <b>Introduce myself</b>, or <b>Pass</b> to say nothing. Introductions are public and show in the transcript as "introduced themselves".</li>
+        <li><b>Last words.</b> When the match is over, each player gets one more turn, called <b>Say your last words</b>. Players who were out of the game speak first, then the survivors. The box starts empty. Press <b>Say it</b>, or <b>Pass</b> to say nothing. You can say anything: the roles are now known. The messages show in the transcript (a player who was out is marked "(neural link)") and under each player on the replay's end card.</li>
+        <li><b>The chat box.</b> Under your role card, the chat box lists what you heard, newest last: <b>All</b>, <b>To me</b> (aimed at you) or <b>Private</b> (whispers you sent or got). A line like "Juniper whispered to Arthur" means two other players whispered; you do not see the words. Pick <b>To</b> <i>Everyone</i> or a person in your room (everyone in the room hears an open message, even one aimed at a person), tick <b>Private</b> to whisper to that person only, type, and press <b>Say</b>. In the dark you cannot see who is here, so you can only talk to everyone.</li>
+        <li><b>Free messages.</b> The dots show your <b>free messages</b>; the note beside them ("+1 in 2 ticks") says when the next one comes back. On your turn, <b>Say</b> holds your message and it goes out with the action you pick (to only talk, pick <b>Wait</b>). Between turns you can press <b>Say</b> too, for example halfway through a long task: you are asked at the next tick, your message goes out, and your current action keeps going unless you pick another (<b>Send only my message and keep doing</b>). With no free messages left the button reads <b>Say (uses your turn)</b> and the message becomes your action. How many you can save and how fast they come back are the rules <b>Free messages</b> and <b>Free message refill</b>; <b>Quick replies</b> turns the next point off.</li>
+        <li><b>Quick replies.</b> When someone speaks to you directly (openly or privately), a strip over the chat box says so. Type an answer and press <b>Reply now (free)</b>, or <b>Skip</b>. It costs one free message, and a quick reply never earns another quick reply. A message to the whole room wakes nobody: you read it on your next turn. A reply still reaches the speaker if they have left the room. Players who are hiding cannot speak.</li>
+        <li><b>Speeches</b> have a suggested length of 600 characters. The counter under the box says when you go past it, but nothing you say is ever cut. AI players are asked to keep to two or three short sentences.</li>
+        <li><b>Walking</b>: your notes list every room you pass through on the way, for example <code>[tick 7] You walked into Bridge from Mess Hall.</code> You see everything that happens in a room while you are in it, even if you only pass through.</li>
+        <li><b>Notes to self</b> is an optional box on every turn. Other players never see it; it shows in the replay when secrets are on. Your notes stay in the box from turn to turn, and after you reload the page (they are kept in this browser, for this match and seat). They go into the match record only when you change them, so the same text is not repeated every turn.</li>
+        <li><b>A rejected answer</b> comes back with the reason. Change it and send it again. If the second answer cannot be used either, the game picks a safe move for you and says so.</li>
+        <li><b>"The game is waiting for you"</b> shows at the top of every other screen while it is your turn, with <b>Go to your seat</b>.</li>
+        <li><b>Reloading or closing the tab</b> does not lose your turn. Open the seat again (from the banner, or Home → Open) and the same decision is waiting.</li>
+        <li><b>Match controls</b> sit under the decision panel: the same <b>Start</b>, <b>Pause</b> / <b>Resume</b>, <b>Step</b>, <b>Autopilot</b> and <b>Stop</b> as on the live screen (see Controls above). A match in step mode, such as the shipped <code>claude-seat-classic</code>, moves only when you press <b>Step</b> here; your own turns still wait for your answer. If the match was created but did not start, press <b>Start</b> here.</li>
+        <li><b>No peeking.</b> While a match has a seat played by you, its live screen is hidden in every tab and window and says <code>You are playing in this match. The full view unlocks when it ends.</code> Opening it from <b>Matches</b> takes you to your seat instead (the button reads <b>Go to your seat</b>). The lock stays until the match ends, also after <b>Play auto from here</b>. This is an honor-system lock: the same browser could still open everything.</li>
+      </ul>
+      <h3>Secret powers, real work and fake work</h3>
+      <p>Tasks come in two kinds of effort. Crew members always do real work. An impostor can do a task for real too (the <b>Impostors can do real work</b> rule, on by default) or only pretend, which is much quicker. The rules text players read says only this: <i>Finishing real task work can sometimes bring unexpected benefits.</i> Players are not told what that means. You know, because you are reading this guide, so keep it to yourself if you play.</p>
+      <ul>
+        <li><b>Finding a power.</b> Each time a player finishes the last step of a real task, there is a chance (default 30%) that they find a one-use secret power. The match hands out at most 2 powers in total and at most 1 per player (all three numbers are rules you can change). A player never gets the same power twice. Impostors can find them too, but only through real work, which takes the full time and also fills the crew's task bar.</li>
+        <li><b>When you get one.</b> You are told privately what you found and how to use it, and the message shows in what your player has seen. Nobody else is told. On your own screen, the <b>Your powers</b> part of the role card lists the powers you hold and how to use them, and <b>Nanobots inside you</b> appears while someone's nanobots in you can still be set off. Using a power is one of the cards in <b>Your move</b> (a card with a box for a message, or a choice of player, where the power needs one), and each power can be used once, unless its description below says otherwise (last words, the portable meeting device and the portable teleporter). A card marked <b>free</b> does not use your turn: after you use it, you are asked again to choose your action. Two powers work with your vote instead: the vote screen then shows a box for each one you hold.</li>
+        <li><b>Spotting fake work.</b> Pretending takes about half the time of the real task (default 50%). Each tick, every other player in the room has a small chance (default 10%) to privately notice that someone's work at a station looked fake. It is a clue, not proof.</li>
+      </ul>
+      <p>The seventeen powers (the first six, then nine more, then two portable devices):</p>
+      <ul>
+        <li><b>Tracking bug.</b> Plant it on someone in your room. For about 5 ticks you privately learn which room they are in and what they are doing. They are not told.</li>
+        <li><b>Camera hack.</b> For about 2 ticks you see who is in every room, any bodies, and every kill as it happens.</li>
+        <li><b>Cloak.</b> For about 3 ticks, anyone who sees you sees only "a cloaked figure" instead of your name, also in the choices on their screen. What you do is still seen. A cloak does not stop a kill, and a body still shows who died. You cannot propose a buddy pair while cloaked, and a meeting ends the cloak early and shows everyone who was cloaked ("arrives at the meeting with a cloak still flickering around them"), so you have to explain it.</li>
+        <li><b>Nanobots.</b> Inject someone in your room and send them a message, such as a demand. They are told and read it. For about 3 ticks nothing happens, so they have time to react. Then you get a window of about 3 ticks in which you may set the nanobots off from anywhere, and that player collapses and dies where they stand. You do not have to. After the window the nanobots are spent. Crew members can hold this power too.</li>
+        <li><b>Last words.</b> Record a short message. The recorder stays with you all match: after a few ticks (5 by default) you can record a new message, which replaces the old one. If you are killed, the moment you die the ship's system tells everyone that you are confirmed dead and plays your message, so nobody doubts it. Nothing is played if you never recorded a message or if you are voted out.</li>
+        <li><b>Shield pulse.</b> Needs no action. The first time someone tries to kill you (with a kill or with nanobots), the attempt fails and you survive. You learn who tried; nobody else sees anything, so you have no proof. The attacker only learns that it failed. After that it is spent.</li>
+        <li><b>Overclock.</b> Free: using it does not cost your action. After you use it you pick two actions this tick, one after the other, and both happen in that order. Every limit still applies, so a second kill is still refused while the kill wait runs.</li>
+        <li><b>Dossier.</b> Free. Pick any player, wherever they are, and you privately learn their true role. Nothing public is created, so you can never prove it.</li>
+        <li><b>Echo recorder.</b> Free. It is planted in your room. For about 5 ticks (the <b>Echo recorder lasts</b> rule) you hear everything said in that room, whispers included, as someone standing there would hear it (in the dark a speaker is "someone"; under a cloak, "a cloaked figure"). Nobody is told.</li>
+        <li><b>Omniscient window.</b> Free, free roam only. At the end of the tick you privately see which room every alive player is in. The price: everyone is told, with your true name, which room you are in.</li>
+        <li><b>Proof of presence.</b> Free. At the end of the tick the game records the tick, your room and who is in it (true names). Only you get it. You may show it once to everyone present: in free roam to your room, or in a meeting when you speak (the <b>Show my record</b> box). A shown record is marked as verified by the game and cannot be faked.</li>
+        <li><b>Dead switch.</b> Needs no action. If you are killed (by a kill or nanobots, not when ejected) a small sabotage starts at once (the <b>Dead switch sabotage</b> rule, lights by default), even if the sabotage wait is running. Everyone is told about "an unusual system fault", not who caused it.</li>
+        <li><b>Play dead.</b> An action. For 1 to 5 ticks (the <b>Longest play dead</b> rule) you look like a body in your room: players who see the room find a body, and you cannot act, speak or be targeted. The life monitor still shows you alive, and inspecting you privately shows you are still breathing. If someone reports you, the meeting starts and everyone is told you were only playing dead, so be ready to explain.</li>
+        <li><b>Double vote.</b> Used with your vote (outside your turn, tick the box beside the vote buttons). Your vote counts twice. When the votes are shown everyone is told that someone's vote counted twice, not whose.</li>
+        <li><b>Emergency veto.</b> Used with your vote the same way. If the vote would eject someone, the ejection is cancelled and everyone is told who vetoed it. If nobody would be ejected (a skip or a tie), the veto is not spent and you keep it.</li>
+        <li><b>Portable meeting device.</b> Free, free roam only, from any room and even in the middle of a task (also while hiding, not while playing dead). It calls a meeting at once: everyone is told "<i>name</i> called a meeting with a portable device", and you speak first. It does not use up your emergency meetings and it is never used up, but it needs a rest of about 5 ticks after each meeting it calls (the <b>Meeting device wait</b> rule). It is switched off while a reactor or oxygen emergency runs, like the emergency button.</li>
+        <li><b>Portable teleporter.</b> An action. Pick any other room and you are there at once, through locked doors, even during a reactor or oxygen emergency. Players in the room you leave see you vanish in a flash, and players in the room you arrive in see you appear in a flash (names hidden in the dark or under a cloak). Anyone following you loses you, and you cannot use it while hiding or playing dead. It works 2 times (the <b>Teleporter uses</b> rule), then it is spent.</li>
+      </ul>
+      <p>Turn powers off with the <b>Secret powers</b> rule, or pick which ones can appear with <b>Powers in play</b>. These rules have their own <b>Secret powers</b> group in the wizard.</p>
+      <h3>Play auto from here</h3>
+      <p>Press <b>Play auto from here</b> at any time to hand your seat over for the rest of the game. Under "Who takes over", choose the <b>Built-in bot</b> or one of your saved model servers (marked "tested" if it passed a connection test in this browser session), and optionally a personality. Press <b>Hand over my seat</b>.</p>
+      <ul>
+        <li>The match switches to autopilot and carries on by itself, even if it was in step mode. The match controls stay on your screen: turn <b>Autopilot</b> off to go back to step mode, or <b>Pause</b> or <b>Stop</b> the match.</li>
+        <li>The screen names who took over, for example <code>The built-in bot is playing your seat (Orange) now.</code> or <code>An AI (local) is playing your seat (Orange) now.</code></li>
+        <li>Your screen keeps showing only what your player knows until the match ends. Then <b>Open the replay</b> appears, and it opens the full view: every player's backstory and secret motive, and all the private conversations.</li>
+        <li>The replay records the handover. The end card says, for example, <code>you, then built-in bot</code>.</li>
+      </ul>
+      <div class="warn"><b>An AI player needs its model server running</b><span>Handing your seat to a model server that cannot be reached makes that seat's answers fail, and the game then uses safe default moves for it. Test the server first.</span></div>
+    </section>
+
+    <!-- app 6 -->
+    <section id="app-review">
+      <h2><span class="num">06</span>Replays and history</h2>
+      <h3>Replay a match</h3>
+      <p>Open a replay from the end of a match, from Home (<b>Replay</b>) or from Matches. It uses the same map and transcript as the live screen, driven by a timeline:</p>
+      <ul>
+        <li><b>The timeline</b> starts at the beginning. Drag it, or use the left and right arrow keys to step one event (hold Shift for ten).</li>
+        <li><b>Play</b> / <b>Pause</b> at a speed of 0.5×, 1×, 2× or 4×.</li>
+        <li><b>Marks</b> under the timeline show kills, meetings, ejections and the end. <b>Previous key moment</b> and <b>Next key moment</b> jump between them.</li>
+        <li><b>The full view after a game.</b> <b>Open the replay</b> at the end of a match opens the replay with <b>Show secrets</b> already on: the end card lists each player's <b>Backstory</b> and <b>Secret motive</b> (click a name to open them), the Private conversations card shows every private message (whispers and older private messages alike), and you see the whole match, not just your own seat's view. A replay opened from Home or Matches starts with the switch off.</li>
+        <li><b>Powers in the replay.</b> Finding, using and the effects of secret powers show in the full view like other events, for example "You found a secret power" or "Camera hack: in the rooms ...". These lines are private to the player they happened to, so with <b>Show secrets</b> on (or in the replay opened from the end of a match) each one appears from that player's side, starting with who it was for, for example "To Blaze: You found a secret power". Without it you see what a bystander would, such as a player who "suddenly collapsed and died" or a system notice that a player is confirmed dead, with their last words.</li>
+        <li><b>Show secrets</b> is off by default, so you can watch it as a mystery; roles appear at the end. Turn it on to see roles, reasoning, private messages and vote choices, a <b>Private conversations</b> card (every private message so far, grouped by the two players talking), and click a player for their details: their latest plan, reasoning and beliefs, their character (keywords, backstory and secret motive), how many retries and fallbacks they had, and the exact prompt and response of their last decision up to that point in the timeline.</li>
+        <li><b>The end card</b> at the last event shows who won and why, every player's role, whether they were still in, and who played them.</li>
+      </ul>
+      <h3>Match history</h3>
+      <p><b>Matches</b> lists every match, newest first: state, date, setup, players, winner and length in ticks. Filter by <b>All matches</b>, <b>In progress</b>, <b>Finished</b>, <b>Stopped or failed</b> or <b>Could not be read</b>.</p>
+      <ul>
+        <li><b>Delete</b> asks first, then moves the match folder to a <code>.trash</code> folder inside the matches folder. To get it back, move its folder out of <code>.trash</code>. A match that is still going must be stopped first.</li>
+        <li>A match folder that is broken (for example after a crash) shows greyed out as "could not be read" instead of hiding the others.</li>
+      </ul>
+    </section>
+
+    <!-- app 7 -->
+    <section id="app-library">
+      <h2><span class="num">07</span>Library, Settings and keys</h2>
+      <h3>Library</h3>
+      <p>Everything the game uses can be edited here. Tabs: <b>Setups</b>, <b>Personalities</b>, <b>Prompts</b>, <b>Presets</b>, <b>Maps</b>, <b>Model servers</b> and <b>Help texts</b> (the screen explanations behind the <b>?</b> buttons).</p>
+      <ul>
+        <li>Pick an item to edit it. Most items have a <b>Form</b> tab, with a help line under each field, and a <b>Text</b> tab with the raw file. Prompts and help texts are text only.</li>
+        <li><b>Save</b> checks your change first. A mistake is shown and nothing is saved. Changes apply to games created after you save; finished games keep the settings they ran with.</li>
+        <li><b>Reset to default</b> brings back the original. Items you added yourself say <b>Delete</b> instead.</li>
+        <li><b>Duplicate</b> makes a copy under a new name. This is how you make a new item: open one that is close and duplicate it.</li>
+        <li>Items you changed or added are marked <b>Custom</b>.</li>
+        <li><b>Model servers</b> have a <b>Test connection</b> button that reports in plain words whether the server could be reached. It tests the saved settings, so save first.</li>
+        <li>Three model server settings matter most for Claude Code seats. <b>Model name</b> picks the model, for example <code>claude-haiku-5-5</code>, which is the cheapest; leave it empty to use Claude Code's own default. <b>Keep one conversation per player</b> is on for the shipped <code>claude</code> server: each player keeps one running conversation, so the game sends only what is new each turn, which costs much less (in one measured game, one player's cost fell from $0.0395 to $0.0165, about 58% less). Turn it off to start fresh every turn. <b>Conversation size limit</b> (default 60000) starts a new conversation once the old one grows past it; it only works with the default structured output. Claude Code keeps these conversation files in its own folder and cleans old ones up itself. The wording sent in this mode is in <b>Prompts</b>: <code>session_start.md</code> and <code>session_turn.md</code>.</li>
+      </ul>
+      <div class="note"><b>Where the files are</b><span>The shipped originals are in <code>data/&lt;kind&gt;/defaults/</code> and are never changed. Your edits are saved in <code>data/&lt;kind&gt;/custom/</code>, for example <code>data/personalities/custom/quiet.yaml</code>. Reset deletes the custom copy.</span></div>
+      <div class="warn"><b>Saving through the Form tab drops comments</b><span>The shipped setups start with explanatory comments. A setup saved from the Form tab keeps its settings but loses those comments. Use the Text tab to keep them.</span></div>
+
+      <h3>Settings and API keys</h3>
+      <p>Some model servers, usually paid services on the web, need a secret key. A model server names the key it needs ("API key name", such as <code>OPENAI_API_KEY</code>). Save the key itself in <b>Settings → API keys</b>:</p>
+      <ol>
+        <li>Type the key name (capital letters, digits and underscores) and paste the key. Spaces and line breaks at the ends are removed.</li>
+        <li>Press <b>Save key</b>. The table then shows the name as <b>Set</b>. The key itself is never shown again, not even to you.</li>
+        <li><b>Replace</b> saves a new key under the same name; <b>Remove</b> deletes it after asking.</li>
+      </ol>
+      <p>Keys are saved in <code>secrets.json</code> in the <code>.tip</code> folder in your user folder (<code>%USERPROFILE%\.tip</code>), never in the project folder, a setup or a match folder. A key set as an environment variable with the same name takes priority over the saved one.</p>
+      <p><b>This app</b>, lower on the Settings screen, shows the address, the data folder, the matches folder and the version.</p>
+    </section>
+
+    <div class="part">Command line (advanced) · the same game without the browser</div>
+
+    <!-- 1 -->
+    <section id="before">
+      <h2><span class="num">08</span>Before you start</h2>
+      <ul>
+        <li><b>Most people never need this part.</b> The app (sections 01–07) does the same things with buttons. Use the commands below for scripting, testing, or playing a seat from another program.</li>
+        <li><b>uv and Python</b>: every command below starts with <code>uv run tip …</code>, which runs the project's own copy of the <code>tip</code> command. If uv is missing, double-click <code>Start Impostor Protocol.bat</code> once; it offers to install it.</li>
+        <li><b>Bot-only matches</b> need nothing else. They finish in well under a second.</li>
+        <li><b>AI matches</b> with the <code>local</code> model server need a model server running. The shipped setting points at this computer (<code>http://localhost:8080/v1</code>); point it at your own server in Library → Model servers → <code>local</code>. Your change is saved in <code>data/endpoints/custom/</code>, which is not committed to git. If the name stops resolving, matches stop at the start-up check with an error; nothing is played.</li>
+        <li><b>Claude Code seats</b> need the <code>claude</code> command installed and signed in. They use your Claude account. With the shipped <code>claude</code> server, each player keeps one conversation for the whole match (see <b>Library</b>); a failed call always starts a new conversation.</li>
+        <li>Open two terminals when you use the server: one keeps the server running, the other sends commands.</li>
+      </ul>
+      <div class="note"><b>Nothing here is committed to git.</b><span>The project owner commits. Review the changes before you do.</span></div>
+    </section>
+
+    <!-- 2 -->
+    <section id="walkthrough">
+      <h2><span class="num">09</span>Command-line walkthrough</h2>
+      <p>The same kind of test as the <a href="#app-walkthrough">app walkthrough</a>, from a terminal. About five minutes, and no model server needed. Part A checks the game runs. Part B starts the server, steps through a match, and has you play the Orange seat yourself. The output shown is from a real run on this machine; ids and names will differ for you.</p>
+
+      <div class="part">Part A · a 1-second bot match</div>
+      <ol class="steps">
+        <li><div>
+          <h4>Run eight random bots to the end</h4>
+          <div class="term"><div class="term-bar"><span>PowerShell</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="p">&gt; </span>uv run tip match run data/matches/defaults/bots-classic.yaml</pre></div>
+          <div class="term out"><div class="term-bar"><span>Output</span></div>
+<pre>winner: impostors (reactor_meltdown)
+ticks: 12
+events: 297
+decisions: 78, fallbacks: 0, retries: 0, model calls: 0, wall: 0.1s
+log: C:\Git\TheImposterProtocol\matches\20261129-174024-1</pre></div>
+          <p>Each line of the summary: who won and why, how many game turns (ticks) passed, how many events were logged, and the decision counts. <code>fallbacks</code> and <code>retries</code> count bad answers (always 0 for bots).</p>
+        </div></li>
+        <li><div>
+          <h4>See the end state, including the secret roles</h4>
+          <div class="term"><div class="term-bar"><span>PowerShell</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="p">&gt; </span>uv run tip match replay matches\20261129-174024-1</pre></div>
+          <div class="term out"><div class="term-bar"><span>Output</span></div>
+<pre>tick: 12
+phase: ended
+alive: Red, Blue, Green, Yellow, Orange, Purple, Cyan, White
+roles: Red=crew, Blue=crew, Green=crew, Yellow=impostor, Orange=impostor, Purple=crew, Cyan=crew, White=crew
+bodies: -
+winner: impostors (reactor_meltdown)</pre></div>
+        </div></li>
+        <li><div>
+          <h4>Optional: watch it live</h4>
+          <p>Add <code>--watch</code> to print a live feed. The first lines show the players naming themselves:</p>
+          <div class="term out"><div class="term-bar"><span>Output (first lines)</span></div>
+<pre>[tick 0] Everyone starts in Mess Hall. Players: Red, Blue, Green, Yellow, Orange, Purple, Cyan, White.
+[tick 0] Red decided: name
+[tick 0] Red chose the public name Nia.
+[tick 0] Blue decided: name
+[tick 0] Blue chose the public name Marlo.</pre></div>
+        </div></li>
+      </ol>
+
+      <div class="part">Part B · server, step-through, and you play Orange</div>
+      <ol class="steps">
+        <li><div>
+          <h4>Terminal 1: start the server and leave it open</h4>
+          <div class="term"><div class="term-bar"><span>Terminal 1</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="p">&gt; </span>uv run tip server start</pre></div>
+          <div class="term out"><div class="term-bar"><span>Output</span></div>
+<pre>match server: http://127.0.0.1:8765
+token file: C:\Users\&lt;you&gt;\.tip\server.json (the admin token is in it; keep it private)</pre></div>
+        </div></li>
+        <li><div>
+          <h4>Terminal 2: create a match with you in the Orange seat</h4>
+          <p><code>claude-seat-classic</code> has seven bots and an open Orange seat, and starts in step mode. <code>--set seed=5</code> fixes the deal so you can repeat it; leave it out for new roles each time.</p>
+          <div class="term"><div class="term-bar"><span>Terminal 2</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="p">&gt; </span>uv run tip match create claude-seat-classic --set seed=5</pre></div>
+          <div class="term out"><div class="term-bar"><span>Output</span></div>
+<pre>created 20261129-174040-5
+warning: seats Orange bring their own context (external_context): the match is recorded as fairness: external_context, not equal
+warning: memory.summarizer 'local' is not 'self' or an endpoint (known: none); old notes will be truncated instead of summarized</pre></div>
+          <p>Both warnings are expected for this config. The first records that a seat is played from outside. The second only means long notes get trimmed instead of summarized.</p>
+        </div></li>
+        <li><div>
+          <h4>Join the seat and start the match</h4>
+          <div class="term"><div class="term-bar"><span>Terminal 2</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="p">&gt; </span>uv run tip seat join 20261129-174040-5 Orange
+<span class="p">&gt; </span>uv run tip match start 20261129-174040-5</pre></div>
+          <div class="term out"><div class="term-bar"><span>Output</span></div>
+<pre>seat Orange joined match 20261129-174040-5
+Token: &lt;seat token&gt;
+Run this to get the first decision:
+tip seat wait --server http://127.0.0.1:8765 --token &lt;seat token&gt;
+
+id: 20261129-174040-5
+state: running
+mode: step</pre></div>
+        </div></li>
+        <li><div>
+          <h4>Step forward until it is Orange's turn</h4>
+          <p>Each step is one checkpoint: one naming decision, one introduction, one free-roam tick, or one meeting turn, or one final-words message. Naming goes in seat order, so Orange is fifth, and its name is the first decision you are asked for. The introductions come after everyone has named.</p>
+          <div class="term"><div class="term-bar"><span>Terminal 2</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="p">&gt; </span>uv run tip match step 20261129-174040-5 --n 5
+<span class="p">&gt; </span>uv run tip match status 20261129-174040-5</pre></div>
+          <div class="term out"><div class="term-bar"><span>Output (end)</span></div>
+<pre>phase: free_roam
+events: 28
+seat Orange (cli): joined=True waiting=True</pre></div>
+          <p><code>waiting=True</code> means Orange has a decision to make.</p>
+        </div></li>
+        <li><div>
+          <h4>Read your prompt</h4>
+          <div class="term"><div class="term-bar"><span>Terminal 2</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="p">&gt; </span>uv run tip seat wait --token &lt;seat token&gt;</pre></div>
+          <p>You get exactly the text an AI seat would get. This seat is an impostor, so the "How to answer" part also asks for a backstory and a secret. The end of the prompt, from the real run:</p>
+          <div class="term out"><div class="term-bar"><span>Output (end of the prompt)</span></div>
+<pre>[tick 0] Your role: impostor. Fellow impostors: Orrin.
+[tick 0] Red chose the public name Brio.
+[tick 0] Blue chose the public name Hollis.
+
+## Right now
+Tick 0. Phase: free roam. You are in Mess Hall.
+Players: Brio (Red), Hollis (Blue), Orrin (Green), Gale (Yellow), you, Purple, Cyan, White
+
+## Why you are being asked
+Roles are assigned; before the game starts, every player chooses a public name.
+Names other players have already chosen: Brio, Hollis, Orrin, Gale</pre></div>
+        </div></li>
+        <li><div>
+          <h4>Answer with a JSON file</h4>
+          <p>Write your answer into <code>answer.json</code>, then send it. On Windows, <code>--file</code> is the safe way to send JSON.</p>
+          <div class="term"><div class="term-bar"><span>answer.json</span><button class="copy" type="button">Copy</button></div>
+<pre>{"reasoning": "Short, friendly, gives nothing away.", "name": "Juniper", "backstory": "I am Juniper, a ship's cook who signed on for one last voyage before opening a bakery back home. I want a quiet trip and a full pantry.", "secret": "I am paid by a rival company to make sure this voyage fails."}</pre></div>
+          <div class="term"><div class="term-bar"><span>Terminal 2</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="p">&gt; </span>uv run tip seat act --token &lt;seat token&gt; --file answer.json</pre></div>
+          <div class="term out"><div class="term-bar"><span>Output</span></div>
+<pre>accepted</pre></div>
+        </div></li>
+        <li><div>
+          <h4>Check the log, then stop</h4>
+          <div class="term"><div class="term-bar"><span>Terminal 2</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="p">&gt; </span>uv run tip match log 20261129-174040-5 --type agent_named
+<span class="p">&gt; </span>uv run tip match stop 20261129-174040-5</pre></div>
+          <div class="term out"><div class="term-bar"><span>Output</span></div>
+<pre>28 0 agent_named Yellow {"agent": "Yellow", "name": "Gale", "fallback": false}
+30 0 agent_named Orange {"agent": "Orange", "name": "Juniper", "fallback": false}
+33 0 agent_named Purple {"agent": "Purple", "name": "Fenn", "fallback": false}
+id: 20261129-174040-5
+state: stopped</pre></div>
+          <p>To keep playing instead, repeat step, wait and act. <code>tip seat wait</code> exits with code 3 once the match is over. Stop the server with Ctrl+C in terminal 1.</p>
+        </div></li>
+      </ol>
+    </section>
+
+    <!-- 3 -->
+    <section id="game">
+      <h2><span class="num">10</span>Configure a game</h2>
+      <p>A game is a YAML match file, called a <b>setup</b> in the app. The shipped ones are in <code>data/matches/defaults/</code>; your own setups and edits go in <code>data/matches/custom/</code> (the app's Library → Setups and the wizard's <b>Save as setup</b> write there). <code>tip match run</code> and <code>tip match create</code> also accept a setup's name, and the old paths such as <code>data/matches/bots-classic.yaml</code> still work. Four ship with the project:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>File</th><th>Seats</th><th>Use it for</th></tr></thead>
+        <tbody>
+          <tr><td><code>bots-classic.yaml</code></td><td>8 random bots</td><td>Checking the game itself. Instant, fixed seed.</td></tr>
+          <tr><td><code>local-classic.yaml</code></td><td>8 seats on the local model, one personality each</td><td>Watching AI play. Lean preset, roughly 10–15+ minutes (untuned).</td></tr>
+          <tr><td><code>claude-vs-local.yaml</code></td><td>7 local model + Orange as Claude Code</td><td>Claude against the local model. Uses your Claude account. New roles each match.</td></tr>
+          <tr><td><code>claude-seat-classic.yaml</code></td><td>7 bots + Orange open for you or an agent</td><td>Playing a seat through the server. Step mode, new roles each match.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>What a match file holds</h3>
+      <div class="term"><div class="term-bar"><span>data/matches/defaults/local-classic.yaml</span><button class="copy" type="button">Copy</button></div>
+<pre>mode: classic
+map: maps/meridian.yaml            <span class="c"># the ship; paths are relative to data/</span>
+seed: 1                            <span class="c"># fixed deal; "random" = new roles every match</span>
+preset: lean                       <span class="c"># lean (shorter) or rich (default, longer)</span>
+seats:                             <span class="c"># endpoint: local = the "local" model server in the Library</span>
+  - {color: Red,    adapter: openai_compat, endpoint: local, personality: detective}
+  - {color: Blue,   adapter: openai_compat, endpoint: local, personality: opportunist}
+  <span class="c"># … one line per seat, 8 in total</span></pre></div>
+
+      <h3>Settings layer in this order</h3>
+      <p>Later layers win: the preset (<code>data/presets/defaults/lean.yaml</code> or <code>rich.yaml</code>, or your copy in <code>data/presets/custom/</code>), then mode defaults, then your match file, then <code>--seed</code> and <code>--set</code> on the command line. Personalities are applied to each seat last; a value written on the seat itself beats the personality.</p>
+
+      <h3>Change a setting for one run</h3>
+      <p><code>--set key=value</code> works on <code>tip match run</code> and <code>tip match create</code>, and can be repeated. Dotted keys reach nested settings.</p>
+      <div class="term"><div class="term-bar"><span>Examples</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="p">&gt; </span>uv run tip match run data/matches/defaults/local-classic.yaml --set rules.max_ticks=40
+<span class="p">&gt; </span>uv run tip match create claude-seat-classic --set run_mode=autopilot
+<span class="p">&gt; </span>uv run tip match run data/matches/defaults/bots-classic.yaml --set rules.self_naming=false</pre></div>
+
+      <div class="grid2">
+        <div class="card"><h4>Seeds</h4><p>A whole number gives the same deal every time: same impostors, same tasks. Use it to compare models fairly. <code>seed: random</code> picks a new one per match and saves it in the match's <code>config.yaml</code> and folder name.</p></div>
+        <div class="card"><h4>Run mode</h4><p><code>autopilot</code> runs by itself. <code>step</code> waits for <code>tip match step</code> (server only). <code>tip match run</code> always runs in autopilot.</p></div>
+        <div class="card"><h4>Self-naming</h4><p>Before the first tick each player picks a public name, shown as <code>Name (Color)</code>. Names are checked: 2–20 characters, unique, no other player's color, no role or vote words. Turn it off with <code>rules.self_naming=false</code>.</p></div>
+        <div class="card"><h4>Final words</h4><p><code>rules.final_words</code> ("Final words", on by default) gives every player one public message after the match ends: the game is over, the roles are known, and nothing has to stay secret. Players who were out speak first (shown as "(neural link)"), then the survivors. Built-in bots are not asked. The match shows as running until the last message arrives. The wording is the editable text <code>response_final_words.md</code>.</p></div>
+        <div class="card"><h4>Characters and introductions</h4><p><code>rules.backstories</code> (on by default, shown as "Players invent characters") asks each named player for a backstory, and impostor-team players also for a secret. It needs <code>self_naming</code>. <code>rules.introductions</code> ("Players introduce themselves", on by default) gives every player one public introduction after naming. Both are flavor only. <code>rules.character_words</code> ("Character keywords", on by default) deals each AI player private keywords before it names itself: where it comes from, how it acts, what it wants and fears, a habit and a pastime, and, with the chance set by <code>rules.curveball_chance</code> ("Curveball chance (%)", 35 by default, 0 turns it off), one unusual trait. The player builds its name and backstory from them: its name should fit where it comes from. Nobody sees the keywords but that player until the replay, where Show secrets lists them next to the backstory. They give no abilities. It needs "Players invent characters". The word lists are an editable text, <code>character_words.yaml</code>.</p></div>
+        <div class="card"><h4>Memory</h4><p>Under <code>memory:</code>, <code>budget_tokens</code> (default 24000) caps the notes sent with each question. <code>summarizer</code> picks which endpoint shortens old notes.</p></div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section id="agents">
+      <h2><span class="num">11</span>Configure each agent</h2>
+      <p>Each seat line picks a color, who plays it (the <b>adapter</b>), and optionally a model server (<b>endpoint</b>) and a <b>personality</b>.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>adapter</th><th>Who plays</th><th>Needs</th></tr></thead>
+        <tbody>
+          <tr><td><code>random</code></td><td>A bot picking random legal moves</td><td>Nothing</td></tr>
+          <tr><td><code>scripted</code></td><td>A bot replaying fixed answers (tests)</td><td><code>options: {responses: [...]}</code></td></tr>
+          <tr><td><code>openai_compat</code></td><td>Any OpenAI-compatible model server (for example llama.cpp, Ollama or a web service)</td><td><code>endpoint:</code> with <code>base_url</code> and <code>model</code></td></tr>
+          <tr><td><code>cli_subprocess</code></td><td>Claude Code, one <code>claude -p</code> call per decision (by default each player keeps one conversation), no tools</td><td>An endpoint with that adapter; <code>claude</code> installed</td></tr>
+          <tr><td><code>cli</code></td><td>You or a long-running agent, through <code>tip seat</code></td><td>The match server</td></tr>
+          <tr><td><code>human</code></td><td>You, in the app's seat screen (the wizard's "You")</td><td>The match server (the app starts it)</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Endpoints and keys</h3>
+      <p>An endpoint is a named model server (a "model server" in the app). A seat's <code>endpoint: local</code> is looked up first in the match file's own <code>endpoints:</code> block, then in the endpoint library: <code>data/endpoints/defaults/</code> (ships <code>local.yaml</code> and <code>claude.yaml</code>) and your own in <code>data/endpoints/custom/</code>. If it needs a key, set <code>api_key_env</code> to the <b>name</b> of the key (capital letters, digits and underscores, like <code>OPENAI_API_KEY</code>; anything else is refused). The game reads the environment variable of that name first, then the keys saved in the app's Settings (<code>%USERPROFILE%\.tip\secrets.json</code>). Never write the key itself into a match file. Useful endpoint settings: <code>timeout_s</code> (default 120), <code>max_tokens</code> (default 800), <code>temperature</code> (default 0.7), <code>concurrency</code>.</p>
+
+      <h3>Personalities</h3>
+      <p>Eight ship with the project: <code>detective</code>, <code>opportunist</code>, <code>social</code>, <code>quiet</code>, <code>aggressive</code>, <code>truth_seeker</code>, <code>manipulator</code>, <code>loyalist</code>. Each is a small file of traits plus behavior knobs:</p>
+      <div class="term"><div class="term-bar"><span>data/personalities/defaults/detective.yaml</span><button class="copy" type="button">Copy</button></div>
+<pre>name: detective
+traits: >-
+  Skeptical and methodical. Gathers evidence before accusing anyone, and asks players
+  where they were and what they saw. Accuses only when the facts point at someone.
+message_budget_multiplier: 1.0     <span class="c"># how much it talks in meetings</span>
+hand_raise_limit: 2                <span class="c"># extra speaking turns it may ask for</span>
+vote_evidence_threshold: 70        <span class="c"># how sure it should be before voting someone out</span>
+temperature_offset: -0.1           <span class="c"># a little more predictable than the endpoint default</span></pre></div>
+      <p>Use one on a seat with <code>personality: detective</code>. You can also write a personality inline on the seat as a dictionary, or override a single knob on the seat line.</p>
+    </section>
+
+    <!-- 5 -->
+    <section id="server">
+      <h2><span class="num">12</span>Start the server</h2>
+      <div class="term"><div class="term-bar"><span>Terminal 1</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="p">&gt; </span>uv run tip server start</pre></div>
+      <p>The app's launcher starts this same server for you (<code>uv run tip app</code>; see the <a href="#reference">command reference</a>). Start it by hand only if you want the commands below without the browser.</p>
+      <ul>
+        <li>It listens on <code>127.0.0.1:8765</code>, this computer only.</li>
+        <li>Options: <code>--port</code>, <code>--out</code> (where match folders go, default <code>matches</code>), <code>--data</code>, <code>--max-running</code> (matches at once, default 1, because the local model server handles one request at a time), <code>--no-ping</code>.</li>
+        <li>It saves its address and an access token to <code>server.json</code> in <code>%USERPROFILE%\.tip</code>. Other <code>tip</code> commands read it automatically. The token is never printed.</li>
+        <li>If the port is in use, for example because a server is already running, it stops with an error and leaves the running server alone.</li>
+        <li>Ctrl+C stops any open matches and removes <code>server.json</code>.</li>
+        <li>Matches live in memory. After a restart, past matches show as read-only archives.</li>
+      </ul>
+      <div class="warn"><b>Keep the token private</b><span>Anyone with it controls the server and can see every player's secrets. The server only answers requests addressed to <code>127.0.0.1</code> or <code>localhost</code>, so another machine cannot connect, even with <code>--host 0.0.0.0</code>; starting with such a <code>--host</code> prints a warning that says so.</span></div>
+    </section>
+
+    <!-- 6 -->
+    <section id="control">
+      <h2><span class="num">13</span>Run and control a match</h2>
+      <h3>Without the server</h3>
+      <div class="term"><div class="term-bar"><span>PowerShell</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="p">&gt; </span>uv run tip match run data/matches/defaults/local-classic.yaml --watch</pre></div>
+      <p>Before anything is written it checks that every model server answers and every command exists. A problem stops the run with <code>error: endpoint &lt;name&gt;: &lt;reason&gt;</code> and no match folder. Seats of type <code>cli</code> or <code>human</code> need the server and are refused here.</p>
+
+      <h3>With the server</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>tip match create &lt;name or file&gt;</code></td><td>Sets up a match and prints its id. Takes <code>--set</code>.</td></tr>
+          <tr><td><code>tip match start &lt;id&gt;</code></td><td>Starts it.</td></tr>
+          <tr><td><code>tip match step &lt;id&gt; [--n 5]</code></td><td>Advances one checkpoint (or N). Switches an autopilot match to step mode first.</td></tr>
+          <tr><td><code>tip match pause | resume &lt;id&gt;</code></td><td>Holds or releases the match.</td></tr>
+          <tr><td><code>tip match mode &lt;id&gt; autopilot|step</code></td><td>Switches between running freely and stepping.</td></tr>
+          <tr><td><code>tip match status &lt;id&gt;</code></td><td>State, tick, phase, and each outside seat (joined, waiting).</td></tr>
+          <tr><td><code>tip match list</code></td><td>Every match the server knows, newest first.</td></tr>
+          <tr><td><code>tip match stop &lt;id&gt;</code></td><td>Ends it now and closes its files.</td></tr>
+        </tbody>
+      </table></div>
+      <p>A step is one checkpoint: a whole free-roam tick (with every decision in it), one meeting turn, one naming decision, one introduction, or one final-words message. <code>--n 5</code> can therefore mean many decisions.</p>
+    </section>
+
+    <!-- 7 -->
+    <section id="seat">
+      <h2><span class="num">14</span>Play a seat from the command line</h2>
+      <p>Use a match with a seat set to <code>adapter: cli</code>, such as <code>claude-seat-classic</code>. The loop is the same whether you play or an agent does: wait, think, act.</p>
+      <div class="term"><div class="term-bar"><span>The loop</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="p">&gt; </span>uv run tip seat join &lt;match id&gt; Orange        <span class="c"># owner: prints the seat token</span>
+<span class="p">&gt; </span>tip seat wait --server &lt;url&gt; --token &lt;T&gt;      <span class="c"># prints the prompt when it's your turn</span>
+<span class="p">&gt; </span>tip seat act  --server &lt;url&gt; --token &lt;T&gt; --file answer.json</pre></div>
+
+      <h3>What an answer looks like</h3>
+      <div class="grid2">
+        <div class="card"><span class="tag">kind: name</span><code>{"name": "Juniper"}</code></div>
+        <div class="card"><span class="tag">kind: free_roam</span><code>{"action": {"type": "move", "args": {"to": "Research Lab"}}}</code><p>Pick the type and arguments from "Allowed actions" in the prompt.</p></div>
+        <div class="card"><span class="tag">kind: speak / reply</span><code>{"speech": "Where were you at tick 9?", "address": "Brio"}</code></div>
+        <div class="card"><span class="tag">kind: vote</span><code>{"vote": "Orrin"}</code><p>Or <code>{"vote": "skip"}</code>. Name, color, or <code>Name (Color)</code> all work.</p></div>
+      </div>
+      <p>Add <code>"reasoning"</code> (private) and <code>"beliefs"</code> (your suspicion of others) to any answer if you like. The prompt's response schema lists every field.</p>
+
+      <h3>What the replies mean</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Reply</th><th>Exit code</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>accepted</code></td><td>0</td><td>Done. Run <code>wait</code> again.</td></tr>
+          <tr><td><code>rejected: …</code></td><td>2</td><td>The answer was not valid; the retry prompt follows. You get one retry.</td></tr>
+          <tr><td><code>fallback: …</code></td><td>2</td><td>Second bad answer; the game used a safe default (wait, skip, or say nothing).</td></tr>
+          <tr><td>match over</td><td>3</td><td>From <code>wait</code>: the match ended or was stopped. Stop the loop.</td></tr>
+          <tr><td><code>error: …</code></td><td>1</td><td>Run <code>wait</code> once; if that fails too, the server may be gone.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Handing the seat to Claude Code</h3>
+      <ol>
+        <li>Make a new, empty folder outside the project and start Claude Code there.</li>
+        <li>Give it the full path to the command: <code>C:\Git\TheImposterProtocol\.venv\Scripts\tip.exe</code>.</li>
+        <li>Paste the instruction block from <code>docs/playing-as-a-cli-agent.md</code>, with the server address and seat token filled in.</li>
+      </ol>
+      <div class="warn"><b>Honor system</b><span>A long-running agent can read files on your computer. The instructions tell it not to read the game's folders, but nothing technically stops it. Matches with an outside seat are recorded as <code>fairness: external_context</code>. This live Claude Code setup has not been tried yet.</span></div>
+    </section>
+
+    <!-- 8 -->
+    <section id="review">
+      <h2><span class="num">15</span>Match files and logs</h2>
+      <p>Every match gets a folder such as <code>matches\20261129-101500-1\</code>. The easiest way to look back is the app's <a href="#app-review">replay</a>. For the raw records, use these:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>File</th><th>What's in it</th></tr></thead>
+        <tbody>
+          <tr><td><code>events.jsonl</code></td><td>Every game event in order. This is the match record.</td></tr>
+          <tr><td><code>config.yaml</code></td><td>The final settings, including the seed actually used.</td></tr>
+          <tr><td><code>prompts.jsonl</code></td><td>Every prompt sent to an AI or outside seat.</td></tr>
+          <tr><td><code>model_io.jsonl</code></td><td>Every model call: reply, timing, tokens, errors.</td></tr>
+          <tr><td><code>prompt_texts.json</code>, <code>personalities.json</code></td><td>The exact wording and seat settings the match ran with.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="term"><div class="term-bar"><span>Ways to look</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="p">&gt; </span>uv run tip match replay matches\&lt;folder&gt;                 <span class="c"># end state, roles, winner</span>
+<span class="p">&gt; </span>uv run tip match log &lt;id&gt; --type decision               <span class="c"># server: one line per event</span>
+<span class="p">&gt; </span>uv run tip match log &lt;id&gt; --agent Orange --since 100     <span class="c"># what Orange could see, from event 100</span></pre></div>
+      <p>The summary line at the end of <code>tip match run</code> is the quick health check: many <code>fallbacks</code> or <code>retries</code> mean the model's answers were often unusable. If a local model's replies get cut off, check <code>reasoning_chars</code> in <code>model_io.jsonl</code> and raise <code>max_tokens</code> on the endpoint.</p>
+      <div class="note"><b>Owner's view</b><span><code>tip match log</code> and <code>replay</code> show everything, including secret roles. Do not give them to a seat.</span></div>
+    </section>
+
+    <!-- 9 -->
+    <section id="prompts">
+      <h2><span class="num">16</span>Edit prompts and personalities</h2>
+      <p>The easiest way is the app's <a href="#app-library">Library</a>. Underneath, every piece of prompt wording, every personality, and every setup, preset, map, model server and help text is a file with a shipped default in <code>data/&lt;kind&gt;/defaults/</code> and an optional custom copy in <code>data/&lt;kind&gt;/custom/</code>. The custom copy wins; deleting it resets to the default.</p>
+      <div class="grid2">
+        <div class="card"><h4>With files</h4><p>Copy a file from <code>data/prompts/defaults/</code> or <code>data/personalities/defaults/</code> into the matching <code>custom/</code> folder and edit the copy. A new <code>.yaml</code> in <code>data/personalities/custom/</code> adds a personality.</p></div>
+        <div class="card"><h4>Over the server</h4><p>List, read, save and reset through <code>/api/prompts</code> and <code>/api/personalities</code> with the server token, and likewise <code>/api/setups</code>, <code>/api/presets</code>, <code>/api/maps</code> and <code>/api/endpoints</code>. The Library screens use the same routes.</p></div>
+      </div>
+      <p>The examples use Git Bash, with the token from <code>server.json</code> in <code>TIP_TOKEN</code>. In PowerShell, write <code>$env:TIP_TOKEN</code> and use <code>curl.exe</code>.</p>
+      <div class="term"><div class="term-bar"><span>Git Bash</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="c"># read: current text, the default, and whether it is customized</span>
+curl -H "Authorization: Bearer $TIP_TOKEN" http://127.0.0.1:8765/api/prompts/response_name.md
+<span class="c"># reset to the shipped default</span>
+curl -X DELETE -H "Authorization: Bearer $TIP_TOKEN" http://127.0.0.1:8765/api/prompts/response_name.md</pre></div>
+      <p>Edits apply to matches created after the edit. Each match keeps a copy of the wording it ran with. The naming instructions are in <code>response_name.md</code>.</p>
+    </section>
+
+    <!-- 10 -->
+    <section id="trouble">
+      <h2><span class="num">17</span>Troubleshooting</h2>
+      <h3>In the app</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>You see</th><th>Do this</th></tr></thead>
+        <tbody>
+          <tr><td><code>This sign-in link has expired. Start the game again from the launcher.</code></td><td>Sign-in links work once, for 2 minutes. Double-click <code>Start Impostor Protocol.bat</code> again; it reuses the running game and opens a fresh link.</td></tr>
+          <tr><td><code>Session ended — start again from the launcher</code></td><td>The game was closed or restarted while the tab was open. Double-click the launcher.</td></tr>
+          <tr><td><code>Impostor Protocol stopped because of a problem.</code></td><td>The launcher window shows the reason above that line. For example, <code>error: cannot listen on 127.0.0.1 port 8765</code> means another program already uses that port; close it and try again.</td></tr>
+          <tr><td><code>The game is waiting for you.</code></td><td>It is your turn in a match where you play a seat. Press <b>Go to your seat</b>.</td></tr>
+          <tr><td>The live match (or your seat's screen) does not move</td><td>It is in step mode (press <b>Step</b> or turn on <b>Autopilot</b>), paused (press <b>Resume</b>), not started yet (press <b>Start</b>), or waiting for your seat. The controls are on the live screen and on your seat's screen.</td></tr>
+          <tr><td><code>Another game is already running. Stop it or wait for it to finish first.</code></td><td>Only one match runs at a time. Open the running one from <b>Matches</b> and press <b>Stop</b>, or let it finish, then press <b>Start</b> on the new one.</td></tr>
+          <tr><td>A match shows "could not be read"</td><td>Its folder is broken, for example after a crash. Delete it, or look at its files in the matches folder.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>On the command line</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>You see</th><th>Do this</th></tr></thead>
+        <tbody>
+          <tr><td><code>error: endpoint local: …</code></td><td>The model server is unreachable. Check the server address in Library → Model servers and that the server is up. No match was created.</td></tr>
+          <tr><td><code>cannot reach the match server …</code></td><td>Start it: <code>uv run tip server start</code>.</td></tr>
+          <tr><td><code>no token for &lt;url&gt;</code></td><td>You pointed at a different server. Pass <code>--token</code> or set <code>TIP_TOKEN</code>.</td></tr>
+          <tr><td>Port already in use</td><td>A server is already running. Use it, or stop it first.</td></tr>
+          <tr><td><code>needs the match server: tip server start</code></td><td>The match has a <code>cli</code> or <code>human</code> seat. Run it through the server instead of <code>tip match run</code>.</td></tr>
+          <tr><td>The match does not move</td><td>It is in step mode, or waiting for an outside seat. Check <code>tip match status</code> for <code>waiting=True</code>.</td></tr>
+          <tr><td><code>save answer.json as UTF-8</code></td><td>The answer file is in an unusual encoding. PowerShell's <code>&gt;</code> output is fine; re-save other files as UTF-8.</td></tr>
+          <tr><td>Can't delete a match folder</td><td>A created but unstarted match keeps its log open. Run <code>tip match stop &lt;id&gt;</code> first.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 11 -->
+    <section id="reference">
+      <h2><span class="num">18</span>Command reference</h2>
+      <div class="term"><div class="term-bar"><span>tip</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="c"># the app (what the launcher runs)</span>
+tip app [--port 8765] [--data data] [--out matches] [--no-browser]
+
+<span class="c"># offline</span>
+tip match run &lt;file&gt; [--watch] [--seed N] [--set k=v] [--out DIR] [--no-ping]
+tip match replay &lt;match folder&gt;
+
+<span class="c"># server</span>
+tip server start [--port 8765] [--out matches] [--max-running 1] [--no-ping]
+
+<span class="c"># match control (server)</span>
+tip match create &lt;name|file&gt; [--set k=v]
+tip match start|pause|resume|stop|status &lt;id&gt;
+tip match step &lt;id&gt; [--n N]
+tip match mode &lt;id&gt; autopilot|step
+tip match list
+tip match log &lt;id&gt; [--agent X] [--type T] [--since N]
+
+<span class="c"># seats (server)</span>
+tip seat join &lt;id&gt; &lt;color&gt;
+tip seat wait --token T [--server URL] [--json]
+tip seat act  --token T [--server URL] (--file answer.json | --json '{...}') [--request-id N]</pre></div>
+      <p>More detail: <code>docs/running-ai-matches.md</code> and <code>docs/playing-as-a-cli-agent.md</code>.</p>
+    </section>
+  </main>
+</div>
+
+<footer><div class="wrap">The Impostor Protocol · operator's guide for the build as of 2026-11-29 (engine, AI seats, match server, browser app). Metrics and batch runs come in a later plan.</div></footer>
+
+<script>
+document.querySelectorAll(".copy").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.closest(".term").querySelector("pre");
+    var text = Array.from(pre.childNodes).map(function (n) {
+      return n.nodeType === 1 && (n.classList.contains("p") || n.classList.contains("c")) ? "" : n.textContent;
+    }).join("").replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
+    function done(label) { btn.textContent = label; setTimeout(function () { btn.textContent = "Copy"; }, 1400); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done("Selected");
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done("Copied"); }, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+  });
+});
+</script>

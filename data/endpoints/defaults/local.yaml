@@ -1,0 +1,7 @@
+# A model server on this computer (for example llama.cpp or Ollama with an OpenAI-compatible API).
+# Change the address and model for your own server in the app: Library -> Model servers -> local.
+# Your changes are saved in data/endpoints/custom/, which is not committed to git.
+adapter: openai_compat
+base_url: http://localhost:8080/v1
+model: local-model
+concurrency: 1
