@@ -17,6 +17,7 @@ from tip.core.stores import resolve_map_path
 from tip.runner.controller import RunController
 from tip.runner.match import MatchRunner, build_seats
 from tip.runner.preflight import check_commands, ping_endpoints, validate_config
+from tip.runner.rotation import impostor_weights
 from tip.world.map import load_map
 
 
@@ -59,6 +60,8 @@ async def prepare_match(cfg: MatchConfig, *, data_dir: Path, out: Path, ping: bo
         raise SetupError(errors, warnings)
     if any(getattr(SEATS.get(s.adapter), "external_context", False) for s in cfg.seats):
         cfg = cfg.model_copy(update={"fairness": "external_context"})  # before config.yaml
+    if cfg.rules.fair_rotation and not cfg.role_weights:  # before config.yaml, so it is kept
+        cfg = cfg.model_copy(update={"role_weights": impostor_weights(cfg, out)})
     try:
         log = MatchLog.create(out, cfg)
     except OSError as e:

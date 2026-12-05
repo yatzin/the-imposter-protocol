@@ -11,7 +11,7 @@ export function roughTime(events) {
   }
   return (tick, phase) => {
     const before = meetings.filter((m) => m[0] <= tick);
-    if (!before.length) return tick <= 3 ? "at the very start" : tick <= 10 ? "early in the game" : "well into the game";
+    if (!before.length) return tick <= 3 ? "at the very start" : tick <= 10 ? "early in the game" : "well into the game, before any meeting";
     const n = before.length;
     const which = n <= ORDINALS.length ? ORDINALS[n - 1] : String(n);
     const [, end] = before[before.length - 1];

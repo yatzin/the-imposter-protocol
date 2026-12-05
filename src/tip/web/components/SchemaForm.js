@@ -306,6 +306,29 @@ function SimpleList({ id, root, node, shown, onChange, label, ctx }) {
     : itemNode["x-from"] ? fromOptions(ctx, itemNode["x-from"]).map((v) => ({ value: v, label: v })) : null;
   const firstChoice = choices && choices.length
     ? (itemNode.enum ? itemNode.enum[0] : choices[0].value) : null;
+  // A list of known values (such as the powers in play): every value shown as a checkbox, so a
+  // value added since the file was saved is still offered. Values the list holds that are no
+  // longer known are kept and shown as "(not found)".
+  if (itemNode.enum) {
+    const has = new Set(items.map(String));
+    const unknown = items.filter((v) => !itemNode.enum.some((o) => String(o) === String(v)));
+    const toggle = (o, on) => onChange(on
+      ? [...items, o]
+      : items.filter((v) => String(v) !== String(o)));
+    return html`<div id=${id} class="pick-list" role="group" aria-label=${label}>
+      ${itemNode.enum.map((o) => html`<label class="check" key=${String(o)}>
+        <input type="checkbox" checked=${has.has(String(o))}
+          onChange=${(e) => toggle(o, e.currentTarget.checked)} />
+        ${optLabel(itemNode, o)}</label>`)}
+      ${unknown.map((v) => html`<label class="check" key=${`x-${v}`}>
+        <input type="checkbox" checked onChange=${() => toggle(v, false)} />
+        ${String(v)} (not found)</label>`)}
+      <div class="row">
+        <button type="button" class="btn btn-small" onClick=${() => onChange([...itemNode.enum, ...unknown])}>All</button>
+        <button type="button" class="btn btn-small" onClick=${() => onChange([])}>None</button>
+      </div>
+    </div>`;
+  }
   return html`<div id=${id}>
     ${items.length === 0 && html`<p class="note">The list is empty.</p>`}
     ${items.map((item, i) => html`<div class="row" key=${i}>

@@ -22,7 +22,7 @@ dossier_how: "You have a dossier. Using it does not cost your action. Pick any p
 omniscient_window_found: "While finishing your work you found a link into the ship's tracking system."
 omniscient_window_how: "You have an omniscient window. Using it does not cost your action. At the end of the tick you see which room every player is in. The price: everyone is told which room you are in, by your real name, even if you are cloaked or the lights are out. You can use it once."
 proof_of_presence_found: "While finishing your work you found a secure logger that the ship trusts."
-proof_of_presence_how: "You have a proof of presence. Using it does not cost your action. At the end of the tick the game makes a record of the tick, your room and who is with you. Only you get it. Later you can show it once to everyone in your room, and it is marked as verified by the game, so it cannot be faked. You can use it once."
+proof_of_presence_how: "You have a proof of presence. The ship logs where everyone is at the end of every tick. In a meeting, when you speak, you can pick any earlier tick, and the game shows everyone in the meeting where you were at the end of that tick and who was in the room with you. It is verified by the game, so it cannot be faked, and it names everyone who was there, even players who were hiding. Choose the tick well: it proves your alibi, but it also shows who you were with. You can use it once."
 nanobots_inside: "Nanobots are inside you, put there by ${holder}. They are dangerous from tick ${start} through tick ${until}: in that time ${holder} can set them off and you will collapse and die."
 echo_recorder_found: "While finishing your work you found a tiny recorder with a long memory."
 echo_recorder_how: "You have an echo recorder. Using it does not cost your action. It is planted in the room you are in. For a short time you hear everything said in that room, whispers included, from wherever you are, just as someone standing there would hear it. Nobody is told. You can use it once."
@@ -46,11 +46,11 @@ distraction_how: "You have a distraction. Using it does not cost your action. Pi
 teleporter_how: "You have a portable teleporter. Use it as your action to appear in any other room at once, even through locked doors. Everyone in the room you leave sees you vanish in a flash, and everyone in the room you arrive in sees you appear in a flash. Anyone following you loses you. You cannot use it while hiding. It only has a few charges, and when the last one is used it is spent."
 # Extra answer fields, shown in the answer format only to a holder: `<power>_vote_field` (the vote
 # answer, for a power used with your vote) and `show_proof_field` (a speech answer, only while you
-# hold a verified record you have not shown).
+# hold proof_of_presence; placeholders ${first} and ${last}: the earliest and latest tick it can prove).
 double_vote_vote_field: '- "vote_power": optional. "double_vote" makes your vote count twice, once only. Leave it out to keep the power.'
 emergency_veto_vote_field: '- "vote_power": optional. "emergency_veto" cancels the ejection if this vote would eject someone, once only. Leave it out to keep the power.'
 # `<power>_meeting_field`: any meeting answer (speech, hand, reply, vote), for a power that works
 # on any meeting turn.
 skip_meeting_meeting_field: '- "skip_meeting": optional. true sits this meeting out: you cannot speak, vote or be voted out for the rest of it. Once only. Leave it out to keep the power.'
 anonymous_announcement_meeting_field: '- "announce": optional. A message to everyone, signed by nobody (nobody learns it was you). Uses one of your announcements. Leave it out to keep them.'
-show_proof_field: '- "show_proof": optional. true shows your verified presence record to everyone in the meeting, once. It cannot be faked.'
+show_proof_field: '- "show_proof": optional. A tick number from ${first} to ${last} (a free-roam tick): the game shows everyone in the meeting where you were at the end of that tick and who was with you, verified so it cannot be faked. Once only. Leave it out to keep the power.'

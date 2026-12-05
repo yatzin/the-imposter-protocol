@@ -59,6 +59,7 @@ INTRODUCTION_FIELDS = frozenset({"player", "text"})
 STATUS_FIELDS = frozenset({"player", "status", "stall_ticks"})
 ROUND_FIELDS = frozenset({"round", "rounds"})
 FINAL_FIELDS = frozenset({"reason", "player", "role", "secret"})
+NAMES_FIELDS = frozenset({"names"})  # formats.yaml recent_names
 
 
 def prompt_store(data_dir: Path) -> TextStore:
@@ -92,6 +93,7 @@ class PromptInputs(BaseModel):
     players: list[str] = []  # every agent id (public roster); empty: no roster, ids shown as is
     reserved_names: list[str] = []  # words a public name may not contain (the `name` kind)
     names: dict[str, str] = {}  # agent id -> public name chosen so far
+    recent_names: list[str] = []  # names chosen in recent earlier matches (the `name` kind)
     error: str | None = None
     no_answer: bool = False  # the failed attempt got no answer: retry text names no error
     session: bool = False  # also render the ongoing-conversation texts (RenderedPrompt.session)
@@ -288,7 +290,7 @@ class DefaultTemplate:
 
     FILES = ("character_backstory.md", "character_words.md", "character_secret.md", "character_rules.md", "system.md", "user.md", "session_start.md", "session_turn.md", "retry.md", "retry_no_answer.md", "vote_threshold.md")
     # None = PLACEHOLDERS
-    YAML_FILES = {"reasons.yaml": None, "powers.yaml": frozenset({"holder", "start", "until"}), "character_words.yaml": frozenset(), "formats.yaml": TASK_FIELDS | PLAYER_FIELDS | INTRODUCTION_FIELDS | STATUS_FIELDS | ROUND_FIELDS | FINAL_FIELDS}
+    YAML_FILES = {"reasons.yaml": None, "powers.yaml": frozenset({"holder", "start", "until", "first", "last"}), "character_words.yaml": frozenset(), "formats.yaml": TASK_FIELDS | PLAYER_FIELDS | INTRODUCTION_FIELDS | STATUS_FIELDS | ROUND_FIELDS | FINAL_FIELDS | NAMES_FIELDS}
     PLACEHOLDERS = frozenset({
         "agent_id", "kind", "rules", "map", "briefing", "traits", "threshold", "vote_rule",
         "speech_cap", "response_format", "memory", "tick", "phase", "room", "here",
@@ -296,7 +298,7 @@ class DefaultTemplate:
         "chatter_left", "chatter_next", "chatter_full",
         "meeting_caller", "meeting_reason", "meeting_body", "meeting_round", "meeting_rotation",
         "meeting_hands", "meeting_alive", "reason", "actions", "error", "retry", "message_max",
-        "roster", "self_name", "taken_names", "reserved_names", "new_events",
+        "roster", "self_name", "taken_names", "reserved_names", "recent_names", "new_events",
         "backstory_instructions", "words_instructions", "character_words", "secret_instructions", "character", "secret", "character_rules",
         "introductions", "powers", "vote_power_field", "show_proof_field", "meeting_power_field",
         "match_result", "final_roles", "final_impostors", "final_link", "final_stance",
@@ -385,6 +387,8 @@ class DefaultTemplate:
             "taken_names": _join(n for a, n in inp.names.items() if a != obs.agent_id)
             if inp.kind == "name" else None,  # per player: user text only
             "reserved_names": _join(inp.reserved_names),
+            "recent_names": (fill(formats.get("recent_names", ""), {"names": _join(inp.recent_names)})
+                             if inp.kind == "name" and inp.recent_names else ""),
             "new_events": inp.new_events or None,
         }
         v["reason"] = fill(self._yaml("reasons.yaml").get(inp.reason, ""), v) or _words(inp.reason)
@@ -420,8 +424,9 @@ class DefaultTemplate:
         # field that shows an unshown presence record (`show_proof_field`)
         v["vote_power_field"] = "\n".join(
             text for p in me.powers if (text := power_texts.get(f"{p}_vote_field", "").strip()))
-        v["show_proof_field"] = (power_texts.get("show_proof_field", "").strip()
-                                 if me.proof_ready else "")
+        v["show_proof_field"] = (fill(power_texts.get("show_proof_field", "").strip(), {
+            "first": str(me.proof_ticks[0][0]), "last": str(me.proof_ticks[-1][0])})
+            if me.proof_ready else "")
         # one optional answer field per held power that works on any meeting turn
         # (`<power>_meeting_field`: skip_meeting, anonymous_announcement)
         v["meeting_power_field"] = "\n".join(

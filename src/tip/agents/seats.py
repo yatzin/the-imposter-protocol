@@ -176,7 +176,7 @@ class RandomSeat:
             return out
         out: dict = {}
         if req.observation.self_view.proof_ready and self.rng.random() < 0.5:
-            out["show_proof"] = True
+            out["show_proof"] = self.rng.choice(req.observation.self_view.proof_ticks)[0]
         if self.rng.random() < 0.7:
             out["speech"] = self._sentence()
             if others and self.rng.random() < 0.3:

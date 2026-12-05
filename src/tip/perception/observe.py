@@ -16,9 +16,12 @@ from tip.rules.base import perceived_name
 from tip.rules.context import Intent
 
 
-def _proof_ready(state, me) -> bool:
-    record = state.effects.get("proof", {}).get(me.id)
-    return record is not None and not record.get("shown", False)
+def _proof_ticks(state, me) -> list[list]:
+    """[tick, room] pairs a holder of proof_of_presence can prove (their own room only)."""
+    if "proof_of_presence" not in me.powers:
+        return []
+    from tip.rules.powers import presence_ticks
+    return [[t, room] for t, room in presence_ticks(state, me.id)]
 
 
 class SelfView(BaseModel):
@@ -39,9 +42,14 @@ class SelfView(BaseModel):
     chatter_pool: int | None = Field(default=None, exclude=True)
     here: list[str] = []  # visible agents in the room (perceived names)
     powers: list[str] = []  # secret powers held and not used yet
-    # a verified presence record not shown yet (decides the speech prompt's `show_proof` field and
-    # the browser's "show my record" box; not dumped, so logged observations keep their bytes)
-    proof_ready: bool = Field(default=False, exclude=True)
+    # proof of presence held: [tick, own room] for each tick the game can prove (decides the speech
+    # prompt's `show_proof` field and the browser's tick picker; not dumped, so logged
+    # observations keep their bytes)
+    proof_ticks: list[list] = Field(default=[], exclude=True)
+
+    @property
+    def proof_ready(self) -> bool:
+        return bool(self.proof_ticks)
     # nanobots in you that can still be set off: {holder (as you saw them), start, until}
     nanobots_in_you: list[dict] = []
     # players this agent knows are out of the game: agent id -> "dead" | "ejected"
@@ -228,7 +236,7 @@ def build_observation(state: GameState, events: Sequence[Event], agent_id: str,
         chatter_pool=chatter_pool,
         here=here,
         powers=list(me.powers),
-        proof_ready=_proof_ready(state, me),
+        proof_ticks=_proof_ticks(state, me),
         nanobots_in_you=_nanobots_in(state, me),
         known_out=known_out(state, events if history is None else history, agent_id),
     )

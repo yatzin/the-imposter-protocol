@@ -26,10 +26,11 @@ const RULE_GROUPS = [
   ["Sabotage and kills", ["kill_cooldown", "body_drag", "sabotage_cooldown", "reactor_countdown",
                           "oxygen_countdown", "doors_lock_ticks"]],
   ["Voting", ["reveal_role_on_eject"]],
+  ["Roles", ["fair_rotation"]],
   ["Secret powers", ["powers", "power_chance", "powers_per_game", "powers_per_player", "power_deck",
                      "bug_ticks", "camera_hack_ticks", "cloak_ticks", "nanobot_delay",
                      "nanobot_window", "echo_ticks", "play_dead_ticks", "dead_switch_sabotage", "last_words_cooldown", "meeting_device_cooldown",
-                     "teleporter_uses"]],
+                     "teleporter_uses", "announce_uses", "distraction_uses"]],
   ["Naming", ["self_naming", "character_words", "curveball_chance", "reserved_names", "hide_human"]],
 ];
 const BLANK = {
@@ -305,6 +306,7 @@ export function NewGame({ onScreen }) {
     ${step === 0 && html`<${StartStep} lib=${lib} chosen=${chosen} onChoose=${choose} />`}
     ${step === 1 && html`<${SeatGrid} seats=${doc.seats || []} servers=${serverChoices(lib, doc)}
       personalities=${lib.personalities} seatSchema=${lib.seatSchema}
+      roles=${doc.roles || { crew: 6, impostor: 2 }}
       onChange=${(seats) => changeDoc({ ...doc, seats })} />`}
     ${step === 2 && html`<${RulesStep} lib=${lib} doc=${doc} setDoc=${changeDoc} help=${help} />`}
     ${step === 3 && html`<${OptionsStep} lib=${lib} doc=${doc} setDoc=${changeDoc} />`}

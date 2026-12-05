@@ -64,3 +64,7 @@ final_stance_crew_lost: "You were crew, and the impostors won. Speak as yourself
 final_stance_wildcard: "You were the wildcard, playing for your own goal. The mask comes off now: say what you were really after, whether you got it, and what you think of the others, by name."
 # final_secret: added for a player who has a secret (impostor team). Placeholder: ${secret}.
 final_secret: "Your secret reason, which you may now reveal: ${secret}"
+# recent_names: one line of the naming rules (response_name.md ${recent_names}), shown only when
+#   earlier matches in the same matches folder had chosen names. Placeholder: ${names} (those
+#   names, newest match first). Empty: the line is left out.
+recent_names: "- Do not reuse a name from recent games. Use a first name and a family name that appear in none of these: ${names}"

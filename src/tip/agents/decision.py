@@ -77,8 +77,9 @@ class DecisionResponse(BaseModel):
     raise_hand: dict | None = None
     vote: str | None = None
     vote_power: Literal["double_vote", "emergency_veto"] | None = None  # `vote` kind: a power held
-    show_proof: bool = False  # discussion kinds: show my verified presence record to everyone
+    show_proof: int | None = None  # discussion kinds: a tick to prove where I was (proof_of_presence)
     skip_meeting: bool = False  # meeting kinds: sit this meeting out (power skip_meeting)
+    want_replies: bool = False  # `final_words` from a person: ask every AI player to reply, then ask again
     announce: str | None = None  # meeting kinds: an anonymous announcement (power anonymous_announcement)
     beliefs: dict[str, Belief] = {}
     name: str | None = None  # the `name` kind: the agent's chosen public name
@@ -277,9 +278,18 @@ def _lenient(data: dict, state: GameState, warnings: list[str]) -> dict:
                                                                         "emergency_veto"):
         warnings.append("vote_power: not a vote power, ignored")
         data["vote_power"] = None
-    if "show_proof" in data and not isinstance(data["show_proof"], bool):
-        warnings.append("show_proof: not true or false, ignored")
-        data["show_proof"] = False
+    if "show_proof" in data:
+        tick = data["show_proof"]
+        if isinstance(tick, str) and tick.strip().isdigit():
+            tick = int(tick.strip())
+        if tick is not None and (isinstance(tick, bool) or not isinstance(tick, int)):
+            if tick is not False:
+                warnings.append("show_proof: not a tick number, ignored")
+            tick = None
+        data["show_proof"] = tick
+    if "want_replies" in data and not isinstance(data["want_replies"], bool):
+        warnings.append("want_replies: not true or false, ignored")
+        data["want_replies"] = False
     if "skip_meeting" in data and not isinstance(data["skip_meeting"], bool):
         warnings.append("skip_meeting: not true or false, ignored")
         data["skip_meeting"] = False
@@ -378,14 +388,21 @@ def _parse_and_validate(raw: str, req: DecisionRequest, engine: Engine,
             req.kind != "vote" or me is None or resp.vote_power not in me.powers):
         warnings.append(f"vote_power: {resp.vote_power!r} cannot be used now, ignored")
         resp.vote_power = None
-    if resp.show_proof and req.kind not in ("speak", "hand", "reply"):
+    if resp.show_proof is not None and req.kind not in ("speak", "hand", "reply"):
         warnings.append(f"show_proof: not used in {req.kind}, ignored")
-        resp.show_proof = False
+        resp.show_proof = None
+    if resp.show_proof is not None and resp.show_proof not in {
+            t for t, _ in req.observation.self_view.proof_ticks}:
+        warnings.append(f"show_proof: no record for tick {resp.show_proof}, ignored")
+        resp.show_proof = None
     meeting_kinds = ("speak", "hand", "reply", "vote")
     if resp.skip_meeting and (req.kind not in meeting_kinds or me is None
                               or "skip_meeting" not in me.powers):
         warnings.append("skip_meeting: cannot be used now, ignored")
         resp.skip_meeting = False
+    if resp.want_replies and req.kind != "final_words":
+        warnings.append(f"want_replies: not used in {req.kind}, ignored")
+        resp.want_replies = False
     if resp.announce is not None and (req.kind not in meeting_kinds or me is None
                                       or "anonymous_announcement" not in me.powers):
         warnings.append("announce: cannot be used now, ignored")
@@ -440,10 +457,10 @@ def decision_event(req: DecisionRequest, raw: str, parsed: DecisionResponse | No
     obs = req.observation
     dump = parsed.model_dump(mode="json") if parsed is not None else None
     if dump is not None:  # character and say fields appear only when given, so older logs keep their bytes
-        for key in ("backstory", "secret", "say", "vote_power", "announce"):
+        for key in ("backstory", "secret", "say", "vote_power", "announce", "show_proof"):
             if dump[key] is None:
                 del dump[key]
-        for key in ("show_proof", "skip_meeting"):
+        for key in ("skip_meeting", "want_replies"):
             if dump[key] is False:
                 del dump[key]
     payload = {

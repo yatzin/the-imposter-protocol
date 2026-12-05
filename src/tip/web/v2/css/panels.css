@@ -272,3 +272,14 @@
   .ui-modern .ip-dir-map { min-height: 320px; }
   .ui-modern .ip-dir-detail { max-height: none; }
 }
+
+/* trail: rough time first, exact ticks small; "Copy for meeting" */
+.ui-modern .ip-trail-when { display: inline-flex; flex-direction: column; align-items: flex-end; font-family: inherit; text-align: right; white-space: normal; }
+.ui-modern .ip-trail-ticks { font-family: var(--ip-font-mono); font-size: 10px; opacity: .7; }
+.ui-modern .ip-trail-note--work { color: var(--ip-green, #4ade80); }
+.ui-modern .ip-trail-note--seen_fake { color: var(--ip-amber); }
+.ui-modern .ip-trail-note--seen_visual { color: var(--ip-cyan); }
+.ui-modern .ip-trail-copy { margin-top: 6px; font-size: var(--ip-fs-xs); }
+.ui-modern .ip-trail-copybox { display: grid; gap: 6px; margin-top: 6px; padding: 8px; border: 1px solid var(--ip-line-strong); border-radius: var(--ip-r1); }
+.ui-modern .ip-trail-picks { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.ui-modern .ip-trail-preview { margin: 0; padding: 6px 8px; background: rgba(3, 7, 14, .5); border-radius: var(--ip-r1); color: var(--ip-text); user-select: text; max-height: 140px; overflow-y: auto; }

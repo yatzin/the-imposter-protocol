@@ -9,10 +9,10 @@ wizard_start:
   intro: Choose how long the game should be and which ship to play on. You can change everything later in this wizard.
 wizard_players:
   title: Players
-  intro: Decide who sits in each seat. A seat can be you, an AI player, or a bot, and you can hand a seat to an AI or bot at any time.
+  intro: Decide who sits in each seat. A seat can be you, an AI player, or a bot, and you can hand a seat to an AI or bot at any time. Each seat's role is dealt at random unless you set one under Role; the other players are not told.
 wizard_rules:
   title: Rules
-  intro: Adjust the game rules, such as how many tasks each crewmate has or how long meetings last. The defaults work well for most matches. Under Pace and other you can also turn on or tune secret powers, which players may find by finishing real task work (they are not told about them in advance), how long the timed ones last, how long a player must wait before replacing their recorded last words, how long the portable meeting device rests between uses, how many times the portable teleporter works, and how quick and how noticeable fake task work is.
+  intro: Adjust the game rules, such as how many tasks each crewmate has or how long meetings last. The defaults work well for most matches. Under Roles, Fair impostor turns gives players who have not been an impostor in recent games a better chance to be one. Under Secret powers you can turn on or tune the powers players may find by finishing real task work (they are not told about them in advance), such as how often they turn up, which ones are in play, how long the timed ones last, how long a player must wait before replacing their recorded last words, how long the portable meeting device rests between uses, and how many times the teleporter, anonymous announcements and distractions work. Under Pace and other you can set how quick and how noticeable fake task work is.
 wizard_options:
   title: Options
   intro: Choose how players remember the match, how the match runs, and the random seed that makes a match repeatable.
@@ -24,7 +24,7 @@ live:
   intro: Watch the match as it happens. You can pause, step forward one move at a time, or stop it.
 play:
   title: Your seat
-  intro: This is your seat. There is no time limit on your turns, so take as long as you like. Early turns ask you to invent a character (a name, a backstory and, if you are an impostor, a secret) and to introduce yourself to everyone. When the match is over you get one more turn to say your last words. The name form may show Ideas for your character, which you can use or ignore. The introduction box starts with your backstory; edit it or clear it. Your Notes to self stay in their box between turns and are recorded only when you change them. The chat box shows everything you heard in your room. Pick who to talk to, tick Private to whisper to one person, and press Say. You get a few free messages that come back over time, so you can talk without using your turn. If you find something unusual during a task, it shows under Your powers. A card marked free does not use your turn, so you are asked again to pick your action; some things are used together with your vote or your speech, and the vote and speech screens then show an extra box.
+  intro: This is your seat. There is no time limit on your turns, so take as long as you like. Early turns ask you to invent a character (a name, a backstory and, if you are an impostor, a secret) and to introduce yourself to everyone. When the match is over you get one more turn to say your last words; tick Ask everyone to reply and each AI player answers, then you can write again. The name form may show Ideas for your character, which you can use or ignore. The introduction box starts with your backstory; edit it or clear it. Your Notes to self stay in their box between turns and are recorded only when you change them. The chat box shows everything you heard in your room. Pick who to talk to, tick Private to whisper to one person, and press Say. You get a few free messages that come back over time, so you can talk without using your turn. If you find something unusual during a task, it shows under Your powers. A card marked free does not use your turn, so you are asked again to pick your action; some things are used together with your vote or your speech, and the vote and speech screens then show an extra box.
 matches:
   title: Match history
   intro: Every match you have played is listed here. Open one to replay it.
@@ -39,7 +39,7 @@ settings:
   intro: Save the keys your model servers need and check that each server can be reached.
 preset_rich:
   title: Rich
-  intro: Longer meetings with more chances to talk, and players who wake up for more kinds of events. Estimate - a match takes about 30–60 minutes.
+  intro: Players may talk to the same person more often, and wake up for every kind of event, so they react to more of what happens. Estimate - a match takes about 30–60 minutes.
 preset_lean:
   title: Lean
-  intro: Shorter meetings with fewer messages per player, and players who wake up for fewer kinds of events. Estimate - a match takes about 10–15 minutes.
+  intro: Players talk to the same person less often, and wake up only for the events that matter most, so there are fewer decisions to wait for. Estimate - a match takes about 10–15 minutes.

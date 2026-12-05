@@ -77,7 +77,7 @@ from tip.rules.engine import FREE_USES_MAX, Engine
 from tip.rules.powers import extra_action
 from tip.runner.controller import RunController
 from tip.runner.preflight import validate_config
-from tip.runner.words import draw_character_words
+from tip.runner.words import draw_character_words, recent_names
 from tip.world.map import ShipMap, load_map
 
 SEAT_ERROR = "seat error:"  # error prefix for a seat exception/timeout (not a parse error)
@@ -113,6 +113,9 @@ def _yaml_or_empty(name: str, text: str) -> dict:
     except ValueError:
         return {}
 
+
+# talk after the last words: at most this many reply rounds per match (a person keeps asking)
+AFTER_ROUNDS = 50
 
 class _BoundedSummarizer:
     """A summarizer whose calls are cut off after `timeout` seconds (None: no limit). A timeout
@@ -209,6 +212,8 @@ class MatchRunner:
             "formats.yaml", self._texts.get("formats.yaml", "")).get("player")
         self._renderer.rough_time = True  # memory says roughly when (event_text.yaml _line_memory)
         self._reserved = self.engine.reserved_words()
+        # names from the latest earlier matches in the same folder, so players pick fresh ones
+        self._recent_names = recent_names(self.log.path.parent, skip=self.log.path)
         self.summarizers = (dict(summarizers) if summarizers is not None
                             else self._build_summarizers(seat_ctx))
         self._write_json(PROMPT_TEXTS_FILE, self._texts)
@@ -387,13 +392,48 @@ class MatchRunner:
                     if sc.color in self._prompted
                     and getattr(self.seats[sc.color], "wants_prompt", False)]
         alive = self.state.agents
+        asking: list[str] = []  # people who asked everyone to reply
         for color in ([c for c in speakers if not alive[c].alive]
                       + [c for c in speakers if alive[c].alive]):
             events, parsed = await self._decide(color, "final_words", "final_words",
                                                 asyncio.Semaphore(1))
             self._log_applying(events)
             self._log_applying(self.engine.final_words(self.state, color, parsed.speech))
+            if self._is_person(color) and parsed.want_replies and (parsed.speech or "").strip():
+                asking.append(color)
             await self.controller.checkpoint("final_words")
+        await self._after_words(speakers, asking)
+
+    def _is_person(self, color: str) -> bool:
+        return self._seat_cfg[color].adapter == "human"
+
+    async def _after_words(self, speakers: list[str], asking: list[str]) -> None:
+        """Talk after the last words, for as long as a person wants it: while someone asked for
+        replies (`want_replies` with a message), every AI speaker replies once (reason
+        `final_reply`), then each person who asked is asked again (reason `final_more`) and may
+        ask again. Stops when nobody asks, or after AFTER_ROUNDS rounds."""
+        ais = [c for c in speakers if not self._is_person(c)]
+        rounds = 0
+        while asking and ais and rounds < AFTER_ROUNDS:
+            rounds += 1
+            for color in ais:
+                events, parsed = await self._decide(color, "final_words", "final_reply",
+                                                    asyncio.Semaphore(1))
+                self._log_applying(events)
+                self._log_applying(self.engine.final_words(self.state, color, parsed.speech,
+                                                           after=rounds))
+                await self.controller.checkpoint("final_words")
+            again: list[str] = []
+            for color in asking:
+                events, parsed = await self._decide(color, "final_words", "final_more",
+                                                    asyncio.Semaphore(1))
+                self._log_applying(events)
+                self._log_applying(self.engine.final_words(self.state, color, parsed.speech,
+                                                           after=rounds))
+                if parsed.want_replies and (parsed.speech or "").strip():
+                    again.append(color)
+                await self.controller.checkpoint("final_words")
+            asking = again
 
     # reasons a quick reply that chose an action has already answered
     _ANSWERED = frozenset({"addressed", "no_intent", "intent_failed", "max_idle"})
@@ -611,6 +651,7 @@ class MatchRunner:
             beliefs=self.state.beliefs.get(agent, {}), game_map=self.engine.map,
             players=list(self.state.agents), names=dict(self.state.names),
             reserved_names=self._reserved if req.kind == "name" else [],
+            recent_names=getattr(self, "_recent_names", []) if req.kind == "name" else [],
             error=d.error if retry else None,
             no_answer=bool(retry and d.error and d.error.startswith(SEAT_ERROR)),
             session=session, new_events=new_events, needs=list(req.needs),

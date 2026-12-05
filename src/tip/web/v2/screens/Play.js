@@ -112,7 +112,8 @@ function SeatHud({ id, color, seat }) {
     openRoom(r);
   };
   const onMove = (r) => {
-    setPreselect({ type: "move", values: { [roomArg(moveOption, rooms)?.name || "to"]: r }, n: (preselect?.n || 0) + 1 });
+    // "Move to" in the room panel: the move is sent at once (your turn's action)
+    setPreselect({ type: "move", values: { [roomArg(moveOption, rooms)?.name || "to"]: r }, run: true, n: (preselect?.n || 0) + 1 });
     setDirectory(false);
     setDrawer(false);
   };
@@ -154,13 +155,13 @@ function SeatHud({ id, color, seat }) {
     ${stage && html`<section class=${"ip-stagecard" + (kind === "vote" ? " is-vote" : "")} aria-labelledby="ip-stage-title">
       <header class="ip-stagecard-head">
         <span class="ip-stagecard-icon"><${Icon} name=${kind === "vote" ? "ballot" : kind === "name" ? "person" : "megaphone"} size=${20} /></span>
-        <h2 id="ip-stage-title">${kind === "name" ? "Choose your name" : STAGE_TITLES[kind] || "Your decision"}</h2>
+        <h2 id="ip-stage-title">${kind === "name" ? "Choose your name" : request.reason === "final_more" ? "Keep talking" : STAGE_TITLES[kind] || "Your decision"}</h2>
         ${request.meeting && kind !== "introduce" && kind !== "final_words" && html`<${Pill} tone="violet">${plain(request.meeting.phase || "")}</${Pill}>`}
       </header>
       ${request.error && html`<p class="ip-alert ip-alert--red" role="alert"><${Icon} name="alert" size=${16} />Your last answer could not be used: ${request.error}. Change it and try again.</p>`}
       <div key=${notes.turn}>
         ${kind === "name" && html`<${NameForm} request=${request} onSubmit=${submit} busy=${busy} words=${words} />`}
-        ${SPEECH.has(kind) && html`<${SpeechForm} request=${request} onSubmit=${submit} busy=${busy} players=${view?.players || []} you=${color} backstory=${backstory} />`}
+        ${SPEECH.has(kind) && html`<${SpeechForm} key=${request.request_id} request=${request} onSubmit=${submit} busy=${busy} players=${view?.players || []} you=${color} backstory=${backstory} />`}
         ${kind === "vote" && html`<${VoteForm} request=${request} onSubmit=${submit} busy=${busy} players=${view?.players || []} you=${color} />`}
       </div>
     </section>`}

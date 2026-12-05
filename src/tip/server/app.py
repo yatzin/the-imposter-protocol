@@ -90,6 +90,7 @@ def seat_request(req: DecisionRequest, request_id: int | None) -> dict:
         "match_id": req.match_id,
         "request_id": request_id,
         "kind": req.kind,
+        "reason": req.reason,  # why: e.g. final_more (asked again after the replies)
         "attempt": 2 if req.error else 1,
         "system": prompt.system if prompt is not None else "",
         "user": prompt.user if prompt is not None else "",
@@ -101,6 +102,7 @@ def seat_request(req: DecisionRequest, request_id: int | None) -> dict:
         # what the answer form may add: a held power used with the vote, a record to show
         "vote_powers": [p for p in req.observation.self_view.powers if p in VOTE_POWERS],
         "can_show_proof": req.observation.self_view.proof_ready,
+        "proof_ticks": req.observation.self_view.proof_ticks,  # [[tick, your room], ...]
         # powers that ride on any meeting answer (sit the meeting out, an anonymous announcement)
         "meeting_powers": [p for p in req.observation.self_view.powers
                            if p in ("skip_meeting", "anonymous_announcement")],

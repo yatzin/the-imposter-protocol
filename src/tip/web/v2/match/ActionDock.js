@@ -139,12 +139,19 @@ export function ActionDock({ request, onSubmit, busy, players, you, held, doing,
     const arg = option && roomArg(option, rooms);
     if (arg && mapPick && arg.rooms.includes(mapPick.room)) setValues((v) => ({ ...v, [arg.name]: mapPick.room }));
   }, [mapPick?.n]);
-  useEffect(() => { // "Move here" from the room panel: open Move with the room chosen
+  useEffect(() => { // from the room panel: open Move with the room chosen, or (`run`) move at once
     if (!preselect) return;
     const o = options.find((x) => x.type === preselect.type);
     if (!o) return;
+    const vals = { ...initialValues(o), ...preselect.values };
+    if (preselect.run) {
+      if (busy) return;
+      setActive(null);
+      onSubmit({ action: { type: o.type, args: buildArgs(o, vals) } });
+      return;
+    }
     setActive(o.type);
-    setValues({ ...initialValues(o), ...preselect.values });
+    setValues(vals);
   }, [preselect?.n]);
 
   if (!request) return null;

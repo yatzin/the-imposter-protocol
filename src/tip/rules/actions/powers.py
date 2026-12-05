@@ -57,8 +57,8 @@ Events:
   (power_used, last_words_recorded: see tip.rules.powers)
 
 Free powers (actions with `free = True`, used through `Engine.apply_free`; they do not take the
-player's action): `overclock`, `dossier {target}`, `omniscient_window`, `proof_of_presence`, and
-`show_proof` (the holder of an unshown presence record).
+player's action): `overclock`, `dossier {target}`, `omniscient_window`. (proof_of_presence is
+used in a meeting now: tip.rules.powers `presence_at`, the meeting `show_proof` field.)
   overclocked              private (holder)  {}  -> effects["overclock"][holder] = {tick}: a
                                              second action this tick (`extra_action`)
   dossier_result           private (holder)  {target, role}  the target's true role
@@ -66,11 +66,8 @@ player's action): `overclock`, `dossier {target}`, `omniscient_window`, `proof_o
   omniscient_view          private (holder)  {rooms: {room: [players]}}  end of that tick (hook
                                              `omniscient_window`, order 81), true names
   location_broadcast       public            {who, room}  same hook: where the holder is (true name)
-  proof_requested          private (holder)  {}  -> effects["proof_pending"][holder] = {tick}
-  presence_record          private (holder)  {id, tick, room, with}  end of that tick (hook
-                                             `proof_of_presence`, order 81), true names ->
-                                             effects["proof"][holder] = {..., shown: False}
-  proof_shown              everyone in the holder's room  {who, tick, room, with}  -> shown = True
+  proof_requested, presence_record, proof_shown (in a room): made by the older free-roam proof
+                                             of presence; only replayed from older logs now
 """
 from pydantic import BaseModel
 
@@ -491,7 +488,9 @@ def _presence_record(state: GameState, event: Event) -> GameState:
 
 @REDUCERS.register("proof_shown")
 def _proof_shown(state: GameState, event: Event) -> GameState:
-    state.effects["proof"][event.payload["who"]]["shown"] = True
+    record = state.effects.get("proof", {}).get(event.payload["who"])
+    if record is not None:  # an older free-roam record; a meeting proof keeps no record
+        record["shown"] = True
     return state
 
 
@@ -534,15 +533,6 @@ class OmniscientWindowAction(_FreePower):
             "which room you are in")
 
 
-@ACTIONS.register("proof_of_presence")
-class ProofOfPresenceAction(_FreePower):
-    name = "proof_of_presence"
-    power = "proof_of_presence"
-    notice = "proof_requested"
-    hint = ("at the end of this tick, the game records your room and who is with you; "
-            "you can show the record once later")
-
-
 @ACTIONS.register("dossier")
 class DossierAction(ActionSpec):
     """`dossier {target}`: any other player, anywhere; private `dossier_result {target, role}`."""
@@ -573,37 +563,6 @@ class DossierAction(ActionSpec):
                     "target": args.target, "role": ctx.state.agents[args.target].role})]
 
 
-def _proof(ctx: ActionContext) -> dict | None:
-    """The acting player's presence record while it has not been shown, else None."""
-    record = ctx.state.effects.get("proof", {}).get(ctx.agent_id)
-    return record if record is not None and not record["shown"] else None
-
-
-@ACTIONS.register("show_proof")
-class ShowProof(ActionSpec):
-    """`show_proof {}`: show your presence record, once, to everyone in your room
-    (`proof_shown {who, tick, room, with}`, true names: a record made by the game)."""
-
-    name = "show_proof"
-    args_model = NoArgs
-    phases = frozenset({Phase.FREE_ROAM})
-    bucket = SOCIAL
-    free = True
-
-    def option(self, ctx: ActionContext) -> ActionOption | None:
-        if (record := _proof(ctx)) is None:
-            return None
-        return ActionOption(type=self.name, args_schema=self.schema(),
-                            hint=f"show everyone in this room your verified record from tick "
-                                 f"{record['tick']} (you can show it once)")
-
-    def start(self, ctx: ActionContext, args: NoArgs) -> list[NewEvent]:
-        me, record = ctx.agent_id, _proof(ctx)
-        return [ctx.event("proof_shown", actor=me, visible_to=ctx.observers_in(ctx.me.room),
-                          payload={"who": me, "tick": record["tick"], "room": record["room"],
-                                   "with": list(record["with"])})]
-
-
 def _used_now(ctx: TickContext, kind: str) -> list[str]:
     """Live holders whose `kind` effect was started this free-roam tick."""
     state = ctx.state
@@ -624,17 +583,4 @@ def _omniscient_window(ctx: TickContext) -> list[NewEvent]:
                              payload={"rooms": rooms}))
         evs.append(ctx.event("location_broadcast", public=True, payload={
             "who": holder, "room": state.agents[holder].room}))
-    return evs
-
-
-@tick_hook("proof_of_presence", order=81)
-def _proof_of_presence(ctx: TickContext) -> list[NewEvent]:
-    """End of the tick of use: the holder privately gets a verified record of the tick, their
-    room and who else is in it (true names, hiding players included)."""
-    state, evs = ctx.state, []
-    for holder in _used_now(ctx, "proof_pending"):
-        room = state.agents[holder].room
-        evs.append(ctx.event("presence_record", actor=holder, visible_to=(holder,), payload={
-            "id": f"proof-{holder}-{state.tick}", "tick": state.tick, "room": room,
-            "with": [a for a in state.alive_in(room, include_hidden=True) if a != holder]}))
     return evs

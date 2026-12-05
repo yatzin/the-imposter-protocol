@@ -10,7 +10,7 @@ Validation is unchanged: the server still checks every value when a file is save
 import copy
 from collections.abc import Callable
 
-from tip.core.registry import MEMORIES, MODES, POWERS, PROMPTS, SABOTAGES, SALIENCE, SEATS
+from tip.core.registry import MEMORIES, MODES, POWERS, PROMPTS, ROLES, SABOTAGES, SALIENCE, SEATS
 from tip.rules.roles import WILDCARD_OBJECTIVES
 from tip.runner.preflight import load_plugins
 
@@ -60,7 +60,8 @@ CHOICES: dict[str, dict[str, Choice]] = {
                     "wildcard_objectives": _enum(WILDCARD_OBJECTIVES.names),
                     "power_deck": _enum(POWERS.names),
                     "dead_switch_sabotage": _enum(_small_sabotages)},
-    "SeatConfig": {"adapter": _enum(SEATS.names, PLAYER_LABELS), "salience": _enum(SALIENCE.names)},
+    "SeatConfig": {"adapter": _enum(SEATS.names, PLAYER_LABELS), "salience": _enum(SALIENCE.names),
+                   "role": _enum(ROLES.names)},
     "EndpointConfig": {"adapter": _enum(ENDPOINT_ADAPTERS)},
     "MemoryConfig": {"strategy": _enum(MEMORIES.names),
                      "summarizer": lambda: {"x-store": "endpoints", "x-extra": ["self"]}},

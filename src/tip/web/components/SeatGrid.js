@@ -1,8 +1,9 @@
 // The eight seats of a new game. Per seat: who plays it ("Bot", "You", or one saved model
 // server), the personality (with its description), and the advanced seat settings folded away.
-//   <SeatGrid seats onChange servers personalities seatSchema />
+//   <SeatGrid seats onChange servers personalities seatSchema roles />
 // - servers: [{name, adapter}] — the model servers (library plus any defined in the setup);
 // - personalities: [{name, traits}];
+// - roles: {role: count} of the setup, for the per-seat "Role" choice (empty: dealt at random);
 // - only one seat may be "You".
 import { html } from "../vendor/htm-preact-standalone-3.1.1.mjs";
 import { SchemaForm } from "./SchemaForm.js";
@@ -36,7 +37,7 @@ function choose(seat, value, servers) {
   return seat;
 }
 
-function SeatCard({ seat, index, seats, servers, personalities, seatSchema, onSeat }) {
+function SeatCard({ seat, index, seats, servers, personalities, seatSchema, roles, onSeat }) {
   const who = whoPlays(seat);
   const youElsewhere = seats.find((s, i) => i !== index && s.adapter === HUMAN);
   const id = `seat-${index}`;
@@ -79,6 +80,22 @@ function SeatCard({ seat, index, seats, servers, personalities, seatSchema, onSe
           ? "A personality written into this setup."
           : picked ? picked.traits : "Plays without a set personality."}</p>
     </div>`}
+    <div class="field">
+      <label for=${id + "-role"}>Role</label>
+      <select id=${id + "-role"} value=${seat.role || ""} aria-describedby=${id + "-role-help"}
+        onChange=${(e) => {
+          const next = { ...seat };
+          if (e.currentTarget.value) next.role = e.currentTarget.value;
+          else delete next.role;
+          onSeat(next);
+        }}>
+        <option value="">Random</option>
+        ${Object.keys(roles || {}).map((r) => html`<option key=${r} value=${r}>${roleLabel(r)}</option>`)}
+        ${seat.role && !(seat.role in (roles || {})) && html`<option value=${seat.role}>${roleLabel(seat.role)} (not in this game)</option>`}
+      </select>
+      ${seat.role && html`<p class="field-help" id=${id + "-role-help"}>Always dealt ${roleLabel(seat.role).toLowerCase()}.
+        ${who === "you" ? "The other players are not told." : ""}</p>`}
+    </div>
     ${who === "bot" && html`<p class="note">Makes random moves. Fast and free; good for testing.</p>`}
     ${who === "you" && html`<p class="note">You play this seat in your browser. No time limit on
       your turns.</p>`}
@@ -90,11 +107,13 @@ function SeatCard({ seat, index, seats, servers, personalities, seatSchema, onSe
   </div>`;
 }
 
-export function SeatGrid({ seats, onChange, servers, personalities, seatSchema }) {
+const roleLabel = (r) => { const t = String(r).replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
+
+export function SeatGrid({ seats, onChange, servers, personalities, seatSchema, roles }) {
   const onSeat = (index) => (next) => onChange(seats.map((s, i) => (i === index ? next : s)));
   return html`<div class="seat-grid">
     ${seats.map((seat, i) => html`<${SeatCard} key=${seat.color} seat=${seat} index=${i}
       seats=${seats} servers=${servers} personalities=${personalities} seatSchema=${seatSchema}
-      onSeat=${onSeat(i)} />`)}
+      roles=${roles} onSeat=${onSeat(i)} />`)}
   </div>`;
 }

@@ -122,8 +122,46 @@ class OmniscientWindow(Power):
 
 @POWERS.register("proof_of_presence")
 class ProofOfPresence(Power):
+    """Used in a meeting (the `show_proof` answer field, a tick): see `presence_at`."""
     name = "proof_of_presence"
-    actions = ("proof_of_presence", "show_proof")
+    actions = ()
+
+
+def presence_at(state: GameState, agent: str, tick) -> dict | None:
+    """{tick, room, with} from the game's own log (`presence_logged`, every free-roam tick while
+    powers are on): where `agent` was at the end of `tick` and who else alive was in that room
+    (true names, hiding players included). None for no record or a tick that is not a number."""
+    if isinstance(tick, bool) or not isinstance(tick, int):
+        return None
+    rooms = state.effects.get("presence_log", {}).get(str(tick))
+    if not rooms or agent not in rooms:
+        return None
+    room = rooms[agent]
+    return {"tick": tick, "room": room, "with": [a for a, r in rooms.items() if r == room and a != agent]}
+
+
+def presence_ticks(state: GameState, agent: str) -> list[tuple[int, str]]:
+    """(tick, room) for every logged tick `agent` can prove, oldest first."""
+    log = state.effects.get("presence_log", {})
+    return sorted((int(t), rooms[agent]) for t, rooms in log.items() if agent in rooms)
+
+
+@REDUCERS.register("presence_logged")
+def _presence_logged(state: GameState, event: Event) -> GameState:
+    state.effects.setdefault("presence_log", {})[str(event.tick)] = dict(event.payload["rooms"])
+    return state
+
+
+@tick_hook("presence_log", order=82)
+def _presence_log(ctx: TickContext) -> list[NewEvent]:
+    """End of every free-roam tick while proof_of_presence can be dealt: a world-only record of
+    every alive player's room (hiding players included), which a proof of presence shows later."""
+    state, rules = ctx.state, ctx.rules
+    if (state.phase.value != "free_roam" or not rules.powers
+            or "proof_of_presence" not in rules.power_deck):
+        return []
+    return [ctx.event("presence_logged", payload={
+        "rooms": {a.id: a.room for a in state.agents.values() if a.alive}})]
 
 
 @POWERS.register("echo_recorder")

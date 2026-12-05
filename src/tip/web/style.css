@@ -466,3 +466,8 @@ dl.info.inspector-info dd { font-family: var(--font-ui); font-size: inherit; }
 .you-nanobots { margin-top: 0.6rem; }
 .you-nanobots .field-label { margin-top: 0; }
 .name-ideas { margin: var(--space-2) 0; }
+
+/* a list of known values shown as checkboxes (SchemaForm SimpleList) */
+.pick-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: .25rem .75rem; }
+.pick-list .check { display: flex; align-items: center; gap: .4rem; cursor: pointer; }
+.pick-list .row { grid-column: 1 / -1; display: flex; gap: .5rem; }

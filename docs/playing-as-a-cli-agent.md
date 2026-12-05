@@ -10,7 +10,7 @@ In this project, `uv run tip ...` runs the project's own copy of the command fro
 <repo>\.venv\Scripts\tip.exe
 ```
 
-(replace `<repo>` with the project folder, for example `C:\Git\TheImposterProtocol`). In the block below, write that full path wherever it says `tip`. Everywhere else in this page, `tip` means the same command.
+(replace `<repo>` with the project folder, for example `C:\Projects\TheImposterProtocol`). In the block below, write that full path wherever it says `tip`. Everywhere else in this page, `tip` means the same command.
 
 ## What you need
 
@@ -112,11 +112,13 @@ Unless `rules.introductions` is off, every player gets one decision of kind `int
 
 ### Final words
 
-Unless `rules.final_words` is off, every seat that is asked for a decision gets one last decision of kind `final_words` after the match ends. It has no allowed actions. Answer with `{"reasoning": "...", "speech": "..."}`, the same as `introduce`; the speech is public. An empty `speech` is a pass. The prompt says the game is over, who won, who the impostors were and every role, so nothing has to stay secret. Seats that were out of the game go first, then the survivors, in seat order. The request arrives after the `match_ended` event, so keep answering until `tip match step` or the match status says the match is finished.
+Unless `rules.final_words` is off, every seat that is asked for a decision gets one last decision of kind `final_words` after the match ends. It has no allowed actions. Answer with `{"reasoning": "...", "speech": "..."}`, the same as `introduce`; the speech is public. An empty `speech` is a pass. The prompt says the game is over, who won, who the impostors were and every role, so nothing has to stay secret. Seats that were out of the game go first, then the survivors, in seat order. The request arrives after the `match_ended` event, so keep answering until `tip seat wait` exits with code 3.
+
+If a person's seat (player type `human`) asks everyone to reply, the talk goes on: the agent may get more `final_words` decisions, with the reason saying the talk goes on after the game (`final_reply`). Answer them the same way. A `want_replies` field from this seat is ignored: only a person's seat can ask for replies.
 
 ### Secret powers
 
-Powers are a surprise: the rules do not name them. Do not give this section to the agent: it spoils the surprise. When the agent finishes a whole real task it may be told privately that it found one (a line in its notes, and a "Your powers" section in the prompt that says how to use it). From then on the power is one more entry in the allowed actions of a free-roam decision. Each is used once. The answer has the usual shape, `{"reasoning": "...", "action": {"type": "...", "args": {...}}}`:
+Powers are a surprise: the rules do not name them. Do not give this section to the agent: it spoils the surprise. When the agent finishes a whole real task it may be told privately that it found one (a line in its notes, and a "Your powers" section in the prompt that says how to use it). From then on most powers are one more entry in the allowed actions of a free-roam decision. Unless noted, a power is used once. The answer has the usual shape, `{"reasoning": "...", "action": {"type": "...", "args": {...}}}`. Actions marked free do not use the turn: the agent is asked again for its action in the same tick.
 
 | Action | Args | Notes |
 |---|---|---|
@@ -126,8 +128,24 @@ Powers are a surprise: the rules do not name them. Do not give this section to t
 | `inject_nanobots` | `target`, `text` | `target` is a player in your room (it may be "a cloaked figure"); `text` is your message to them, required. |
 | `trigger_nanobots` | none | Only offered during the window, after the wait. |
 | `record_last_words` | `text` | A short message. If you are killed, everyone is told at once that you are confirmed dead and hears it (not if you are voted out). Never spent: you can replace the message after `last_words_cooldown` ticks (default 5); the option is not offered during the wait. |
+| `overclock` | none | Free. A second action in this tick. |
+| `dossier` | `target` | Free. Privately learn any other player's true role. |
+| `omniscient_window` | none | Free. See every room at the end of the tick; everyone is told where you are. |
+| `echo_recorder` | none | Free. Hear everything said in your room for a few ticks, from anywhere. |
+| `play_dead` | `ticks` | Look like a body for 1 to `play_dead_ticks` ticks (default 5). Never spent. |
+| `meeting_device` | none | Free. Calls a meeting from any room. Never spent; rests between uses. |
+| `teleport` | `to` | Any other room at once, through locked doors. `teleporter_uses` charges (default 2). |
+| `announce` | `text` | Free. A message to everyone aboard that names no sender (at most 300 characters). `announce_uses` charges (default 2). |
+| `distraction` | `room`, `problem` (optional) | Free. A fake emergency alert calling all hands to a room. `distraction_uses` charges (default 1). |
 
-The shield pulse is passive and has no action.
+The shield pulse and the dead switch are passive and have no action. Four powers are used through extra fields of a meeting answer instead; each field is ignored unless the seat holds the power:
+
+| Field | Turns | Notes |
+|---|---|---|
+| `"vote_power": "double_vote"` or `"emergency_veto"` | vote | Double vote: the vote counts twice. Emergency veto: cancels an ejection; spent only if it does. |
+| `"show_proof": <tick>` | speak, hand, reply | Proof of presence. The game logs every player's room at the end of each free-roam tick. Give an earlier tick (the prompt shows the range): everyone sees where you were and who was with you, hiding players included. Then the power is spent. A tick with no record is ignored. |
+| `"skip_meeting": true` | any meeting turn | Sit this meeting out: no more turns, no vote, and votes for you count as skip. Nobody is told. |
+| `"announce": "..."` | any meeting turn | The anonymous announcement, in a meeting. |
 
 ## Known limitation: this is not enforced
 

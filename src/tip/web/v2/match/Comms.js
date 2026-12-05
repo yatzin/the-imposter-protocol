@@ -31,12 +31,12 @@ export function publicSpeech(events, you) {
     .map((e) => ({ seq: e.seq, tick: e.tick, from: e.payload.who || null, to: e.payload.address || null,
                    text: e.type === "station_alert" ? alertText(e.payload) : e.payload.text,
                    room: e.payload.room || null, spoken: SPOKEN[e.type], mine: e.payload.who === you,
-                   toMe: !!you && e.payload.address === you }));
+                   toMe: !!you && e.payload.address === you, after: e.payload.after || 0 }));
 }
 
 function spokenLabel(m, name) {
   if (m.spoken === "intro") return `introduced ${m.mine ? "yourself" : "themselves"}`;
-  if (m.spoken === "final") return "last words";
+  if (m.spoken === "final") return m.after ? "after the game" : "last words";
   return m.to ? `in the meeting, to ${m.toMe ? "you" : name(m.to)}` : "in the meeting";
 }
 

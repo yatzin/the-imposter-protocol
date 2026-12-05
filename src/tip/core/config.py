@@ -29,6 +29,9 @@ class RulesConfig(BaseModel, extra="forbid"):
                                                   "emergency meeting.")
     reveal_role_on_eject: bool = _f(False, "Reveal role when ejected",
                                     "Whether everyone learns the role of a player who is voted out.")
+    fair_rotation: bool = _f(True, "Fair impostor turns", "Gives players who have not been an "
+                             "impostor in recent games a better chance to be one in this game. "
+                             "You always play as the same player, whatever your color.")
     reactor_countdown: int = _f(12, "Reactor countdown", "How many ticks the crew has to fix a "
                                 "reactor meltdown before the impostors win.")
     oxygen_countdown: int = _f(12, "Oxygen countdown", "How many ticks the crew has to fix an "
@@ -244,6 +247,8 @@ class SeatConfig(BaseModel):
     vote_evidence_threshold: int | None = _f(None, "Evidence needed to vote", "How much evidence "
                                              "this player wants before voting someone out.")
     options: dict = _f({}, "Extra options", "Extra settings for this kind of player.")
+    role: str | None = _f(None, "Role", "Deal this player a set role, such as impostor or crew. "
+                          "Empty deals a random role.")
 
 
 class MatchConfig(BaseModel, extra="forbid"):
@@ -267,6 +272,11 @@ class MatchConfig(BaseModel, extra="forbid"):
     fairness: Literal["equal", "external_context"] = _f("equal", "Fairness", "Whether all players "
                                                         "see only the same game text, or some "
                                                         "bring outside context.")
+    # Filled in when the match is created (runner/rotation.py, rules.fair_rotation) and kept in
+    # config.yaml, so the same config deals the same roles again.
+    role_weights: dict[str, float] = _f({}, "Impostor odds", "Filled in by the game when a "
+                                        "match starts: how much more likely each player is to be "
+                                        "dealt an impostor role. Leave empty.")
     schema_version: int = _f(1, "Format version", "The version of this setup format.")
     # Shown when picking a setup in the browser; the game itself never reads it.
     description: str = _f("", "Description", "A one-line note about this setup, shown when you "
@@ -280,6 +290,17 @@ class MatchConfig(BaseModel, extra="forbid"):
         colors = [s.color for s in self.seats]
         if len(set(colors)) != len(colors):
             raise ValueError("seat colors must be unique")
+        fixed: dict[str, int] = {}
+        for s in self.seats:
+            if s.role:
+                if s.role not in self.roles:
+                    raise ValueError(f"seat {s.color}: role {s.role!r} is not one of the roles "
+                                     f"in this match ({', '.join(self.roles)})")
+                fixed[s.role] = fixed.get(s.role, 0) + 1
+        for role, n in fixed.items():
+            if n > self.roles[role]:
+                raise ValueError(f"{n} seats are set to {role}, but the match has only "
+                                 f"{self.roles[role]}")
         return self
 
 

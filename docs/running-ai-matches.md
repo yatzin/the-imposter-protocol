@@ -2,7 +2,7 @@
 
 This page shows how to run a match where AI models play the seats, and which settings you can change.
 
-The easiest way is the app: double-click `Start Impostor Protocol.bat` in the project folder, and the game opens in your browser. Press New game, set each seat's "Who plays" to a saved model server (for example "local (AI)") with a personality, and press Create and start. Save keys in Settings, test a server in Library → Model servers, and replay finished matches from Matches. `docs/user-guide.html` explains every screen. The rest of this page covers the same settings as files and commands, for advanced use.
+The easiest way is the app: double-click `Start Impostor Protocol.bat` in the project folder (or run `uv run tip app`), and the game opens in your browser. Press New game, set each seat's "Who plays" to a saved model server (for example "local (AI)") with a personality, and press Create and start. Save keys in Settings, test a server in Library → Model servers, and replay finished matches from Matches. `docs/user-guide.html` explains every screen. The rest of this page covers the same settings as files and commands, for advanced use.
 
 ## Quick start
 
@@ -60,6 +60,11 @@ The seed decides the deal: who is an impostor, the tasks, and every random choic
 - `seed: random` picks a new seed for each match, so the roles change every time. The seed it picked is saved in the match folder's `config.yaml` (and in the folder name), so you can replay that deal later with `--seed`.
 
 `bots-classic.yaml` and `local-classic.yaml` use fixed seeds. `claude-seat-classic.yaml` and `claude-vs-local.yaml` use `seed: random`, so a seat cannot learn the roles from an earlier match. On the command line, `--seed 5` or `--set seed=random` replaces whatever the file says.
+
+Two settings also shape the deal:
+
+- **A set role per seat.** Give a seat `role: impostor` (or any role in the match's `roles:`) and that seat is always dealt it; the other roles are dealt at random to the rest. A role that is not in `roles:`, or more seats set to a role than the match has, is an error. In the app this is the seat's "Role" choice (Random by default).
+- **Fair impostor turns** (`rules.fair_rotation`, on by default). Before the match's `config.yaml` is written, the game reads the last 12 matches in the same match folder (`--out`) and gives each seat that has not been on the impostor team lately a better chance to be dealt it: +0.5 weight per match in a row without an impostor turn, up to 4 times the plain chance. A seat is followed by its color, except a person's seat (player type `human`), which is followed as one player whatever color it takes. The weights are saved in `config.yaml` as `role_weights`, so replaying that config with the same seed deals the same roles. Turn it off with `--set rules.fair_rotation=false`; then the deal depends only on the seed (and any set roles).
 
 ## Endpoints and API keys
 
@@ -169,14 +174,15 @@ After roles and personalities are handed out, and before the first tick, each pl
   - Not a name already taken (in any case).
   - No other player's color, as the whole name or as a word ("Red Fox" is fine for Red, not for Yellow).
   - No reserved word as a whole word, in any case, also in the plural (such as "Impostors" or "Imposters"). Reserved words are every role name, the vote words `skip`, `none` and `no one` (always, so a vote by name can never count as a skip), and the words in `rules.reserved_names`. The default list is `skip`, `you`, `nobody`, `everyone`, `system`, `narrator`, `host`, `crewmate`, `someone`, `anyone`, `imposter`. The naming prompt lists all reserved words.
+- The prompt also lists the names chosen in the last 10 matches in the same match folder and asks the player to pick a fresh one. This is a request in the prompt, not a check: a repeated name is still accepted.
 - A bad name gets one retry with the reason. If the second try also fails, the player keeps its color as its name.
 - The color stays the player's id everywhere: config, logs and events. The name is for display. Players see each other as `Name (Color)` in every list in the prompt: the player list, who is in the room, the meeting lists, the choices for each action, their notes on players and their own past answers ("You voted: Nia (Red)"). The event lines use the name. Players can answer with the name, the color, or `Name (Color)`.
 - Bots (`random`) pick from a fixed list of 16 names, so bot matches stay repeatable.
 - Each name is logged as a public `agent_named` event. `tip match run --watch` shows the names, and the server's match status (`GET /api/matches/<id>`) lists each seat's `name`.
 - In step mode each naming decision is one step, and so is each introduction.
 - To turn naming off: `--set rules.self_naming=false` (or `self_naming: false` under `rules:` in the match file). Then nobody is asked and no names are logged.
-- The naming instructions are the prompt text `response_name.md`. Edit or reset it like any other prompt text (see below). The names already taken are shown in `user.md`, so the system text stays the same for every player.
-- If you edited `system.md`, `user.md` or `formats.yaml` before this change, your custom copy lacks the new lines: the player list (`${roster}`), your public name (`${self_name}`), the names already taken (`${taken_names}`) and the `player` / `player_self` formats. Reset the file, or copy those lines from the new default, to get them.
+- The naming instructions are the prompt text `response_name.md` (the recent-names line is `recent_names` in `formats.yaml`). Edit or reset it like any other prompt text (see below). The names already taken are shown in `user.md`, so the system text stays the same for every player.
+- If you keep a custom copy of `system.md`, `user.md`, `response_name.md` or `formats.yaml` from an older version, it may lack newer lines such as the player list (`${roster}`), your public name (`${self_name}`), the names already taken (`${taken_names}`), the recent names (`${recent_names}`) and the `player` / `player_self` / `recent_names` formats. Reset the file, or copy those lines from the current default, to get them.
 
 ## Final words
 
@@ -186,7 +192,8 @@ When a match ends (a win or a stall or time limit), every seat gets one last tur
 - The prompt says the game is over and gives the result, the impostors and every player's role. Nothing has to stay secret. The seat should stay in character and write a real message. An empty `speech` is a pass.
 - Answer with `{"reasoning": "...", "speech": "..."}`, the same shape as `introduce`. Each message is a public `final_words` event with `{who, text, dead}`, logged after `match_ended`. The replay shows them in the transcript and on the end card.
 - Only seats that are asked for a prompt (humans and AI seats) speak. Built-in bots are skipped, so bot-only matches are unchanged. In step mode each message is one step. The match shows as running until the last message arrives, and a human seat with no time limit holds it open until it answers or passes.
-- Turn it off with `--set rules.final_words=false`. The wording is the prompt text `response_final_words.md`, plus the `final_words` reason in `reasons.yaml`, the `result_*`, `final_role`, `final_dead` and `final_alive` lines in `formats.yaml`, and the `final_words` lines in `event_text.yaml`.
+- The talk can go on after the last words. A person's seat (player type `human`) may add `"want_replies": true` to a non-empty final message (in the app: "Ask everyone to reply"). After everyone's last words, every AI seat replies once (reason `final_reply`), and each person who asked is asked again (reason `final_more`), where they may write more and ask again, or pass. This repeats while someone asks, up to 50 rounds per match. These messages are `final_words` events too, with an extra `after` field: the round number, from 1. `want_replies` from any other seat, or on any other decision, is ignored.
+- Turn it off with `--set rules.final_words=false`. The wording is the prompt text `response_final_words.md`, plus the `final_words`, `final_reply` and `final_more` reasons in `reasons.yaml`, the `result_*`, `final_role`, `final_dead` and `final_alive` lines in `formats.yaml`, and the `final_words` lines in `event_text.yaml`.
 
 ## Characters and introductions
 
@@ -197,7 +204,7 @@ Two rules (both on by default) add role-play. They change no game rule: backstor
 - `rules.introductions` ("Players introduce themselves"): after naming and before the first tick, each player in seat order makes one `introduce` decision and speaks once to everyone. An empty introduction is a pass: nobody hears anything. Introductions are public (`introduction` events) and are never summarized away. Bots always pass.
 - A player's character, secret and the introductions go into its system text (`## Your character`, `## Introductions`). The player is told to believe its story and speak in character.
 - Turn them off with `--set rules.backstories=false` or `--set rules.introductions=false`.
-- The wording lives in prompt texts you can edit or reset: `character_backstory.md` (open questions only, no examples), `character_secret.md`, `character_words.md`, `character_words.yaml` (the word lists), `character_rules.md`, `response_introduce.md`, plus the `introductions` reason in `reasons.yaml` and the `introduction` line in `event_text.yaml`. If you edited `system.md` before this change, your copy lacks the new character and introductions sections; reset it or copy them from the default.
+- The wording lives in prompt texts you can edit or reset: `character_backstory.md` (open questions only, no examples), `character_secret.md`, `character_words.md`, `character_words.yaml` (the word lists), `character_rules.md`, `response_introduce.md`, plus the `introductions` reason in `reasons.yaml` and the `introduction` line in `event_text.yaml`. If you keep a custom copy of `system.md` from an older version, it may lack the character and introductions sections; reset it or copy them from the default.
 
 ## Personalities and prompts
 
@@ -217,7 +224,7 @@ The app does all of this with buttons: the New game wizard picks a personality p
 
 Each AI seat keeps notes of what it has seen and done. Under `memory:` in a config:
 
-- `budget_tokens` (default 24000): the most note text a seat sends with each question. Size is estimated as characters divided by 4. The local server's limit is 51,200.
+- `budget_tokens` (default 24000): the most note text a seat sends with each question. Size is estimated as characters divided by 4. Keep it well below your model server's context size.
 - `summarizer` (default `local`): which endpoint shortens old notes when the budget is exceeded, or `self` to let each seat do it. If none is available, the oldest notes are cut instead.
 - `strategy` (default `full_then_summarize`): keep everything until the budget is hit, then shorten the oldest.
 
@@ -231,7 +238,7 @@ Finishing a whole real task can sometimes give a player a one-use secret power. 
 | `power_chance` | `30` | Chance (0-100) that finishing a real task gives a power. |
 | `powers_per_game` | `2` | The most powers handed out in one match. |
 | `powers_per_player` | `1` | The most powers one player can get. A player never gets the same power twice. |
-| `power_deck` | all seventeen | Which powers can be handed out: `tracking_bug`, `camera_hack`, `cloak`, `nanobots`, `last_words`, `shield_pulse`, `overclock`, `dossier`, `omniscient_window`, `proof_of_presence`, `echo_recorder`, `play_dead`, `dead_switch`, `double_vote`, `emergency_veto`, `meeting_device`, `teleporter`. |
+| `power_deck` | all twenty | Which powers can be handed out: `tracking_bug`, `camera_hack`, `cloak`, `nanobots`, `last_words`, `shield_pulse`, `overclock`, `dossier`, `omniscient_window`, `proof_of_presence`, `echo_recorder`, `play_dead`, `dead_switch`, `double_vote`, `emergency_veto`, `meeting_device`, `teleporter`, `skip_meeting`, `anonymous_announcement`, `distraction`. |
 | `bug_ticks` | `5` | How long a tracking bug keeps reporting its target's room and action. |
 | `camera_hack_ticks` | `2` | How long a camera hack shows every room and every kill. |
 | `cloak_ticks` | `3` | How long a cloak shows the user as "a cloaked figure". It does not stop kills. |
@@ -243,11 +250,23 @@ Finishing a whole real task can sometimes give a player a one-use secret power. 
 | `last_words_cooldown` | `5` | Ticks a last-words holder must wait after recording a message before they can replace it. The message is broadcast, as a system-confirmed death notice, at the end of the tick the holder is killed (not when voted out). |
 | `meeting_device_cooldown` | `5` | Ticks a portable meeting device must rest after it called a meeting before it can be used again. |
 | `teleporter_uses` | `2` | How many times a portable teleporter works before it is spent. |
+| `announce_uses` | `2` | How many anonymous announcements the holder can send before the power is spent. |
+| `distraction_uses` | `1` | How many fake emergency alerts the holder of a distraction can play before it is spent. |
 | `fake_task_time` | `50` | How long a fake task takes, as a percentage of the real task time. |
 | `fake_notice_chance` | `10` | Each tick, the chance (0-100) that each other player in the room notices the work looks fake. |
 | `impostor_real_tasks` | `true` | Impostors may do a task for real: full time, it counts toward the crew's task bar, and it can earn a power. Faking stays available. |
 
-The powers: a tracking bug (target in your room; you learn their room and action for a while), a camera hack (see every room and kill for a while), a cloak, nanobots (inject a player in your room with a message; after the wait you get a window to kill them from anywhere; crew can hold them), last words (a message you can replace every few ticks; if you are killed, everyone is told at once that you are confirmed dead and hears it; never spent) and a shield pulse (passive; blocks the first kill or nanobots attempt and tells you who tried). Each of these is used once, except last words. Nine more: overclock (a second action in the same tick), dossier (privately learn any player's true role), echo recorder (hear everything said in your room for a while), omniscient window (see every room at the end of the tick; everyone is told where you are), proof of presence (a game-verified record of your room and who was in it, which you may show once), play dead (look like a body for a few ticks), dead switch (passive; a system fault starts when you are killed), double vote (your vote counts twice, with `vote_power`) and emergency veto (cancels an ejection, with `vote_power`). Two more, both portable: a meeting device (free; calls a meeting from any room with reason `device`, the caller speaks first; never spent, rests `meeting_device_cooldown` ticks; blocked during a reactor or oxygen emergency) and a teleporter (the `teleport` action with `to`: any other room at once, through locked doors, `teleporter_uses` charges; others see `vanished` / `appeared`; a follower loses you). Overclock, dossier, echo recorder, omniscient window, proof of presence and the meeting device are free: the action list marks them `free`, and the player is asked again for the action in the same tick. A vote answer may carry `"vote_power": "double_vote"` or `"emergency_veto"`, and a speech answer `"show_proof": true`; both are ignored unless the player holds the power or an unshown record. The player who calls a meeting speaks first; the others follow in a seeded shuffle.
+The twenty powers. Unless noted, a power is used once and then spent.
+
+- **Free-roam actions:** a tracking bug (`plant_bug`, target in your room; you learn their room and action for a while), a camera hack (see every room and kill for a while), a cloak, nanobots (inject a player in your room with a message; after the wait you get a window to kill them from anywhere; crew can hold them), last words (a message you can replace every few ticks; if you are killed, everyone is told at once that you are confirmed dead and hears it; never spent), overclock (a second action in the same tick), dossier (privately learn any player's true role), echo recorder (hear everything said in your room for a while), omniscient window (see every room at the end of the tick; everyone is told where you are) and play dead (look like a body for 1 to `play_dead_ticks` ticks; never spent, so it can be used again).
+- **Portable:** a meeting device (calls a meeting from any room with reason `device`, the caller speaks first; never spent, rests `meeting_device_cooldown` ticks; blocked during a reactor or oxygen emergency) and a teleporter (the `teleport` action with `to`: any other room at once, through locked doors, `teleporter_uses` charges; others see `vanished` / `appeared`; a follower loses you).
+- **Messages from nobody:** an anonymous announcement (`announce` with `text`, up to 300 characters: a public message to everyone that names no sender; `announce_uses` charges; in free roam it is an action, in a meeting it rides on any meeting answer as an `"announce"` field) and a distraction (`distraction` with `room` and an optional `problem`: a fake station alert to everyone calling all hands to that room; there is no real emergency and nobody has to go; `distraction_uses` charges).
+- **Passive:** a shield pulse (blocks the first kill or nanobots attempt and tells you who tried) and a dead switch (a system fault, `dead_switch_sabotage`, starts when you are killed).
+- **Used in a meeting:** double vote (your vote counts twice) and emergency veto (cancels an ejection; it is spent only when it actually cancels one), both sent with the vote as `"vote_power": "double_vote"` or `"emergency_veto"`; skip meeting (`"skip_meeting": true` on any meeting turn: you sit that meeting out, with no more turns and no vote, nobody else is told, and votes for you count as skip); and proof of presence (see below).
+
+Proof of presence works from a log the game keeps itself: while powers are on and `proof_of_presence` is in the deck, the game records at the end of every free-roam tick which room each living player is in (a hidden record that no player sees). A holder can, on any discussion turn of a meeting (speak, hand raise or reply), add `"show_proof": <tick>` with an earlier free-roam tick. The game then posts a public `proof_shown` event after the speech: where the holder was at the end of that tick and who else was in that room (true names, hiding players included). The power is then spent. A tick with no record is ignored and the power is kept. The prompt shows the range of ticks the holder can prove.
+
+Overclock, dossier, echo recorder, omniscient window, the meeting device, the anonymous announcement and the distraction are free: the action list marks them `free`, and the player is asked again for the action in the same tick. The meeting fields (`vote_power`, `show_proof`, `skip_meeting`, `announce`) are ignored unless the player holds that power and the turn allows it. The player who calls a meeting speaks first; the others follow in a seeded shuffle.
 
 ## Where the logs land
 
@@ -268,9 +287,9 @@ All seats get the same prompt, built from only what that seat could see. Convers
 For `cli_subprocess` seats (Claude Code):
 - No tools: it cannot read files, browse or run commands.
 - It runs in an empty temporary folder (with `session: true`, in `~/.tip/seat-sessions`; the system file is still written to a temporary folder) with project-only settings (`--setting-sources project`) and slash commands off, so your user-level hooks, plugins and slash commands do not apply. `--bare` is not used because it requires an API key and this setup uses your Claude login.
-- Not verified yet: Claude Code may still load your user-level `CLAUDE.md`. A live check is pending (it needs a real Claude run, so it waits for the owner's go-ahead). Until then, treat the Claude seat as possibly carrying that extra context.
+- Claude Code may still load your user-level `CLAUDE.md`; this has not been checked. Treat the Claude seat as possibly carrying that extra context.
 - With `session: false` it is stateless: each decision is a new process, and its memory is the notes sent in the prompt, same as every other seat.
-- With `session: true` (the shipped `claude` server) each player keeps one conversation, run in `~/.tip/seat-sessions`, using `--session-id` and `--resume`. After any failed call, or when the conversation passes `session_max_tokens` (default 60000), the player starts a new one. The size limit only works with the default `output: claude_json`. Claude Code keeps its own session files and cleans old ones up itself. The wording is in the editable prompts `session_start.md` and `session_turn.md`. On Haiku, one player over 22 turns cost $0.0395 before and $0.0165 with this mode (about 58% less).
+- With `session: true` (the shipped `claude` server) each player keeps one conversation, run in `~/.tip/seat-sessions`, using `--session-id` and `--resume`. After any failed call, or when the conversation passes `session_max_tokens` (default 60000), the player starts a new one. The size limit only works with the default `output: claude_json`. Claude Code keeps its own session files and cleans old ones up itself. The wording is in the editable prompts `session_start.md` and `session_turn.md`. In one test on Haiku, one player over 22 turns cost $0.0395 without this mode and $0.0165 with it (about 58% less); your costs will vary.
 - `model` sets the model (empty uses the Claude Code default).
 
 ## Live tests

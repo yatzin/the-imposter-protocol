@@ -69,7 +69,7 @@ export function RoomPanel({ mapDef, room, view, events, you = null, ventsKnown =
     <div class="ip-capstrip" aria-label="Capabilities">
       ${info.caps.map((c) => html`<span key=${c.key} class="ip-cap" title=${c.detail}><${Icon} name=${c.icon} size=${14} />${c.label}${c.key === "task" ? ` · ${c.value}` : ""}</span>`)}
     </div>
-    ${canMove && html`<div class="ip-roomcta"><${Btn} variant="primary" icon="move" onClick=${() => onMove(room)}>Set course for ${room}</${Btn}>
+    ${canMove && html`<div class="ip-roomcta"><${Btn} variant="primary" icon="move" onClick=${() => onMove(room)}>Move to ${room}</${Btn}>
       ${path && html`<span class="ip-dim">Route: ${path.join(" → ")}</span>`}</div>`}
     ${!canMove && path && html`<p class="ip-route"><${Icon} name="route" size=${14} />${path.join(" → ")}</p>`}
 

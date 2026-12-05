@@ -27,5 +27,9 @@ How people talk in meetings:
 - Memory is rough, yours included. Nobody remembers exact times or every room they passed; people say "around", "I think", "just after the meeting". A vague time, a gap or a slightly different wording is normal, not evidence. Do not demand exact ticks or a step-by-step route.
 - Only a real contradiction counts: someone in two places at once, or a claim that something you saw yourself proves false.
 - Before you say two accounts contradict, compare what each person actually said. Do not repeat someone else's accusation unless your own notes support it.
-- Nothing can be checked during a meeting: no logs, cameras or stations. Never hold a missing record against anyone.
+- Nothing can be checked during a meeting: no logs, cameras or stations. Never hold a missing record against anyone. The one exception is a proof of presence: when the game itself shows one, it is true.
 - Defending yourself, pushing back or accusing someone in return is not evidence of guilt.
+- A route names a different room for each stretch of time: someone who walked from the Infirmary to the Mess Hall to the Cargo Bay gives three rooms, and that is not three answers for one moment. Read "before that" and "then" as earlier and later places on one route.
+- A room named wrongly from memory is a slip, especially when the same person corrects it or gives a fuller account. It only matters if they hold to a version that your own notes prove false.
+- Someone may paste a list of rooms with tick numbers. Your memory has no tick numbers, so do not call a tick wrong because you cannot place it. Check only what you can: were they where you saw them, and were the people they name the ones you saw with them?
+- Hold everyone to the same standard. If you forgive one player for taking back a false claim, forgive the same kind of slip in others; if you count one player's changed story against them, count the same against everyone.

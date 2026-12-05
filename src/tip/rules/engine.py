@@ -163,14 +163,19 @@ class Engine:
         return [NewEvent(tick=state.tick, phase=state.phase, type="introduction", actor=agent_id,
                          public=True, payload={"who": agent_id, "text": text})]
 
-    def final_words(self, state: GameState, agent_id: str, text: str | None) -> list[NewEvent]:
+    def final_words(self, state: GameState, agent_id: str, text: str | None,
+                    after: int = 0) -> list[NewEvent]:
         """One public `final_words` event after the match ended (text cut to `SPEECH_CAP`;
-        `dead` when the speaker is out of the game); none for a pass (None or blank text)."""
+        `dead` when the speaker is out of the game; `after`: the round of talk after the last
+        words, from 1, when a person asked everyone to reply); none for a pass (None or blank)."""
         if text is None or not text.strip():
             return []
+        payload = {"who": agent_id, "text": text[:meeting.SPEECH_CAP],
+                   "dead": not state.agents[agent_id].alive}
+        if after:
+            payload["after"] = after
         return [NewEvent(tick=state.tick, phase=state.phase, type="final_words", actor=agent_id,
-                         public=True, payload={"who": agent_id, "text": text[:meeting.SPEECH_CAP],
-                                               "dead": not state.agents[agent_id].alive})]
+                         public=True, payload=payload)]
 
     # -- context --
     def _tick_rng(self, state: GameState) -> Rng:
@@ -196,11 +201,11 @@ class Engine:
     def apply_meeting_response(self, state: GameState, turn: Turn, speech: str | None = None,
                                address: str | None = None, raise_hand: dict | None = None,
                                vote: str | None = None, vote_power: str | None = None,
-                               show_proof: bool = False, skip_meeting: bool = False,
+                               show_proof: int | None = None, skip_meeting: bool = False,
                                announce: str | None = None) -> tuple[list[NewEvent], GameState]:
         """Apply one meeting response to a deep copy of `state` (the caller's state is never
         mutated). Invalid fields are ignored (an invalid vote counts as "skip"; a `vote_power` only
-        counts for the holder on a vote turn; `show_proof` only on a discussion turn); a `turn` other
+        counts for the holder on a vote turn; `show_proof` (a tick) only on a discussion turn); a `turn` other
         than `next_turn(state)` is ignored. See tip.rules.actions.meeting."""
         work = state.model_copy(deep=True)
         events: list[NewEvent] = []

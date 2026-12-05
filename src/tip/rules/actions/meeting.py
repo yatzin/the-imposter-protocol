@@ -26,8 +26,10 @@ Response handling (invalid fields are ignored, never raised; the runner validate
   vote_power  on a vote turn only, and only for the holder of that power (anything else is
            ignored): "double_vote" (the vote counts 2: `power_used` + world `vote_power`) or
            "emergency_veto" (armed: world `vote_power`; spent only when it cancels an ejection).
-  show_proof  truthy on a discussion turn: the speaker's unshown presence record is shown to all
-           (public `proof_shown`, after the speech). No unshown record: ignored.
+  show_proof  a tick, on a discussion turn, from a holder of proof_of_presence: the game's record
+           of where the speaker was at the end of that tick and who was with them is shown
+           to all (public `proof_shown`, after the speech), and the power is spent. A tick
+           with no record (not a free-roam tick so far): ignored.
   announce    on any turn, for the holder of `anonymous_announcement` with a charge left: a public
            `anonymous_announcement {text}` (no actor) before anything else; one charge spent.
   skip_meeting  true on any turn, for the holder of `skip_meeting`: the power is spent and the
@@ -58,6 +60,7 @@ Events:
   vote_vetoed      public  {who}   the vote would have ejected someone: nobody is ejected, the
                    armed veto of `who` (first in rotation order) is spent (`power_used`)
   proof_shown      public  (powers.py) {who, tick, room, with}  a record shown by `show_proof`
+                                       (true names, hiding players included)
   ejected          public  {who, role?} (role only if reveal_role_on_eject)
                    -> agent dead, intent cleared, death_ticks[who] = tick; no body;
                       alive objective holders get `Objective.on_ejected` first (wildcard achievement)
@@ -79,6 +82,7 @@ from tip.core.registry import REDUCERS
 from tip.core.rng import Rng
 from tip.core.state import GameState, Outcome, register_noop
 from tip.rules.base import end_match_events
+from tip.rules.powers import presence_at
 from tip.rules.roles import WILDCARD_OBJECTIVES
 
 SPEECH_CAP = 600  # the speech length the prompts ask for (characters); not enforced
@@ -178,7 +182,7 @@ def respond(state: GameState, turn: Turn, speech: str | None, address: str | Non
             raise_hand: dict | None, vote: str | None, *, rules: RulesConfig,
             emit: Callable[[list[NewEvent]], None],
             check_win: Callable[[GameState], Outcome | None],
-            vote_power: str | None = None, show_proof: bool = False,
+            vote_power: str | None = None, show_proof: int | None = None,
             skip_meeting: bool = False, announce: str | None = None) -> None:
     """Emit (and, through `emit`, apply to `state`) the events of one meeting response."""
     if turn != next_turn(state, rules):
@@ -232,10 +236,10 @@ def respond(state: GameState, turn: Turn, speech: str | None, address: str | Non
                 and m.replies_used.get(address, 0) < rules.reply_cap):
             said["address"] = address
         emit([ev("meeting_speech", said)])
-    record = state.effects.get("proof", {}).get(who)
-    if show_proof is True and record is not None and not record["shown"]:
-        emit([ev("proof_shown", {"who": who, "tick": record["tick"], "room": record["room"],
-                                 "with": list(record["with"])}, actor=who)])
+    proof = presence_at(state, who, show_proof) if "proof_of_presence" in state.agents[who].powers else None
+    if proof is not None:  # the power is spent; everyone in the meeting sees the game's record
+        emit([ev("power_used", {"power": "proof_of_presence"}, public=False, actor=who),
+              ev("proof_shown", {"who": who, **proof}, actor=who)])
     m = state.meeting
     if (raise_hand is not None and m.hands_left.get(who, 0) > 0 and m.budgets.get(who, 0) > 0
             and who not in m.hand_queue):

@@ -18,8 +18,8 @@
 //   quick_reply          a short note: the reply itself is typed and sent from the chat box;
 //   speak / reply / hand a speech box with a live counter against the server's speech cap,
 //                        an "address" dropdown, (speak only) a raise-hand switch, and, while the
-//                        seat holds a verified record it has not shown (request.can_show_proof),
-//                        a "show my record" box (sent as `show_proof`);
+//                        seat holds proof of presence (request.can_show_proof), a tick picker
+//                        from request.proof_ticks (sent as `show_proof`: the tick);
 //   vote                 one button per alive player, plus skip, and one box per vote power the
 //                        seat holds (request.vote_powers), sent as `vote_power`.
 // A free action (option.free) shows a "free" badge: using it does not end the turn, so the same
@@ -258,11 +258,12 @@ function SpeechForm({ request, onSubmit, busy, notes, players, you, backstory })
   }, [backstory, cap, request.kind]);
   const [address, setAddress] = useState("");
   const [hand, setHand] = useState(false);
-  const [proof, setProof] = useState(false);
+  const [proof, setProof] = useState("");  // a logged tick to prove, or "" for none
   const withAddress = ADDRESS_KINDS.has(request.kind);
   const withHand = HAND_KINDS.has(request.kind);
   const introducing = request.kind === "introduce";
   const finalWords = request.kind === "final_words";
+  const [want, setWant] = useState(false);  // final words: ask every AI player to reply
   const withProof = !introducing && request.can_show_proof === true;
   const others = (players || []).filter((p) => p.color !== you && p.alive !== false);
   const over = cap != null && speech.length > cap;
@@ -270,7 +271,8 @@ function SpeechForm({ request, onSubmit, busy, notes, players, you, backstory })
     const out = { reasoning: notes, speech: text };
     if (withAddress && address && text) out.address = address;
     if (withHand && hand) out.raise_hand = {};
-    if (withProof && proof) out.show_proof = true;
+    if (withProof && proof !== "") out.show_proof = Number(proof);
+    if (finalWords && want && text) out.want_replies = true;
     onSubmit(out);
   };
   const submit = (e) => { e.preventDefault(); send(speech.trim()); };
@@ -295,13 +297,20 @@ function SpeechForm({ request, onSubmit, busy, notes, players, you, backstory })
       <label class="toggle"><input type="checkbox" checked=${hand}
         onChange=${(e) => setHand(e.currentTarget.checked)} /> Raise my hand to speak again later</label>
     </div>`}
+    ${finalWords && html`<div class="field">
+      <label class="toggle"><input type="checkbox" checked=${want}
+        onChange=${(e) => setWant(e.currentTarget.checked)} /> Ask everyone to reply <span class="note">(each AI player answers, then you can write again)</span></label>
+    </div>`}
     ${withProof && html`<div class="field">
-      <label class="toggle"><input type="checkbox" checked=${proof}
-        onChange=${(e) => setProof(e.currentTarget.checked)} /> Show my record <span class="note">(a presence record the game verified; everyone sees it, once)</span></label>
+      <label for="decision-proof">Prove where I was <span class="note">(proof of presence: the game shows everyone your room and who was with you at that tick; once)</span></label>
+      <select id="decision-proof" value=${proof} onChange=${(e) => setProof(e.currentTarget.value)}>
+        <option value="">Not now (keep the power)</option>
+        ${(request.proof_ticks || []).map(([t, room]) => html`<option key=${t} value=${String(t)}>tick ${t} (${room})</option>`)}
+      </select>
     </div>`}
     <div class="actions">
       <button type="submit" class="btn btn-primary" disabled=${busy || !speech.trim()}>${introducing ? "Introduce myself" : "Say it"}</button>
-      <button type="button" class="btn" disabled=${busy} onClick=${() => send("")}>${introducing || finalWords ? "Pass" : "Pass (say nothing)"}</button>
+      <button type="button" class="btn" disabled=${busy} onClick=${() => send("")}>${request.reason === "final_more" ? "I'm done" : introducing || finalWords ? "Pass" : "Pass (say nothing)"}</button>
     </div>
   </form>`;
 }

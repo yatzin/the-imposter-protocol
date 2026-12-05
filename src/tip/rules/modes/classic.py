@@ -14,6 +14,43 @@ from tip.core.state import GameState, Outcome
 from tip.world.map import ShipMap, TaskDef
 
 
+def _weighted_pick(items: list[str], weights: dict[str, float], k: int, rng: Rng) -> list[str]:
+    """`k` items without repeats, each draw in proportion to its weight (missing: 1)."""
+    left, out = list(items), []
+    for _ in range(min(k, len(left))):
+        w = [max(float(weights.get(x, 1.0)), 0.0) for x in left]
+        total = sum(w)
+        if total <= 0:
+            out.append(left.pop(int(rng.random() * len(left))))
+            continue
+        x, acc = rng.random() * total, 0.0
+        for i, wi in enumerate(w):
+            acc += wi
+            if x < acc or i == len(w) - 1:
+                out.append(left.pop(i))
+                break
+    return out
+
+
+def _deal_roles(cfg: MatchConfig, ids: list[str], rng: Rng) -> dict[str, str]:
+    """agent -> role. Seats with a set `role` get it first. Then, with `cfg.role_weights` (fair
+    rotation), the impostor-team roles go to the other seats drawn by weight, and the rest are
+    shuffled. With neither, this is the plain shuffle the game always used (same seed, same deal)."""
+    fixed = {s.color: s.role for s in cfg.seats if s.role}
+    pool = [name for name, count in cfg.roles.items() for _ in range(count)]
+    for role in fixed.values():
+        pool.remove(role)
+    free = [a for a in ids if a not in fixed]
+    if not cfg.role_weights:
+        return {**fixed, **dict(zip(rng.shuffle(free), pool, strict=True))}
+    team = [r for r in pool if ROLES.get(r).team == "impostor"]
+    rest = [r for r in pool if ROLES.get(r).team != "impostor"]
+    picked = _weighted_pick(free, cfg.role_weights, len(team), rng)
+    others = rng.shuffle([a for a in free if a not in picked])
+    return {**fixed, **dict(zip(picked, rng.shuffle(team), strict=True)),
+            **dict(zip(others, rng.shuffle(rest), strict=True))}
+
+
 def _draw_tasks(game_map: ShipMap, n: int, rng: Rng) -> list[TaskDef]:
     """1 long + 1 multistep + rest from short/shared/visual; fills from what exists."""
     by_kind: dict[str, list[TaskDef]] = {}
@@ -129,9 +166,7 @@ class ClassicMode:
                           "hand_raise_limit": s.hand_raise_limit} for s in cfg.seats}}),
         ]
 
-        pool = [name for name, count in cfg.roles.items() for _ in range(count)]
-        shuffled = rng.child("roles").shuffle(ids)
-        roles = dict(zip(shuffled, pool, strict=True))
+        roles = _deal_roles(cfg, ids, rng.child("roles"))
         impostors = [a for a in ids if ROLES.get(roles[a]).team == "impostor"]
 
         for a in ids:

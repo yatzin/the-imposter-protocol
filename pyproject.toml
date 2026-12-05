@@ -1,8 +1,9 @@
 [project]
 name = "tip"
 version = "0.1.0"
-description = "The Imposter Protocol: headless AI social-deduction arena engine"
+description = "The Impostor Protocol: a social-deduction game for playing, testing and exploring LLMs"
 requires-python = ">=3.12"
+license = { file = "LICENSE.md" }
 dependencies = [
     "fastapi>=0.165.0",
     "httpx>=0.29.0",

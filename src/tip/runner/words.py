@@ -2,6 +2,9 @@
 
 The word lists are a prompt text (`character_words.yaml`); this module only picks from them.
 """
+import json
+from pathlib import Path
+
 from tip.core.rng import Rng
 
 MAIN_CATEGORIES = ("temperament", "wants", "fears", "quirks", "hobbies", "origins")
@@ -35,3 +38,34 @@ def draw_character_words(lists: dict[str, list[str]], rng: Rng, used: dict[str, 
         if word is not None:
             out[CURVEBALLS] = word
     return out
+
+
+RECENT_MATCHES = 10  # how many earlier matches' names the naming step asks players not to reuse
+
+
+def recent_names(out_root: Path, skip: Path | None = None, matches: int = RECENT_MATCHES) -> list[str]:
+    """The public names chosen in the latest `matches` earlier matches under `out_root` (newest
+    first, each name once), read from their event logs. A model playing every seat tends to pick
+    the same few names each match; the naming step lists these so the players choose fresh ones.
+    A folder without a readable log is passed over; any error gives what was read so far."""
+    names: list[str] = []
+    try:
+        folders = sorted((p for p in out_root.iterdir() if p.is_dir() and p != skip
+                          and (p / "events.jsonl").is_file()), key=lambda p: p.name, reverse=True)
+    except OSError:
+        return names
+    for folder in folders[:matches]:
+        try:
+            with open(folder / "events.jsonl", encoding="utf-8") as fh:
+                for line in fh:
+                    if '"agent_named"' not in line:
+                        continue
+                    event = json.loads(line)
+                    payload = event.get("payload") or {}
+                    name = payload.get("name")
+                    if event.get("type") == "agent_named" and not payload.get("fallback") \
+                            and isinstance(name, str) and name.strip() and name not in names:
+                        names.append(name)
+        except (OSError, ValueError):
+            continue
+    return names

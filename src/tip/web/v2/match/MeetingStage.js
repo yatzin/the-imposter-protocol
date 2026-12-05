@@ -52,22 +52,25 @@ export function SpeechForm({ request, onSubmit, busy, players, you, backstory })
   }, [backstory, cap, request.kind]);
   const [address, setAddress] = useState("");
   const [hand, setHand] = useState(false);
-  const [proof, setProof] = useState(false);
+  const [proof, setProof] = useState("");  // a tick to prove, "" = keep the power
   const [announce, setAnnounce] = useState("");
+  const [replies, setReplies] = useState(false);  // final words: ask every AI player to reply
   const inMeeting = ["speak", "hand", "reply"].includes(request.kind);
   const withAddress = ADDRESS_KINDS.has(request.kind);
   const withHand = HAND_KINDS.has(request.kind);
   const introducing = request.kind === "introduce";
   const finalWords = request.kind === "final_words";
-  const withProof = !introducing && request.can_show_proof === true;
+  const proofTicks = Array.isArray(request.proof_ticks) ? [...request.proof_ticks].reverse() : [];  // newest first
+  const withProof = inMeeting && proofTicks.length > 0;
   const others = (players || []).filter((p) => p.color !== you && p.alive !== false);
   const over = cap != null && speech.length > cap;
   const send = (text) => {
     const out = { speech: text };
     if (withAddress && address && text) out.address = address;
     if (withHand && hand) out.raise_hand = {};
-    if (withProof && proof) out.show_proof = true;
+    if (withProof && proof !== "") out.show_proof = Number(proof);
     if (inMeeting && announce.trim()) out.announce = announce.trim();
+    if (finalWords && replies && text) out.want_replies = true;
     onSubmit(out);
   };
   const skip = () => onSubmit({ speech: "", skip_meeting: true, ...(announce.trim() ? { announce: announce.trim() } : {}) });
@@ -89,13 +92,21 @@ export function SpeechForm({ request, onSubmit, busy, players, you, backstory })
     <div class="ip-speech-opts">
       ${withHand && html`<label class="ip-check"><input type="checkbox" checked=${hand} onChange=${(e) => setHand(e.currentTarget.checked)} />
         <${Icon} name="hand" size=${15} />Raise my hand to speak again later</label>`}
-      ${withProof && html`<label class="ip-check"><input type="checkbox" checked=${proof} onChange=${(e) => setProof(e.currentTarget.checked)} />
-        <${Icon} name="shieldCheck" size=${15} />Show my record <span class="ip-dim">(verified presence record; once)</span></label>`}
+      ${withProof && html`<label class="ip-check ip-proof"><${Icon} name="shieldCheck" size=${15} />Prove where I was
+        <select value=${proof} onChange=${(e) => setProof(e.currentTarget.value)} aria-describedby="ip-proof-help">
+          <option value="">Not now (keep the power)</option>
+          ${proofTicks.map(([t, room]) => html`<option key=${t} value=${String(t)}>Tick ${t} · ${room}</option>`)}
+        </select></label>
+        <p id="ip-proof-help" class="ip-hint">${proof === ""
+          ? "Once only. Everyone sees where you were at the end of that tick and who was with you, verified by the ship."
+          : `Everyone will see the ship's log for tick ${proof}: your room and everyone in it, hiding players included. This uses the power.`}</p>`}
     </div>
+    ${finalWords && html`<div class="ip-speech-opts"><label class="ip-check"><input type="checkbox" checked=${replies} onChange=${(e) => setReplies(e.currentTarget.checked)} />
+      <${Icon} name="say" size=${15} />Ask everyone to reply <span class="ip-dim">(each AI player answers, then you can write again)</span></label></div>`}
     ${inMeeting && html`<${MeetingPowers} request=${request} busy=${busy} announce=${announce} setAnnounce=${setAnnounce} onSkip=${skip} />`}
     <div class="ip-stage-actions">
       <${Btn} type="submit" variant="primary" icon="megaphone" disabled=${busy || !speech.trim()}>${introducing ? "Introduce myself" : "Say it"}</${Btn}>
-      <${Btn} variant="quiet" disabled=${busy} onClick=${() => send("")}>${introducing || finalWords ? "Pass" : "Pass (say nothing)"}</${Btn}>
+      <${Btn} variant="quiet" disabled=${busy} onClick=${() => send("")}>${finalWords && request.reason === "final_more" ? "I'm done" : introducing || finalWords ? "Pass" : "Pass (say nothing)"}</${Btn}>
     </div>
   </form>`;
 }
